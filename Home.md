@@ -1,3 +1,12 @@
+# CsabaDu.DynamicTestData.Core
+
+
+## Overview
+
+The `CsabaDu.DynamicTestData.Core` library provides a comprehensive, type-safe framework for creating and managing dynamic test data in C#. It offers a fluent, extensible API for defining test cases with strong typing and **automatically generates human-readable test names**, making unit testing more traceable, maintainable, expressive, and self-documenting.
+
+---
+
 # CsabaDu.DynamicTestData — Modular Architecture
 
 ### **Overview**  
