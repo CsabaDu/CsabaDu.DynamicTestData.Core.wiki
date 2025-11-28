@@ -8,9 +8,9 @@ The module also introduces **strategy enums** that define how test data is repre
 
 The architecture is organized into a **four‑layer inheritance model** that balances abstraction and usability:
 - **Core interfaces** for universal access across all test types  
+- **Generic constraints** for compile‑time validation of expectations  
 - **Marker interfaces** for intent discovery and pattern matching  
 - **Concrete implementations** for type‑safe operations with full context  
-- **Generic constraints** for compile‑time validation of expectations  
 
 Together, these layers deliver a system that is expressive, extensible, and robust for enterprise‑scale testing.
 
