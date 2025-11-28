@@ -1,5 +1,3 @@
-## Introduction
-
 The **CsabaDu.DynamicTestData.Core** module is the foundation of the DynamicTestData ecosystem, designed to bring **type safety, clarity, and maintainability** to data‑driven testing in .NET. It solves a recurring challenge in modern test frameworks: keeping test inputs, expected outcomes, and exception scenarios consistent and discoverable across diverse test suites.
 
 At its center is a **type hierarchy** based on the Data Transfer Object (DTO) pattern. This hierarchy transports test‑case information across framework layers while ensuring compile‑time safety and runtime flexibility. Developers can explicitly express test intent—whether a test validates a successful return value, expects a specific exception, or confirms correct construction with valid parameters.
