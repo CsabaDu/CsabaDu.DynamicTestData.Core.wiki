@@ -4,7 +4,7 @@ At its center is a **type hierarchy** based on the Data Transfer Object (DTO) pa
 
 A standout feature is the **automatic test case naming system**, which generates descriptive, human‑readable names for each scenario. These names combine the test method with its data variant, eliminating ambiguity in parameterized test output and making failures immediately traceable.
 
-The module also introduces **strategy enums** that define how test data is represented in generated rows. Strategies determine whether rows expose full test data instances or selected properties, giving developers flexibility without sacrificing type safety. These enums are **thread‑safe by design**, implemented with the **Memento pattern** and **AsyncLocal** storage to guarantee consistent behavior in parallel test runs while preserving isolation.
+The module also introduces **strategy enums** that define how test data is represented in generated rows. Strategies determine whether rows expose full test data instances or selected properties, giving developers flexibility without sacrificing type safety.
 
 The architecture is organized into a **four‑layer inheritance model** that balances abstraction and usability:
 - **Core interfaces** for universal access across all test types  
