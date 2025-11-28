@@ -28,7 +28,6 @@ Together, these layers deliver a system that is expressive, extensible, and robu
 - Explicit intent signaling via specialized interfaces (standard, returns, throws)  
 - Structured hierarchy enabling both broad access and specific operations  
 - Automatic traceability with descriptive test names  
-- Thread‑safe configuration for parallel execution  
 
 **Superior to Built‑in Types**
 - More expressive than xUnit’s `TheoryData`  
