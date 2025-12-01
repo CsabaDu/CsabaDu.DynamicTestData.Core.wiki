@@ -161,6 +161,12 @@ The Core package exposes a centralized mechanism for display name creation to en
 
 **Architectural note**: Strategy enums are independent of the four DTO layers; they are a separate configuration surface used by adapters and row generators to shape test rows for different frameworks.
 
+### Benefits of Strategy
+- Flexible representation across frameworks  
+- Type‑safe, enum‑backed configuration  
+- Extensible adapter support without altering DTOs  
+- Consistent conversion logic across all test data types
+
 ---
 
 ## Template Methods
