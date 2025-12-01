@@ -32,7 +32,9 @@ The Core module models test cases as immutable, intent‑bearing DTOs. Key conce
 
 - **Traceability** — Built‑in display name generation ties a test method and its data variant to a descriptive label that appears in test output.
 
-- **Separation of Concerns** — DTOs carry data and metadata only; behavior and framework integration are handled by adapters and higher‑level packages.
+- **Separation of Concerns** — DTOs carry data and metadata only; behavior and framework integration are handled by adapters and higher‑level packages.  
+
+- **Strategy** — Independent configuration surface that governs how test data is represented when converted into framework‑compatible rows.
 
 ---
 
