@@ -159,8 +159,6 @@ The Core package exposes a centralized mechanism for display name creation to en
 ### Conversion contract   
   `ITestData.ToParams(ArgsCode, PropsCode)` is the Core contract that converts a TestData instance into a framework‑compatible parameter representation according to the selected strategies.
 
-**Architectural note**: Strategy enums are independent of the four DTO layers; they are a separate configuration surface used by adapters and row generators to shape test rows for different frameworks.
-
 ### Benefits of Strategy
 - Flexible representation across frameworks  
 - Type‑safe, enum‑backed configuration  
