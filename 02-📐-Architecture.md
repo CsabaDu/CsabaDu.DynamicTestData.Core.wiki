@@ -55,9 +55,7 @@ The Core module models test cases as immutable, intent‑bearing DTOs. Key conce
 
 ---
 
-## Design Patterns
-
-### Interface Segregation
+## Interface Segregation
 The architecture follows the Interface Segregation Principle: small, focused interfaces expose only the members required by a consumer. This minimizes coupling and enables multiple access patterns:
 
 - **Universal contract** via a non‑generic base interface for dynamic scenarios.  
@@ -68,17 +66,17 @@ The architecture follows the Interface Segregation Principle: small, focused int
 
 ---
 
-### Four‑layered DTO
+## Four‑layered DTO
 
 The TestData DTOs are organized into four conceptual layers that separate responsibilities and enable both breadth and depth of specialization.
 
-#### Core
+### Core
 **Role**: The non‑generic base contract for all test data.  
 **Key concept**: `ITestData` is the universal entry point for adapters that need non‑generic access while preserving identity and display name semantics.
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Core.svg)  
 
-#### Depth
+### Depth
 **Role**: Progressive vertical specialization through generic type parameters.  
 **Structure**: A family of concrete records that scale from single‑parameter to nine‑parameter variants, including specialized branches for return‑value and exception expectations.  
 **Examples of branches**:  
@@ -88,12 +86,13 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
 
-#### Breadth
+### Breadth
 **Role**: Horizontal specialization via generic interfaces that expose typed contracts across parameter counts.  
 **Key concept**: `ITestData<TResult, T1, ..., T9>` family provides consistent, polymorphic contracts so different concrete records implement the same typed interface surface.
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Breadth.svg)  
-#### Pattern Matchable
+
+### Pattern Matchable
 **Role**: Runtime intent discrimination using marker interfaces.  
 **Key markers**:  
 - `IExpectable` (or `IExpected`) as a common marker for expectation‑bearing test data  
@@ -149,13 +148,13 @@ The Core package exposes a centralized mechanism for display name creation to en
 
 **Purpose**: Strategy enums control how TestData is converted into framework rows or argument arrays, enabling adapters to choose representation without altering DTOs.
 
-- **ArgsCode**  
+### ArgsCode  
   Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, selected properties, or flattened argument arrays.
 
-- **PropsCode**  
+### PropsCode  
   Controls which properties are included when exposing test data (for example, payload only, expected only, or all named properties).
 
-- **Conversion contract**  
+### Conversion contract   
   `ITestData.ToParams(ArgsCode, PropsCode)` is the Core contract that converts a TestData instance into a framework‑compatible parameter representation according to the selected strategies.
 
 **Architectural note**: Strategy enums are independent of the four DTO layers; they are a separate configuration surface used by adapters and row generators to shape test rows for different frameworks.
@@ -166,10 +165,10 @@ The Core package exposes a centralized mechanism for display name creation to en
 
 The Core package defines template methods that concrete types implement to provide consistent naming and argument extraction behavior:
 
-- **`string INamedTestCase.GetTestCasename()`**  
+### `string INamedTestCase.GetTestCasename()`  
   Template method that returns the canonical display name for a test case. Implementations centralize formatting and ensure consistent naming across all TestData types.
 
-- **`object?[] ITestData.ToArgs(ArgsCode)`**  
+### `object?[] ITestData.ToArgs(ArgsCode)`  
   Template method that extracts argument arrays from a TestData instance according to the provided `ArgsCode`. Implementations ensure consistent conversion logic for framework adapters.
 
 These template methods form the stable extension points that concrete records implement to participate in display name generation and row conversion.
