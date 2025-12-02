@@ -402,6 +402,23 @@ The `GetDisplayName` method composes a display name by:
   - **Properties** → array contains property values; first item is the `TestCaseName` property  
 - The method combines the test method name with the extracted test case name to produce a traceable, human-readable identifier
 
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public static class TestDataFactory
+{
+
+    public static string? GetDisplayName(string? testMethodName, params object?[]? args)
+    {
+        if (string.IsNullOrEmpty(testMethodName)) return null;
+        var testCaseName = args?.FirstOrDefault();
+        return !string.IsNullOrEmpty(testCaseName?.ToString()) ?
+            $"{testMethodName}(testData: {testCaseName})"
+            : null;
+    }
+}
+```
+
 This mechanism ensures display names are consistent, deterministic, and aligned with the identity/equality foundation (`INamedTestCase`).
 
 ---
