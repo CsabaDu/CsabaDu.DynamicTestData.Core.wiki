@@ -297,8 +297,95 @@ The factory acts as the **architectural gatekeeper** between test case definitio
 #### Centralized Creation Logic
 TestDataFactory consolidates instantiation into three specialized categories:
 1. **General Test Data** — `CreateTestData<T1>` through `CreateTestData<T1, ..., T9>`  
+
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public static class TestDataFactory
+{
+    public static TestData<T1> CreateTestData<T1>(
+        string definition,
+        string expected,
+        T1? arg1)
+    => new(
+        definition,
+        expected,
+        arg1);
+
+    public static TestData<T1, T2> CreateTestData<T1, T2>(
+        string definition,
+        string expected,
+        T1? arg1, T2? arg2)
+    => new(
+        definition,
+        expected,
+        arg1, arg2);
+
+    // Additional overloads up to T9.
+}
+```
+
 2. **Return Value Specialization** — `CreateTestDataReturns<TStruct, T1, ..., T9>` (constrained to `struct`)  
+
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public static class TestDataFactory
+{
+    public static TestDataReturns<TStruct, T1> CreateTestDataReturns<TStruct, T1>(
+        string definition,
+        TStruct expected,
+        T1? arg1)
+    where TStruct : struct
+    => new(
+        definition,
+        expected,
+        arg1);
+
+    public static TestDataReturns<TStruct, T1, T2> CreateTestDataReturns<TStruct, T1, T2>(
+        string definition,
+        TStruct expected,
+        T1? arg1, T2? arg2)
+    where TStruct : struct
+    => new(
+        definition,
+        expected,
+        arg1, arg2);
+
+    // Additional overloads up to T9.
+}
+```
+
 3. **Exception Expectation** — `CreateTestDataThrows<TException, T1, ..., T9>` (constrained to `Exception`)
+
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public static class TestDataFactory
+{
+    public static TestDataThrows<TException, T1> CreateTestDataThrows<TException, T1>(
+        string definition,
+        TException expected,
+        T1? arg1)
+    where TException : Exception
+    => new(
+        definition,
+        expected,
+        arg1);
+
+    public static TestDataThrows<TException, T1> CreateTestDataThrows<TException, T1>(
+        string definition,
+        TException expected,
+        T1? arg1, T2? arg2)
+    where TException : Exception
+    => new(
+        definition,
+        expected,
+        arg1, arg2);
+
+    // Additional overloads up to T9.
+}
+```
 
 #### Thread Safety Through Immutability
 All factory-created records are immutable (C# record types), ensuring:
