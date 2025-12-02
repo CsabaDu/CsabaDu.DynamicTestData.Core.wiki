@@ -408,8 +408,8 @@ namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 public static class TestDataFactory
 {
     public static string? GetDisplayName(
-      string? testMethodName,
-      params object?[]? args)
+        string? testMethodName,
+        params object?[]? args)
     {
         if (string.IsNullOrEmpty(testMethodName)) return null;
 
