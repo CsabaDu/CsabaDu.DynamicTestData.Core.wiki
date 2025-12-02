@@ -15,7 +15,7 @@
 ---
 
 ## Overview
-**CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the DynamicTestData ecosystem. Its goals are to make test intent explicit, preserve compile-time safety, enable predictable runtime behavior, and produce traceable, human-readable test case names for deterministic test discovery and diagnostics.
+**CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the *CsabaDu.DynamicTestData* ecosystem. Its goals are to make test intent explicit, preserve compile-time safety, enable predictable runtime behavior, and produce traceable, human-readable test case names for deterministic test discovery and diagnostics.
 
 ---
 
@@ -137,7 +137,7 @@ This architecture enables type-safe test data composition while maintaining intu
 
 **Purpose**: Strategy enums control how TestData is converted into framework rows or argument arrays, enabling adapters to choose representation without altering DTOs.
 
-### ArgsCode  
+### `ArgsCode`  
   Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, selected properties, or flattened argument arrays.
 
 ```csharp
@@ -157,7 +157,7 @@ public enum ArgsCode
 }
 ```
 
-### PropsCode  
+### `PropsCode`  
   Controls which properties are included when exposing test data (for example, payload only, expected only, or all named properties).
 
 ```csharp
@@ -268,9 +268,9 @@ Test case names are generated to be concise and expressive. Each name combines t
 
 ### Traceable Intrinsic Naming Logic
 Naming follows a consistent pattern that appends an expectation clause to the scenario description. Typical expectation clauses include:
-- `Definition => [descriptive expectation text]` for general positive result expectations  
-- `Definition => returns [non-nullable value]` for return-value assertions  
-- `Definition => throws [exception type name]` for exception expectations
+- `['Definition' property value] => [descriptive expectation text]` for general positive result expectations  
+- `['Definition' property value] => returns [string representation of a non-nullable value]` for return-value assertions  
+- `['Definition' property value] => throws [exception type name]` for exception expectations
 
 This intrinsic naming convention ensures that the display name itself communicates the test’s intent and expected outcome.
 
