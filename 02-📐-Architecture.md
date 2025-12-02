@@ -141,21 +141,52 @@ This architecture enables type-safe test data composition while maintaining intu
   Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, selected properties, or flattened argument arrays.
 
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.Statics;
+
 public enum ArgsCode
 {
     // Indicates that the test data object array contains 
-    // the complete "ITestData" instance.
+    // the complete 'ITestData instance.
     // When this code is used, the "PropsCode" values are ignored.
     Instance,
 
     // Indicates that the test data object array contains 
-    // only specific properties of the "ITestData" instance.
+    // only specific properties of the 'ITestData instance.
     // Which properties are included is determined by the "PropsCode".
     Properties,
 }
 ```
+
 ### PropsCode  
   Controls which properties are included when exposing test data (for example, payload only, expected only, or all named properties).
+
+```csharp
+namespace CsabaDu.DynamicTestData.Core.Statics;
+
+public enum PropsCode
+{
+    // Includes all properties of the 'ITestData instance in the test data object array,
+    // including the 'TestCaseName' property. This is the most comprehensive inclusion option.
+    // For MSTest: 'DynamicDataAttribute.DynamicDataDisplayName' can use
+    // 'TestDataFactory.GetDisplayName' to construct the display name.
+    TestCaseName,
+
+    // Includes all properties of the 'ITestData instance except the TestCaseName property.
+    // Most common case: Useful when the test case name isn't needed to be contained 
+    // by the test data object array.
+    Expected,
+
+
+    // Excludes also the 'Expected' property if the 'ITestData instance implements
+    // 'ITestDataReturns'. Otherwise, the 'Expected' property is included.
+    // Useful for NUnit/TestNG style tests returning values
+    Returns,
+
+    // Excludes the Expected property if the 'ITestData instance implements
+    // 'ITestDataThrows'. Otherwise, the 'Expected' property is included.
+    Throws,
+}
+```
 
 ### Conversion contract   
   `ITestData.ToParams(ArgsCode, PropsCode)` is the Core contract that converts a TestData instance into a framework-compatible parameter representation according to the selected strategies.
