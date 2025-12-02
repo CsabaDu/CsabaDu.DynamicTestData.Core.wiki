@@ -88,11 +88,15 @@ The architecture follows the Interface Segregation Principle: small, focused int
 
 The TestData DTOs are organized into four conceptual layers that separate responsibilities and enable both breadth and depth of specialization.
 
+---
+
 ### Core
 **Role**: The non-generic base contract for all test data.  
 **Key concept**: `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and display name semantics.
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Core.svg)  
+
+---
 
 ### Depth
 **Role**: Progressive vertical specialization through generic type parameters.  
@@ -104,11 +108,15 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
 
+---
+
 ### Breadth
 **Role**: Horizontal specialization via generic interfaces that expose typed contracts across parameter counts.  
 **Key concept**: `ITestData<TResult, T1, ..., T9>` family provides consistent, polymorphic contracts so different concrete records implement the same typed interface surface.
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Breadth.svg)  
+
+---
 
 ### Pattern Matchable
 **Role**: Runtime intent discrimination using marker interfaces.  
@@ -138,6 +146,8 @@ This architecture enables type-safe test data composition while maintaining intu
 
 **Purpose**: Strategy enums control how TestData is converted into framework rows or argument arrays, enabling adapters to choose representation without altering DTOs.
 
+---
+
 ### `ArgsCode`  
   Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, selected properties, or flattened argument arrays.
 
@@ -157,6 +167,8 @@ public enum ArgsCode
     Properties,
 }
 ```
+
+---
 
 ### `PropsCode`  
   Controls which properties are included when exposing test data (for example, payload only, expected only, or all named properties).
@@ -187,6 +199,8 @@ public enum PropsCode
     Throws,
 }
 ```
+
+---
 
 ### Conversion contract   
   `ITestData.ToParams(ArgsCode, PropsCode)` is the Core contract that converts a TestData instance into a framework-compatible parameter representation according to the selected strategies.
@@ -243,6 +257,8 @@ public abstract record TestData(string Definition) : ITestData
 
 The Core package defines template methods that concrete types implement to provide consistent naming and argument extraction behavior:
 
+---
+
 ### `string INamedTestCase.GetTestCasename()`  
   Template method that returns the canonical test case name. Implementations centralize formatting and ensure consistent naming across all TestData types.
 
@@ -266,6 +282,7 @@ public abstract record TestData(string Definition) : ITestData
         return $"{definition} => {result}";
     }
 }
+
 // --------------------
 // 'TestData'
 // --------------------
@@ -284,6 +301,7 @@ public record TestData<T1>(
     public override sealed string GetTestCaseName()
     => TestCaseName;
 }
+
 // --------------------
 // 'TestDataReturns'
 // --------------------
@@ -301,6 +319,7 @@ where TStruct : struct
     public override sealed string GetTestCaseName()
     => TestCaseName;
 }
+
 // --------------------
 // 'TestDataThrows'
 // --------------------
@@ -319,6 +338,8 @@ where TException : Exception
 }
 ```
 
+---
+
 ### `object?[] ITestData.ToArgs(ArgsCode)`  
   Template method that extracts argument arrays from a TestData instance according to the provided `ArgsCode`. Implementations ensure consistent conversion logic for framework adapters.
 
@@ -335,6 +356,7 @@ public abstract record TestData(string Definition) : ITestData
         _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
     };
 }
+
 // --------------------
 // 'TestData'
 // --------------------
@@ -357,6 +379,7 @@ public record TestData<T1, T2>(
     public override object?[] ToArgs(ArgsCode argsCode)
     => base.ToArgs(argsCode).Add(argsCode, Arg2);
 }
+
 // --------------------
 // 'TestDataReturns'
 // --------------------
@@ -398,6 +421,7 @@ where TStruct : struct
     public override object?[] ToArgs(ArgsCode argsCode)
     => base.ToArgs(argsCode).Add(argsCode, Arg2);
 }
+
 // --------------------
 // 'TestDataThrows'
 // --------------------
@@ -489,6 +513,9 @@ The factory acts as the **architectural gatekeeper** between test case definitio
 
 #### Centralized Creation Logic
 TestDataFactory consolidates instantiation into three specialized categories:
+
+---
+
 1. **General Test Data** — `CreateTestData<T1>` through `CreateTestData<T1, ..., T9>`  
 
 ```csharp
@@ -517,6 +544,8 @@ public static class TestDataFactory
     // Additional overloads up to T9.
 }
 ```
+
+---
 
 2. **Return Value Specialization** — `CreateTestDataReturns<TStruct, T1, ..., T9>` (constrained to `struct`)  
 
@@ -549,6 +578,8 @@ public static class TestDataFactory
 }
 ```
 
+---
+
 3. **Exception Expectation** — `CreateTestDataThrows<TException, T1, ..., T9>` (constrained to `Exception`)
 
 ```csharp
@@ -580,11 +611,15 @@ public static class TestDataFactory
 }
 ```
 
+---
+
 #### Thread Safety Through Immutability
 All factory-created records are immutable (C# record types), ensuring:
 - Safe reuse across test runs  
 - No race conditions in concurrent execution  
 - Stateless, thread-safe creation without synchronization overhead
+
+---
 
 #### Display Name Generation
 The `GetDisplayName` method composes a display name by:
