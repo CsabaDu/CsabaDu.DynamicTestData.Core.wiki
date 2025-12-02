@@ -31,9 +31,9 @@ The Core package is organized to separate contracts, concrete types, and support
 - **CsabaDu.DynamicTestData.Core.TestDataTypes**  
   Concrete DTO records and the hierarchical TestData types.  
 
-This namespace layout promotes discoverability and clear responsibilities for adapter authors and consumers.
-
 ![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
+
+This namespace layout promotes discoverability and clear responsibilities for adapter authors and consumers.
 
 ---
 
@@ -201,14 +201,14 @@ public abstract record TestData(string Definition) : ITestData
         out string testCaseName)
     {
         testCaseName = GetTestCaseName();
-        
         return ToParams(argsCode, propsCode);
     }
 
-    public object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
+    public object?[] ToParams(
+        ArgsCode argsCode,
+        PropsCode propsCode)
     {
         object?[] args = ToArgs(argsCode);
-
         return argsCode switch
         {
             ArgsCode.Instance => args,
