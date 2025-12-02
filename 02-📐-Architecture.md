@@ -5,7 +5,7 @@
 - [Core Test Data Concepts](#Core-Test-Data-Concepts)  
 - [Type Naming Conventions](#Type-Naming-Conventions)  
 - [Interface Segregation](#Interface-Segregation)  
-- [Four-layered DTO](#Four‑layered-DTO)  
+- [Four-layered DTO](#Four-layered-DTO)  
 - [Strategy Enums](#Strategy-Enums)  
 - [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
 - [Template Methods](#Template-Methods)  
@@ -14,7 +14,7 @@
 ---
 
 ## Overview
-**CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the DynamicTestData ecosystem. Its goals are to make test intent explicit, preserve compile‑time safety, enable predictable runtime behavior, and produce traceable, human‑readable test case names for deterministic test discovery and diagnostics.
+**CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the DynamicTestData ecosystem. Its goals are to make test intent explicit, preserve compile-time safety, enable predictable runtime behavior, and produce traceable, human-readable test case names for deterministic test discovery and diagnostics.
 
 ---
 
@@ -37,19 +37,19 @@ This namespace layout promotes discoverability and clear responsibilities for ad
 ---
 
 ## Core Test Data Concepts
-The Core module models test cases as immutable, intent‑bearing DTOs. Key concepts:
+The Core module models test cases as immutable, intent-bearing DTOs. Key concepts:
 
-- **Identity and Equality** — Every test case exposes a stable, human‑readable identity and implements semantic equality to support deduplication and grouping.
+- **Identity and Equality** — Every test case exposes a stable, human-readable identity and implements semantic equality to support deduplication and grouping.
 
 - **Intent Signaling** — Interfaces explicitly indicate whether a test expects a return value, an exception, or a standard assertion, enabling adapters and runners to route handling appropriately.
 
-- **Type Safety** — Generic interfaces and concrete records enforce compile‑time validation of payloads and expected outcomes.
+- **Type Safety** — Generic interfaces and concrete records enforce compile-time validation of payloads and expected outcomes.
 
-- **Traceability** — Built‑in display name generation ties a test method and its data variant to a descriptive label that appears in test output.
+- **Traceability** — Built-in display name generation ties a test method and its data variant to a descriptive label that appears in test output.
 
-- **Separation of Concerns** — DTOs carry data and metadata only; behavior and framework integration are handled by adapters and higher‑level packages.  
+- **Separation of Concerns** — DTOs carry data and metadata only; behavior and framework integration are handled by adapters and higher-level packages.  
 
-- **Strategy** — Independent configuration surface that governs how test data is represented when converted into framework‑compatible rows.
+- **Strategy** — Independent configuration surface that governs how test data is represented when converted into framework-compatible rows.
 
 ---
 
@@ -75,7 +75,7 @@ The Core module models test cases as immutable, intent‑bearing DTOs. Key conce
 ## Interface Segregation
 The architecture follows the Interface Segregation Principle: small, focused interfaces expose only the members required by a consumer. This minimizes coupling and enables multiple access patterns:
 
-- **Universal contract** via a non‑generic base interface for dynamic scenarios.  
+- **Universal contract** via a non-generic base interface for dynamic scenarios.  
 - **Specialized contracts** for return and exception expectations that do not pollute the base interface.  
 - **Marker interfaces** to enable intent discovery without adding members.
 
@@ -88,18 +88,18 @@ The architecture follows the Interface Segregation Principle: small, focused int
 The TestData DTOs are organized into four conceptual layers that separate responsibilities and enable both breadth and depth of specialization.
 
 ### Core
-**Role**: The non‑generic base contract for all test data.  
-**Key concept**: `ITestData` is the universal entry point for adapters that need non‑generic access while preserving identity and display name semantics.
+**Role**: The non-generic base contract for all test data.  
+**Key concept**: `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and display name semantics.
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Core.svg)  
 
 ### Depth
 **Role**: Progressive vertical specialization through generic type parameters.  
-**Structure**: A family of concrete records that scale from single‑parameter to nine‑parameter variants, including specialized branches for return‑value and exception expectations.  
+**Structure**: A family of concrete records that scale from single-parameter to nine-parameter variants, including specialized branches for return-value and exception expectations.  
 **Examples of branches**:  
 - `TestData<T1, ..., T9>` — general purpose test data records  
-- `TestDataReturns<TStruct, T1, ..., T9>` — return‑value focused records  
-- `TestDataThrows<TException, T1, ..., T9>` — exception‑focused records
+- `TestDataReturns<TStruct, T1, ..., T9>` — return-value focused records  
+- `TestDataThrows<TException, T1, ..., T9>` — exception-focused records
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
 
@@ -112,7 +112,7 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 ### Pattern Matchable
 **Role**: Runtime intent discrimination using marker interfaces.  
 **Key markers**:  
-- `IExpected` as a common marker for expectation‑bearing test data  
+- `IExpected` as a common marker for expectation-bearing test data  
 - `ITestDataReturns` and `ITestDataThrows` to distinguish return vs exception intent  
 **Behavior**: Consumers perform pattern matching against these markers to route test cases to the appropriate assertion or execution path.
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
@@ -143,11 +143,11 @@ This architecture enables type-safe test data composition while maintaining intu
   Controls which properties are included when exposing test data (for example, payload only, expected only, or all named properties).
 
 ### Conversion contract   
-  `ITestData.ToParams(ArgsCode, PropsCode)` is the Core contract that converts a TestData instance into a framework‑compatible parameter representation according to the selected strategies.
+  `ITestData.ToParams(ArgsCode, PropsCode)` is the Core contract that converts a TestData instance into a framework-compatible parameter representation according to the selected strategies.
 
 ### Benefits of Strategy
 - Flexible representation across frameworks  
-- Type‑safe, enum‑backed configuration  
+- Type-safe, enum-backed configuration  
 - Extensible adapter support without altering DTOs  
 - Consistent conversion logic across all test data types
 
@@ -158,19 +158,19 @@ This architecture enables type-safe test data composition while maintaining intu
 ### Foundational Layer: Identity and Equality
 **Core contract**: `INamedTestCase` extends `IEquatable<INamedTestCase>` and is extended by `ITestData`.  
 **Responsibilities**:
-- Provide a stable, human‑readable display name for each test case.  
+- Provide a stable, human-readable display name for each test case.  
 - Define equality semantics so semantically identical test cases are comparable and deduplicable.  
 **Architectural role**: This identity foundation underpins traceability, deterministic discovery, and meaningful diagnostics across frameworks.
 
 ![CsabaDu_DynamicTestData_TestData_Foundation](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Foundation.svg)  
 
-### Human‑Readable Descriptive TestCase Names
+### Human-Readable Descriptive TestCase Names
 Test case names are generated to be concise and expressive. Each name combines the test method with a scenario description and an expectation clause, making failures immediately understandable without inspecting payloads or test code.
 
 ### Traceable Intrinsic Naming Logic
 Naming follows a consistent pattern that appends an expectation clause to the scenario description. Typical expectation clauses include:
 - `Definition => [descriptive expectation text]` for general positive result expectations  
-- `Definition => returns [non-nullable value]` for return‑value assertions  
+- `Definition => returns [non-nullable value]` for return-value assertions  
 - `Definition => throws [exception type name]` for exception expectations
 
 This intrinsic naming convention ensures that the display name itself communicates the test’s intent and expected outcome.
@@ -197,4 +197,4 @@ These template methods form the stable extension points that concrete records im
 ---
 
 ## Conclusion
-**CsabaDu.DynamicTestData.Core** defines a compact, expressive, and type‑safe foundation for representing test cases. Its layered DTO architecture separates identity, core contracts, vertical and horizontal specialization, and runtime intent discrimination. Self‑documenting names and strategy enums provide the traceability and representation flexibility required for robust, framework‑agnostic test automation. The Core package intentionally focuses on immutable DTOs, contracts, and conversion primitives; framework integration and execution behavior are implemented by adapters and higher‑level packages that consume these Core types.
+**CsabaDu.DynamicTestData.Core** defines a compact, expressive, and type-safe foundation for representing test cases. Its layered DTO architecture separates identity, core contracts, vertical and horizontal specialization, and runtime intent discrimination. Self-documenting names and strategy enums provide the traceability and representation flexibility required for robust, framework-agnostic test automation. The Core package intentionally focuses on immutable DTOs, contracts, and conversion primitives; framework integration and execution behavior are implemented by adapters and higher-level packages that consume these Core types.
