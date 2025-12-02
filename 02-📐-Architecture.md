@@ -146,13 +146,13 @@ namespace CsabaDu.DynamicTestData.Core.Statics;
 public enum ArgsCode
 {
     // Indicates that the test data object array contains 
-    // the complete 'ITestData instance.
-    // When this code is used, the "PropsCode" values are ignored.
+    // the complete 'ITestData' instance.
+    // When this code is used, the 'PropsCode' values are ignored.
     Instance,
 
     // Indicates that the test data object array contains 
-    // only specific properties of the 'ITestData instance.
-    // Which properties are included is determined by the "PropsCode".
+    // only specific properties of the 'ITestData' instance.
+    // Which properties are included is determined by the 'PropsCode'.
     Properties,
 }
 ```
@@ -165,23 +165,23 @@ namespace CsabaDu.DynamicTestData.Core.Statics;
 
 public enum PropsCode
 {
-    // Includes all properties of the 'ITestData instance in the test data object array,
+    // Includes all properties of the 'ITestData' instance in the test data object array,
     // including the 'TestCaseName' property. This is the most comprehensive inclusion option.
     // For MSTest: 'DynamicDataAttribute.DynamicDataDisplayName' can use
     // 'TestDataFactory.GetDisplayName' to construct the display name.
     TestCaseName,
 
-    // Includes all properties of the 'ITestData instance except the 'TestCaseName' property.
+    // Includes all properties of the 'ITestData' instance except the 'TestCaseName' property.
     // Most common case: Useful when the test case name isn't needed to be contained 
     // by the test data object array.
     Expected,
 
-    // Excludes also the 'Expected' property if the 'ITestData instance implements
+    // Excludes also the 'Expected' property if the 'ITestData' instance implements
     // 'ITestDataReturns'. Otherwise, the 'Expected' property is included.
     // Useful for NUnit/TestNG style tests returning values
     Returns,
 
-    // Excludes the Expected property if the 'ITestData instance implements
+    // Excludes the Expected property if the 'ITestData' instance implements
     // 'ITestDataThrows'. Otherwise, the 'Expected' property is included.
     Throws,
 }
@@ -282,6 +282,69 @@ The Core package exposes a centralized mechanism for display name creation to en
 ---
 
 ## `TestDataFactory` Static Class
+
+**TestDataFactory** is the centralized creation point for all test data records within the Core module. This static utility class provides a unified, type‑safe API for constructing the hierarchical DTOs defined in the four‑layered architecture, ensuring consistent instantiation patterns, immutability, and architectural compliance.
+
+---
+
+### Architectural Role
+The factory acts as the **architectural gatekeeper** between test case definition and concrete instantiation. It enforces Core standards, interface hierarchies, and naming conventions, while integrating seamlessly with strategy enums and adapter infrastructure.
+
+---
+
+### Key Responsibilities
+
+#### Centralized Creation Logic
+TestDataFactory consolidates instantiation into three specialized categories:
+1. **General Test Data** — `CreateTestData<T1>` through `CreateTestData<T1, ..., T9>`  
+2. **Return Value Specialization** — `CreateTestDataReturns<TStruct, T1, ..., T9>` (constrained to `struct`)  
+3. **Exception Expectation** — `CreateTestDataThrows<TException, T1, ..., T9>` (constrained to `Exception`)
+
+#### Thread Safety Through Immutability
+All factory-created records are immutable (C# record types), ensuring:
+- Safe reuse across test runs  
+- No race conditions in concurrent execution  
+- Stateless, thread-safe creation without synchronization overhead
+
+#### Display Name Generation
+The `GetDisplayName` method composes a display name by:
+- Accepting a test method name and an `object?[]` array  
+- The array is typically produced by `ITestData.ToArgs` or `ToParams(ArgsCode, PropsCode.TestCaseName)`  
+- Depending on `ArgsCode`:
+  - **Instance** → array contains the `ITestData` record; `ToString()` returns `GetTestCaseName()`  
+  - **Properties** → array contains property values; first item is the `TestCaseName` property  
+- The method combines the test method name with the extracted test case name to produce a traceable, human-readable identifier
+
+This mechanism ensures display names are consistent, deterministic, and aligned with the identity/equality foundation (`INamedTestCase`).
+
+---
+
+### Architectural Benefits
+- **Consistency Enforcement** — All records conform to interface layering and marker contracts  
+- **Type Safety** — Compile-time constraints for return and exception types  
+- **Framework Readiness** — Predictable structure for adapter consumption  
+- **Single Evolution Point** — Centralized logic for future extensions  
+- **Thread Safety** — Immutable records and stateless methods support safe concurrency
+
+---
+
+### Integration Points
+- **Four-Layered DTO Architecture** — Supports Core, Depth, Breadth, and Pattern Matchable layers  
+- **Strategy Enums** — Compatible with `ToParams(ArgsCode, PropsCode)` for row conversion  
+- **Self-Documenting Names** — Relies on `GetTestCaseName()` for display name generation  
+- **Immutable Design** — Aligns with functional principles for predictable behavior
+
+---
+
+### Performance Considerations
+- **Compile-Time Resolution** — Eliminates runtime reflection overhead  
+- **Minimal Allocation** — Direct object creation without wrappers  
+- **Caching Potential** — Immutable instances can be safely reused and cached
+
+---
+
+### Summary
+The `TestDataFactory` is not just a utility—it is an **architectural enforcer**. It guarantees that all test data records are created consistently, safely, and traceably. By combining centralized creation logic, strategy-aware display name generation, and immutable design, it forms a robust foundation for scalable, maintainable, and framework-agnostic test automation.
 
 ---
 
