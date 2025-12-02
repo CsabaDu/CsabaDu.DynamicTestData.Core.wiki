@@ -9,7 +9,7 @@
 - [Strategy Enums](#Strategy-Enums)  
 - [Template Methods](#Template-Methods)  
 - [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
-- TestDataFactory Static Class  
+- [TestDataFactory Static Class](TestDataFactory-Static-Class)  
 - [Conclusion](#Conclusion)  
 
 ---
