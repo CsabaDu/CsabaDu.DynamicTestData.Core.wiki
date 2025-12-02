@@ -7,7 +7,7 @@
 - [Interface Segregation](#Interface-Segregation)  
 - [Four‑layered DTO](#Four‑layered-DTO)  
 - [Strategy Enums](#Strategy-Enums)  
-- [Self‑Documenting Test Case Names](#self-documenting-test-case-names)  
+- [Self-Documenting Test Case Names](#self-documenting-test-case-names)  
 - [Template Methods](#Template-Methods)  
 - [Conclusion](#Conclusion)  
 
@@ -153,7 +153,7 @@ This architecture enables type-safe test data composition while maintaining intu
 
 ---
 
-## Self‑Documenting Test Case Names
+## Self-Documenting Test Case Names
 
 ### Foundational Layer: Identity and Equality
 **Core contract**: `INamedTestCase` extends `IEquatable<INamedTestCase>` and is extended by `ITestData`.  
