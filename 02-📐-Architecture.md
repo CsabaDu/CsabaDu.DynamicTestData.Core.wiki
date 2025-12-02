@@ -190,6 +190,46 @@ public enum PropsCode
 ### Conversion contract   
   `ITestData.ToParams(ArgsCode, PropsCode)` is the Core contract that converts a TestData instance into a framework-compatible parameter representation according to the selected strategies.
 
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public abstract record TestData(string Definition) : ITestData
+{
+    public object?[] ToParams(
+        ArgsCode argsCode,
+        PropsCode propsCode,
+        out string testCaseName)
+    {
+        testCaseName = GetTestCaseName();
+        
+        return ToParams(argsCode, propsCode);
+    }
+
+    public object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
+    {
+        object?[] args = ToArgs(argsCode);
+
+        return argsCode switch
+        {
+            ArgsCode.Instance => args,
+            ArgsCode.Properties => propsCode switch
+            {
+                PropsCode.TestCaseName => args,
+                PropsCode.Expected => argsWithoutTestCaseName(),
+                PropsCode.Returns => argsWithoutExpectedIf(this is ITestDataReturns),
+                PropsCode.Throws => argsWithoutExpectedIf(this is ITestDataThrows),
+                _ => throw propsCode.GetInvalidEnumArgumentException(nameof(propsCode)),
+            },
+            _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
+        };
+
+        // Local methods:
+        // object?[] argsWithoutTestCaseName()
+        // object?[] argsWithoutExpectedIf(bool typeMatches)
+    }
+}
+```
+
 ### Benefits of Strategy
 - Flexible representation across frameworks  
 - Type-safe, enum-backed configuration  
