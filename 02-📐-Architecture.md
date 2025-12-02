@@ -1,14 +1,14 @@
 # CsabaDu.DynamicTestData.Core — Architecture
 
-[Overview](#Overview)
-[Namespaces](#Namespaces)
-[Core Test Data Concepts](#Core-Test Data-Concepts)
-[Type Naming Conventions](#Overview)
-[Interface Segregation](#Overview)
-[Four‑layered DTO](#Overview)
-[Strategy Enums]
-[Self‑Documenting Test Case Names](#Overview)
-[Template Methods](#Overview)
+[Overview](#Overview)  
+[Namespaces](#Namespaces)  
+[Core Test Data Concepts](#Core-Test-Data-Concepts)  
+[Type Naming Conventions](#Overview)  
+[Interface Segregation](#Overview)  
+[Four‑layered DTO](#Overview)  
+[Strategy Enums]  
+[Self‑Documenting Test Case Names](#Overview)  
+[Template Methods](#Overview)  
 
 
 
