@@ -7,7 +7,7 @@
 - [Interface Segregation](#Interface-Segregation)  
 - [Four‑layered DTO](#Four‑layered-DTO)  
 - [Strategy Enums](#Strategy-Enums)  
-- [Self-Documenting Test Case Names](#self-documenting-test-case-names)  
+- [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Nnames)  
 - [Template Methods](#Template-Methods)  
 - [Conclusion](#Conclusion)  
 
@@ -83,7 +83,7 @@ The architecture follows the Interface Segregation Principle: small, focused int
 
 ---
 
-## Four‑layered DTO
+## Four-layered DTO
 
 The TestData DTOs are organized into four conceptual layers that separate responsibilities and enable both breadth and depth of specialization.
 
