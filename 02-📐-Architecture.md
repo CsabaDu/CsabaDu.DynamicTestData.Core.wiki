@@ -154,6 +154,20 @@ This architecture enables type-safe test data composition while maintaining intu
 
 ---
 
+## Template Methods
+
+The Core package defines template methods that concrete types implement to provide consistent naming and argument extraction behavior:
+
+### `string INamedTestCase.GetTestCasename()`  
+  Template method that returns the canonical display name for a test case. Implementations centralize formatting and ensure consistent naming across all TestData types.
+
+### `object?[] ITestData.ToArgs(ArgsCode)`  
+  Template method that extracts argument arrays from a TestData instance according to the provided `ArgsCode`. Implementations ensure consistent conversion logic for framework adapters.
+
+These template methods form the stable extension points that concrete records implement to participate in display name generation and row conversion.
+
+---
+
 ## Self-Documenting Test Case Names
 
 ### Foundational Layer: Identity and Equality
@@ -180,20 +194,6 @@ This intrinsic naming convention ensures that the display name itself communicat
 The Core package exposes a centralized mechanism for display name creation to ensure consistency across DTOs and adapters. This support centralizes formatting rules and ensures that display names remain stable and predictable across different consumers.
 
 ![DisplayName_Architect](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/Support/DisplayName_Architect.png)   
-
----
-
-## Template Methods
-
-The Core package defines template methods that concrete types implement to provide consistent naming and argument extraction behavior:
-
-### `string INamedTestCase.GetTestCasename()`  
-  Template method that returns the canonical display name for a test case. Implementations centralize formatting and ensure consistent naming across all TestData types.
-
-### `object?[] ITestData.ToArgs(ArgsCode)`  
-  Template method that extracts argument arrays from a TestData instance according to the provided `ArgsCode`. Implementations ensure consistent conversion logic for framework adapters.
-
-These template methods form the stable extension points that concrete records implement to participate in display name generation and row conversion.
 
 ---
 
