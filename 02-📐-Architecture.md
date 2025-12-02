@@ -245,6 +245,8 @@ public abstract record TestData(string Definition) : ITestData
 }
 ```
 
+---
+
 ### Benefits of Strategy
 - Flexible representation across frameworks  
 - Type-safe, enum-backed configuration  
@@ -480,8 +482,12 @@ These template methods form the stable extension points that concrete records im
 
 ![CsabaDu_DynamicTestData_TestData_Foundation](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Foundation.svg)  
 
+---
+
 ### Human-Readable Descriptive TestCase Names
 Test case names are generated to be concise and expressive. Each name combines the test method with a scenario description and an expectation clause, making failures immediately understandable without inspecting payloads or test code.
+
+---
 
 ### Traceable Intrinsic Naming Logic
 Naming follows a consistent pattern that appends an expectation clause to the scenario description. Typical expectation clauses include:
@@ -490,6 +496,8 @@ Naming follows a consistent pattern that appends an expectation clause to the sc
 - `['Definition' property value] => throws [exception type name]` for exception expectations
 
 This intrinsic naming convention ensures that the display name itself communicates the test’s intent and expected outcome.
+
+---
 
 ### Display Name Creation Support
 The Core package exposes a centralized mechanism for display name creation to ensure consistency across DTOs and adapters. This support centralizes formatting rules and ensures that display names remain stable and predictable across different consumers.
