@@ -224,8 +224,8 @@ public abstract record TestData(string Definition) : ITestData
         };
 
         // Local methods:
-        // object?[] argsWithoutTestCaseName()
-        // object?[] argsWithoutExpectedIf(bool typeMatches)
+        // 'object?[] argsWithoutTestCaseName()'
+        // 'object?[] argsWithoutExpectedIf(bool typeMatches)'
     }
 }
 ```
@@ -245,8 +245,194 @@ The Core package defines template methods that concrete types implement to provi
 ### `string INamedTestCase.GetTestCasename()`  
   Template method that returns the canonical display name for a test case. Implementations centralize formatting and ensure consistent naming across all TestData types.
 
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public abstract record TestData(string Definition) : ITestData
+{
+    public abstract string GetTestCaseName();
+
+    protected string GetTestCaseName(string result)
+    {
+        result = string.IsNullOrWhiteSpace(result) ?
+            nameof(result)
+            : result;
+
+        string definition = string.IsNullOrWhiteSpace(Definition) ?
+            nameof(Definition)
+            : Definition;
+
+        return $"{definition} => {result}";
+    }
+}
+// --------------------
+// 'TestData'
+public record TestData<T1>(
+    string Definition,
+    string Expected,
+    T1? Arg1)
+: TestData(Definition), ITestData<string, T1>
+{
+    public string TestCaseName
+    => GetTestCaseName(
+        string.IsNullOrWhiteSpace(Expected) ?
+            nameof(Expected)
+            : Expected);
+
+    public override sealed string GetTestCaseName()
+    => TestCaseName;
+}
+// --------------------
+// 'TestDataReturns'
+public abstract record TestDataReturns<TStruct>(
+    string Definition,
+    TStruct Expected)
+: TestData(Definition), ITestDataReturns<TStruct>
+where TStruct : struct
+{
+    public string TestCaseName
+    => GetTestCaseName(
+        $"returns {Expected.ToString()
+            ?? nameof(Expected)}");
+
+    public override sealed string GetTestCaseName()
+    => TestCaseName;
+}
+// --------------------
+// 'TestDataThrows'
+public abstract record TestDataThrows<TException>(
+    string Definition,
+    TException Expected)
+: TestData(Definition), ITestDataThrows<TException>
+where TException : Exception
+{
+    public string TestCaseName
+    => GetTestCaseName(
+        $"throws {Expected.GetType().Name}");
+
+    public override sealed string GetTestCaseName()
+    => TestCaseName;
+}
+```
+
 ### `object?[] ITestData.ToArgs(ArgsCode)`  
   Template method that extracts argument arrays from a TestData instance according to the provided `ArgsCode`. Implementations ensure consistent conversion logic for framework adapters.
+
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public abstract record TestData(string Definition) : ITestData
+{
+    public virtual object?[] ToArgs(ArgsCode argsCode)
+    => argsCode switch
+    {
+        ArgsCode.Instance => [this],
+        ArgsCode.Properties => [GetTestCaseName()],
+        _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
+    };
+}
+// --------------------
+// 'TestData'
+public record TestData<T1>(
+    string Definition,
+    string Expected,
+    T1? Arg1)
+: TestData(Definition), ITestData<string, T1>
+{
+    public override object?[] ToArgs(ArgsCode argsCode)
+    => base.ToArgs(argsCode).Add(argsCode, Arg1);
+}
+
+public record TestData<T1, T2>(
+    string Definition,
+    string Expected,
+    T1? Arg1, T2? Arg2)
+: TestData<T1>(Definition, Expected, Arg1), ITestData<string, T1, T2>
+{
+    public override object?[] ToArgs(ArgsCode argsCode)
+    => base.ToArgs(argsCode).Add(argsCode, Arg2);
+}
+// --------------------
+// 'TestDataReturns'
+public abstract record TestDataReturns<TStruct>(
+    string Definition,
+    TStruct Expected)
+: TestData(Definition), ITestDataReturns<TStruct>
+where TStruct : struct
+{
+    public override object?[] ToArgs(ArgsCode argsCode)
+    => base.ToArgs(argsCode).Add(argsCode, Expected);
+}
+
+public record TestDataReturns<TStruct, T1>(
+    string Definition,
+    TStruct Expected,
+    T1? Arg1)
+: TestDataReturns<TStruct>(
+    Definition,
+    Expected),
+    ITestData<TStruct, T1>
+where TStruct : struct
+{
+    public override object?[] ToArgs(ArgsCode argsCode)
+    => base.ToArgs(argsCode).Add(argsCode, Arg1);
+}
+
+public record TestDataReturns<TStruct, T1, T2>(
+    string Definition,
+    TStruct Expected,
+    T1? Arg1, T2? Arg2)
+: TestDataReturns<TStruct, T1>(
+    Definition,
+    Expected,
+    Arg1),
+    ITestData<TStruct, T1, T2>
+where TStruct : struct
+{
+    public override object?[] ToArgs(ArgsCode argsCode)
+    => base.ToArgs(argsCode).Add(argsCode, Arg2);
+}
+// --------------------
+// 'TestDataThrows'
+public abstract record TestDataThrows<TException>(
+    string Definition,
+    TException Expected)
+: TestData(Definition), ITestDataThrows<TException>
+where TException : Exception
+{
+    public override object?[] ToArgs(ArgsCode argsCode)
+    => base.ToArgs(argsCode).Add(argsCode, Expected);
+}
+
+public record TestDataThrows<TException, T1>(
+    string Definition,
+    TException Expected,
+    T1? Arg1)
+: TestDataThrows<TException>(
+    Definition,
+    Expected),
+    ITestData<TException, T1>
+where TException : Exception
+{
+    public override object?[] ToArgs(ArgsCode argsCode)
+    => base.ToArgs(argsCode).Add(argsCode, Arg1);
+}
+
+public record TestDataThrows<TException, T1, T2>(
+    string Definition,
+    TException Expected,
+    T1? Arg1, T2? Arg2)
+: TestDataThrows<TException, T1>(
+    Definition,
+    Expected,
+    Arg1),
+    ITestData<TException, T1, T2>
+where TException : Exception
+{
+    public override object?[] ToArgs(ArgsCode argsCode)
+    => base.ToArgs(argsCode).Add(argsCode, Arg2);
+}
+```
 
 These template methods form the stable extension points that concrete records implement to participate in display name generation and row conversion.
 
