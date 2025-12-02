@@ -8,8 +8,8 @@
 - [Four-layered DTO](#Four-layered-DTO)  
 - [Strategy Enums](#Strategy-Enums)  
 - [Template Methods](#Template-Methods)  
-- TestDataFactory Static Class  
 - [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
+- TestDataFactory Static Class  
 - [Conclusion](#Conclusion)  
 
 ---
