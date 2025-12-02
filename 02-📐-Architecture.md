@@ -1,16 +1,17 @@
 # CsabaDu.DynamicTestData.Core — Architecture
 
-[Overview](#Overview)  
-[Namespaces](#Namespaces)  
-[Core Test Data Concepts](#Core-Test-Data-Concepts)  
-[Type Naming Conventions](#Overview)  
-[Interface Segregation](#Overview)  
-[Four‑layered DTO](#Overview)  
-[Strategy Enums]  
-[Self‑Documenting Test Case Names](#Overview)  
-[Template Methods](#Overview)  
+- [Overview](#Overview)  
+- [Namespaces](#Namespaces)  
+- [Core Test Data Concepts](#Core-Test-Data-Concepts)  
+- [Type Naming Conventions](#Type-Naming-Conventions)  
+- [Interface Segregation](#Interface-Segregation)  
+- [Four‑layered DTO](#Four‑layered-DTO)  
+- [Strategy Enums](#Strategy-Enums)  
+- [Self‑Documenting Test Case Names](#Self‑Documenting-Test-Case-Names)  
+- [Template Methods](#Template-Methods)  
+- [Conclusion](#Conclusion)  
 
-
+---
 
 ## Overview
 **CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the DynamicTestData ecosystem. Its goals are to make test intent explicit, preserve compile‑time safety, enable predictable runtime behavior, and produce traceable, human‑readable test case names for deterministic test discovery and diagnostics.
