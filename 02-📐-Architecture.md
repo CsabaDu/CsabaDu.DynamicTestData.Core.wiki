@@ -140,6 +140,18 @@ This architecture enables type-safe test data composition while maintaining intu
 ### ArgsCode  
   Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, selected properties, or flattened argument arrays.
 
+```csharp
+public enum ArgsCode
+{
+    // Indicates that the test data object array contains the complete "ITestData" instance.
+    // When this code is used, the "PropsCode".
+    Instance,
+
+    // Indicates that the test data object array contains only specific properties of the "ITestData" instance.
+    // Which properties are included is determined by the "PropsCode".
+    Properties,
+}
+```
 ### PropsCode  
   Controls which properties are included when exposing test data (for example, payload only, expected only, or all named properties).
 
