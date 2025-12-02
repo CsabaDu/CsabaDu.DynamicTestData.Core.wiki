@@ -244,7 +244,7 @@ public abstract record TestData(string Definition) : ITestData
 The Core package defines template methods that concrete types implement to provide consistent naming and argument extraction behavior:
 
 ### `string INamedTestCase.GetTestCasename()`  
-  Template method that returns the canonical display name for a test case. Implementations centralize formatting and ensure consistent naming across all TestData types.
+  Template method that returns the canonical test case name. Implementations centralize formatting and ensure consistent naming across all TestData types.
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
