@@ -115,7 +115,8 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 **Key markers**:  
 - `IExpected` as a common marker for expectation-bearing test data  
 - `ITestDataReturns` and `ITestDataThrows` to distinguish return vs exception intent  
-**Behavior**: Consumers perform pattern matching against these markers to route test cases to the appropriate assertion or execution path.
+**Behavior**: Consumers perform pattern matching against these markers to route test cases to the appropriate assertion or execution path.  
+
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
 
 The specialized test data types can be accessed through the `IExpected` interface, and through the inherited corresponding `ITestDataReturns` and `ITestDataThrows` marker interfaces. This enables pattern matching.  
