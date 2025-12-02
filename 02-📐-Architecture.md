@@ -1,3 +1,17 @@
+# CsabaDu.DynamicTestData.Core — Architecture
+
+[Overview](#Overview)
+[Namespaces](#Namespaces)
+[Core Test Data Concepts](#Core-Test Data-Concepts)
+[Type Naming Conventions](#Overview)
+[Interface Segregation](#Overview)
+[Four‑layered DTO](#Overview)
+[Strategy Enums]
+[Self‑Documenting Test Case Names](#Overview)
+[Template Methods](#Overview)
+
+
+
 ## Overview
 **CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the DynamicTestData ecosystem. Its goals are to make test intent explicit, preserve compile‑time safety, enable predictable runtime behavior, and produce traceable, human‑readable test case names for deterministic test discovery and diagnostics.
 
@@ -21,7 +35,7 @@ This namespace layout promotes discoverability and clear responsibilities for ad
 
 ---
 
-## Core TestData Concepts
+## Core Test Data Concepts
 The Core module models test cases as immutable, intent‑bearing DTOs. Key concepts:
 
 - **Identity and Equality** — Every test case exposes a stable, human‑readable identity and implements semantic equality to support deduplication and grouping.
@@ -97,7 +111,7 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 ### Pattern Matchable
 **Role**: Runtime intent discrimination using marker interfaces.  
 **Key markers**:  
-- `IExpectable` (or `IExpected`) as a common marker for expectation‑bearing test data  
+- `IExpected` as a common marker for expectation‑bearing test data  
 - `ITestDataReturns` and `ITestDataThrows` to distinguish return vs exception intent  
 **Behavior**: Consumers perform pattern matching against these markers to route test cases to the appropriate assertion or execution path.
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
@@ -117,7 +131,28 @@ This architecture enables type-safe test data composition while maintaining intu
 
 ---
 
-## Self‑Documenting TestCase Names
+## Strategy Enums
+
+**Purpose**: Strategy enums control how TestData is converted into framework rows or argument arrays, enabling adapters to choose representation without altering DTOs.
+
+### ArgsCode  
+  Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, selected properties, or flattened argument arrays.
+
+### PropsCode  
+  Controls which properties are included when exposing test data (for example, payload only, expected only, or all named properties).
+
+### Conversion contract   
+  `ITestData.ToParams(ArgsCode, PropsCode)` is the Core contract that converts a TestData instance into a framework‑compatible parameter representation according to the selected strategies.
+
+### Benefits of Strategy
+- Flexible representation across frameworks  
+- Type‑safe, enum‑backed configuration  
+- Extensible adapter support without altering DTOs  
+- Consistent conversion logic across all test data types
+
+---
+
+## Self‑Documenting Test Case Names
 
 ### Foundational Layer: Identity and Equality
 **Core contract**: `INamedTestCase` extends `IEquatable<INamedTestCase>` and is extended by `ITestData`.  
@@ -143,27 +178,6 @@ This intrinsic naming convention ensures that the display name itself communicat
 The Core package exposes a centralized mechanism for display name creation to ensure consistency across DTOs and adapters. This support centralizes formatting rules and ensures that display names remain stable and predictable across different consumers.
 
 ![DisplayName_Architect](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/Support/DisplayName_Architect.png)   
-
----
-
-## Strategy Enums
-
-**Purpose**: Strategy enums control how TestData is converted into framework rows or argument arrays, enabling adapters to choose representation without altering DTOs.
-
-### ArgsCode  
-  Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, selected properties, or flattened argument arrays.
-
-### PropsCode  
-  Controls which properties are included when exposing test data (for example, payload only, expected only, or all named properties).
-
-### Conversion contract   
-  `ITestData.ToParams(ArgsCode, PropsCode)` is the Core contract that converts a TestData instance into a framework‑compatible parameter representation according to the selected strategies.
-
-### Benefits of Strategy
-- Flexible representation across frameworks  
-- Type‑safe, enum‑backed configuration  
-- Extensible adapter support without altering DTOs  
-- Consistent conversion logic across all test data types
 
 ---
 
