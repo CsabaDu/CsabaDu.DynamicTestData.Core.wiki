@@ -1,3 +1,5 @@
+[Conclusion](Conclusion)
+
 ## Overview
 **CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the DynamicTestData ecosystem. Its goals are to make test intent explicit, preserve compile‑time safety, enable predictable runtime behavior, and produce traceable, human‑readable test case names for deterministic test discovery and diagnostics.
 
