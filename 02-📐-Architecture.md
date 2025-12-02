@@ -171,7 +171,7 @@ public enum PropsCode
     // 'TestDataFactory.GetDisplayName' to construct the display name.
     TestCaseName,
 
-    // Includes all properties of the 'ITestData instance except the TestCaseName property.
+    // Includes all properties of the 'ITestData instance except the 'TestCaseName' property.
     // Most common case: Useful when the test case name isn't needed to be contained 
     // by the test data object array.
     Expected,
@@ -278,6 +278,10 @@ This intrinsic naming convention ensures that the display name itself communicat
 The Core package exposes a centralized mechanism for display name creation to ensure consistency across DTOs and adapters. This support centralizes formatting rules and ensures that display names remain stable and predictable across different consumers.
 
 ![DisplayName_Architect](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/Support/DisplayName_Architect.png)   
+
+---
+
+## `TestDataFactory` Static Class
 
 ---
 
