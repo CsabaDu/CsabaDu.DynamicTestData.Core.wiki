@@ -143,11 +143,13 @@ This architecture enables type-safe test data composition while maintaining intu
 ```csharp
 public enum ArgsCode
 {
-    // Indicates that the test data object array contains the complete "ITestData" instance.
-    // When this code is used, the "PropsCode".
+    // Indicates that the test data object array contains 
+    // the complete "ITestData" instance.
+    // When this code is used, the "PropsCode" values are ignored.
     Instance,
 
-    // Indicates that the test data object array contains only specific properties of the "ITestData" instance.
+    // Indicates that the test data object array contains 
+    // only specific properties of the "ITestData" instance.
     // Which properties are included is determined by the "PropsCode".
     Properties,
 }
