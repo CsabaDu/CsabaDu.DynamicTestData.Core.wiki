@@ -7,8 +7,9 @@
 - [Interface Segregation](#Interface-Segregation)  
 - [Four-layered DTO](#Four-layered-DTO)  
 - [Strategy Enums](#Strategy-Enums)  
-- [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
 - [Template Methods](#Template-Methods)  
+- TestDataFactory Static Class  
+- [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
 - [Conclusion](#Conclusion)  
 
 ---
