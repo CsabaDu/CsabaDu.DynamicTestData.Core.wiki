@@ -267,6 +267,7 @@ public abstract record TestData(string Definition) : ITestData
 }
 // --------------------
 // 'TestData'
+// --------------------
 public record TestData<T1>(
     string Definition,
     string Expected,
@@ -284,6 +285,7 @@ public record TestData<T1>(
 }
 // --------------------
 // 'TestDataReturns'
+// --------------------
 public abstract record TestDataReturns<TStruct>(
     string Definition,
     TStruct Expected)
@@ -300,6 +302,7 @@ where TStruct : struct
 }
 // --------------------
 // 'TestDataThrows'
+// --------------------
 public abstract record TestDataThrows<TException>(
     string Definition,
     TException Expected)
@@ -333,6 +336,7 @@ public abstract record TestData(string Definition) : ITestData
 }
 // --------------------
 // 'TestData'
+// --------------------
 public record TestData<T1>(
     string Definition,
     string Expected,
@@ -354,6 +358,7 @@ public record TestData<T1, T2>(
 }
 // --------------------
 // 'TestDataReturns'
+// --------------------
 public abstract record TestDataReturns<TStruct>(
     string Definition,
     TStruct Expected)
@@ -394,6 +399,7 @@ where TStruct : struct
 }
 // --------------------
 // 'TestDataThrows'
+// --------------------
 public abstract record TestDataThrows<TException>(
     string Definition,
     TException Expected)
