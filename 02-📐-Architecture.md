@@ -328,14 +328,6 @@ This mechanism ensures display names are consistent, deterministic, and aligned 
 
 ---
 
-### Integration Points
-- **Four-Layered DTO Architecture** — Supports Core, Depth, Breadth, and Pattern Matchable layers  
-- **Strategy Enums** — Compatible with `ToParams(ArgsCode, PropsCode)` for row conversion  
-- **Self-Documenting Names** — Relies on `GetTestCaseName()` for display name generation  
-- **Immutable Design** — Aligns with functional principles for predictable behavior
-
----
-
 ### Performance Considerations
 - **Compile-Time Resolution** — Eliminates runtime reflection overhead  
 - **Minimal Allocation** — Direct object creation without wrappers  
