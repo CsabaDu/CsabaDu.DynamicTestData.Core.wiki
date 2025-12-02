@@ -176,7 +176,6 @@ public enum PropsCode
     // by the test data object array.
     Expected,
 
-
     // Excludes also the 'Expected' property if the 'ITestData instance implements
     // 'ITestDataReturns'. Otherwise, the 'Expected' property is included.
     // Useful for NUnit/TestNG style tests returning values
