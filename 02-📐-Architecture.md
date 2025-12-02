@@ -5,7 +5,7 @@
 - [Core Test Data Concepts](#Core-Test-Data-Concepts)  
 - [Type Naming Conventions](#Type-Naming-Conventions)  
 - [Interface Segregation](#Interface-Segregation)  
-- [Four‑layered DTO](#Four‑layered-DTO)  
+- [Four-layered DTO](#Four‑layered-DTO)  
 - [Strategy Enums](#Strategy-Enums)  
 - [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
 - [Template Methods](#Template-Methods)  
