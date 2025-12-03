@@ -8,6 +8,7 @@
 - [Four-layered DTO](#Four-layered-DTO)  
 - [TestDataFactory Static Class](#TestDataFactory-Static-Class)  
 - [Strategy Enums](#Strategy-Enums)  
+- [Defensive Guard Methods for Enum Validation](#Defensive-Guard-Methods-for-Enum-Validation)
 - [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
 - [Template Methods](#Template-Methods)  
 - [Conclusion](#Conclusion)  
@@ -376,6 +377,67 @@ public abstract record TestData(string Definition) : ITestData
 - Type-safe, enum-backed configuration  
 - Extensible adapter support without altering DTOs  
 - Consistent conversion logic across all test data types
+
+---
+
+## **Defensive Guard Methods for Enum Validation**
+
+### **Purpose & Context**  
+The Core package defines **defensive guard methods** in the `Extensions` static class (`CsabaDu.DynamicTestData.Core.Statics`) to enforce strict validation of enumeration values. These methods guarantee that only valid `ArgsCode` and `PropsCode` values are accepted at runtime, preventing undefined behavior and ensuring predictable, traceable error handling across all test data conversions.
+
+---
+
+### **Method Specifications**
+
+#### **`Defined<TEnum>` – Runtime Enum Validation**  
+- **Purpose:** Ensures that an enum value is defined within its type.  
+- **Signature:**  
+  ```csharp
+  public static TEnum Defined<TEnum>(this TEnum enumValue, string? paramName) 
+      where TEnum : struct, Enum
+  ```  
+- **Behavior:** Returns the original value if valid; otherwise throws a descriptive `InvalidEnumArgumentException`.  
+- **Usage:** Applied to `ArgsCode` and `PropsCode` in conversion methods (`ToArgs`, `ToParams`) to enforce correctness before processing.  
+
+```csharp
+public static TEnum Defined<TEnum>(this TEnum enumValue, string? paramName)
+    where TEnum : struct, Enum
+    => Enum.IsDefined(enumValue) 
+        ? enumValue 
+        : throw enumValue.GetInvalidEnumArgumentException(paramName);
+```
+
+---
+
+#### **`GetInvalidEnumArgumentException<TEnum>` – Standardized Exception Factory**  
+- **Purpose:** Provides a uniform mechanism for constructing `InvalidEnumArgumentException` instances with full diagnostic context.  
+- **Signature:**  
+  ```csharp
+  public static InvalidEnumArgumentException GetInvalidEnumArgumentException<TEnum>(
+      this TEnum enumValue, string? paramName) 
+      where TEnum : struct, Enum
+  ```  
+- **Behavior:** Creates an exception containing the parameter name, invalid numeric value, and expected enum type.  
+- **Usage:** Called internally by `Defined<TEnum>` and other validation logic to ensure consistent exception formatting.  
+
+```csharp
+public static InvalidEnumArgumentException GetInvalidEnumArgumentException<TEnum>(
+    this TEnum enumValue, string? paramName)
+    where TEnum : struct, Enum
+    => new(paramName, (int)(object)enumValue, typeof(TEnum));
+```
+
+---
+
+### **Architectural Role**  
+- **Validation Backbone:** Acts as guardrails for all enum‑driven strategies (`ArgsCode`, `PropsCode`), intercepting invalid values at the entry point of conversion logic.  
+- **Consistency & Diagnostics:** Centralizes exception creation so all invalid enum scenarios produce uniform, actionable error messages—simplifying debugging and maintaining integrity.  
+- **Fail‑Fast Protection:** Enforces fail‑fast principles, preventing undefined enum values from propagating into core conversion methods (`ToArgs`, `ToParams`) and causing downstream errors.  
+
+---
+
+### **Summary**  
+The guard methods `Defined<TEnum>` and `GetInvalidEnumArgumentException<TEnum>` are small but **critical defensive components** of the Core architecture. By validating `ArgsCode` and `PropsCode` consistently, they ensure that conversion contracts remain **deterministic, safe, and self‑documenting**, reinforcing the stability and reliability of the `CsabaDu.DynamicTestData` ecosystem.
 
 ---
 
