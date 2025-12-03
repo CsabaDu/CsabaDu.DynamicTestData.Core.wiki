@@ -391,40 +391,32 @@ The Core package defines **defensive guard methods** in the `Extensions` static 
 
 #### **`Defined<TEnum>` – Runtime Enum Validation**  
 - **Purpose:** Ensures that an enum value is defined within its type.  
-- **Signature:**  
-  ```csharp
-  public static TEnum Defined<TEnum>(this TEnum enumValue, string? paramName) 
-      where TEnum : struct, Enum
-  ```  
 - **Behavior:** Returns the original value if valid; otherwise throws a descriptive `InvalidEnumArgumentException`.  
 - **Usage:** Applied to `ArgsCode` and `PropsCode` in conversion methods (`ToArgs`, `ToParams`) to enforce correctness before processing.  
 
 ```csharp
-public static TEnum Defined<TEnum>(this TEnum enumValue, string? paramName)
-    where TEnum : struct, Enum
-    => Enum.IsDefined(enumValue) 
-        ? enumValue 
-        : throw enumValue.GetInvalidEnumArgumentException(paramName);
+public static TEnum Defined<TEnum>(
+    this TEnum enumValue,
+    string? paramName)
+where TEnum : struct, Enum
+=> Enum.IsDefined(enumValue) 
+    ? enumValue 
+    : throw enumValue.GetInvalidEnumArgumentException(paramName);
 ```
 
 ---
 
 #### **`GetInvalidEnumArgumentException<TEnum>` – Standardized Exception Factory**  
 - **Purpose:** Provides a uniform mechanism for constructing `InvalidEnumArgumentException` instances with full diagnostic context.  
-- **Signature:**  
-  ```csharp
-  public static InvalidEnumArgumentException GetInvalidEnumArgumentException<TEnum>(
-      this TEnum enumValue, string? paramName) 
-      where TEnum : struct, Enum
-  ```  
 - **Behavior:** Creates an exception containing the parameter name, invalid numeric value, and expected enum type.  
 - **Usage:** Called internally by `Defined<TEnum>` and other validation logic to ensure consistent exception formatting.  
 
 ```csharp
 public static InvalidEnumArgumentException GetInvalidEnumArgumentException<TEnum>(
-    this TEnum enumValue, string? paramName)
-    where TEnum : struct, Enum
-    => new(paramName, (int)(object)enumValue, typeof(TEnum));
+    this TEnum enumValue,
+    string? paramName)
+where TEnum : struct, Enum
+=> new(paramName, (int)(object)enumValue, typeof(TEnum));
 ```
 
 ---
