@@ -60,16 +60,18 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
 
 | Type Parameter | Constraint | Usage Context | Purpose |
 |---------------|------------|---------------|---------|
-| **`TStruct`** | `where TStruct : struct` | Methods and types ending with `Returns` | Non-nullable `ValueType` expected as test return value |
-| **`TException`** | `where TException : Exception` | Methods and types ending with `Throws` | Expected `Exception` type to be thrown |
+| **`TResult`** | `where TResult : notnull` | All generic `ITestdata` extension | Represents a non‑nullable type used as the expected test result or its description |
+| **`TStruct`** | `where TStruct : struct` | Methods and types ending with `Returns` | Represents a non‑nullable `ValueType` (primitive, enum, or custom struct) expected as the test return value  |
+| **`TException`** | `where TException : Exception` | Methods and types ending with `Throws` | Represents the compile type of the expected `Exception` to be thrown |
 | **`T1`-`T9`** | *(none)* | `ITestData` concrete implementations and test data generation | General purpose test parameters of any type |
 
 **Key characteristics**:  
-- **`TStruct`** is exclusively used for value return type scenarios  
-- **`TException`** appears only in exception testing contexts  
-- **Consistent suffix rules**:  
-  - `Returns` → Always uses `TStruct`  
-  - `Throws` → Always uses `TException`  
+- **`TResult`** — used by all generic `ITestData` extensions for describing expected outcomes  
+- **`TStruct`** — reserved exclusively for value‑return scenarios, ensuring compile‑time enforcement of non‑nullable `ValueType` results  
+- **`TException`** — appears only in exception testing contexts  
+- **Consistent suffix rules**: 
+  - `Returns` → Always uses `TStruct` to denote value‑returning test cases  
+  - `Throws` → Always uses `TException` to denote exception‑expecting test cases  
 
 ---
 
@@ -270,7 +272,7 @@ All factory-created records are immutable (C# record types), ensuring:
 ---
 
 ### `ArgsCode`  
-  Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, selected properties, or flattened argument arrays.
+  Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, or a flattened argument array of selected properties of the instance.
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.Statics;
