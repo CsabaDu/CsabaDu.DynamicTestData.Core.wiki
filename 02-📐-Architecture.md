@@ -466,8 +466,6 @@ namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
 public abstract record TestData(string Definition) : ITestData
 {
-    public string TestCaseName => GetTestCaseName();
-
     public abstract string GetTestCaseName();
 
     protected string GetTestCaseName(string result)
