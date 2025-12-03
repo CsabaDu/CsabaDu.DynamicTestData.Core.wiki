@@ -212,15 +212,6 @@ public abstract record TestData(string Definition) : ITestData
 {
     public object?[] ToParams(
         ArgsCode argsCode,
-        PropsCode propsCode,
-        out string testCaseName)
-    {
-        testCaseName = GetTestCaseName();
-        return ToParams(argsCode, propsCode);
-    }
-
-    public object?[] ToParams(
-        ArgsCode argsCode,
         PropsCode propsCode)
     {
         object?[] args = ToArgs(argsCode);
@@ -241,6 +232,16 @@ public abstract record TestData(string Definition) : ITestData
         // Local methods:
         // 'object?[] argsWithoutTestCaseName()'
         // 'object?[] argsWithoutExpectedIf(bool typeMatches)'
+    }
+
+    // Overload of the conversion contract that exposes the canonical test case name.
+    public object?[] ToParams(
+        ArgsCode argsCode,
+        PropsCode propsCode,
+        out string testCaseName)
+    {
+        testCaseName = GetTestCaseName();
+        return ToParams(argsCode, propsCode);
     }
 }
 ```
