@@ -553,19 +553,13 @@ public static class TestDataFactory
         string definition,
         string expected,
         T1? arg1)
-    => new(
-        definition,
-        expected,
-        arg1);
+    => new(definition, expected, arg1);
 
     public static TestData<T1, T2> CreateTestData<T1, T2>(
         string definition,
         string expected,
         T1? arg1, T2? arg2)
-    => new(
-        definition,
-        expected,
-        arg1, arg2);
+    => new(definition, expected, arg1, arg2);
 
     // Additional overloads up to T9.
 }
@@ -585,20 +579,14 @@ public static class TestDataFactory
         TStruct expected,
         T1? arg1)
     where TStruct : struct
-    => new(
-        definition,
-        expected,
-        arg1);
+    => new(definition, expected, arg1);
 
     public static TestDataReturns<TStruct, T1, T2> CreateTestDataReturns<TStruct, T1, T2>(
         string definition,
         TStruct expected,
         T1? arg1, T2? arg2)
     where TStruct : struct
-    => new(
-        definition,
-        expected,
-        arg1, arg2);
+    => new(definition, expected, arg1, arg2);
 
     // Additional overloads up to T9.
 }
@@ -618,20 +606,14 @@ public static class TestDataFactory
         TException expected,
         T1? arg1)
     where TException : Exception
-    => new(
-        definition,
-        expected,
-        arg1);
+    => new(definition, expected, arg1);
 
     public static TestDataThrows<TException, T1> CreateTestDataThrows<TException, T1>(
         string definition,
         TException expected,
         T1? arg1, T2? arg2)
     where TException : Exception
-    => new(
-        definition,
-        expected,
-        arg1, arg2);
+    => new(definition, expected, arg1, arg2);
 
     // Additional overloads up to T9.
 }
