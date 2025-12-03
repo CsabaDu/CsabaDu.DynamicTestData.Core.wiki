@@ -443,8 +443,6 @@ public static class TestDataFactory
 
 This mechanism ensures display names are consistent, deterministic, and aligned with the identity/equality foundation (`INamedTestCase`).
 
----
-
 ![DisplayName_Architect](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/Support/DisplayName_Architect.png)   
 
 ---
