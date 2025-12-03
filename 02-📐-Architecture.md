@@ -289,7 +289,9 @@ public abstract record TestData(string Definition) : ITestData
 }
 ```
 
-Implementations of `GetTestCaseName()` centralize this logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self‑documenting test case system used by `GetDisplayName()` and framework adapters.  
+---
+
+Implementations of `GetTestCaseName()` centralize this `Definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self‑documenting test case system used by `GetDisplayName()` and framework adapters.  
 
 - **`TestData<...>`**
 ```csharp
@@ -310,6 +312,8 @@ public record TestData<T1>(
 }
 ```
 
+---
+
 - **`TestDataReturns<TStruct, ...>`**
 
 ```csharp
@@ -328,6 +332,8 @@ where TStruct : struct
     => GetTestCaseName();
 }
 ```
+
+---
 
 - **`TestDataThrows<TException, ...>`**
 
