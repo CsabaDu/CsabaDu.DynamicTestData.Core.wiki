@@ -466,6 +466,8 @@ namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
 public abstract record TestData(string Definition) : ITestData
 {
+    public string TestCaseName => GetTestCaseName();
+
     public abstract string GetTestCaseName();
 
     protected string GetTestCaseName(string result)
@@ -500,9 +502,6 @@ public record TestData<T1>(
         string.IsNullOrWhiteSpace(Expected) ?
             nameof(Expected)
             : Expected);
-
-    public string TestCaseName
-    => GetTestCaseName();
 }
 ```
 
@@ -520,9 +519,6 @@ where TStruct : struct
     => GetTestCaseName(
         $"returns {Expected.ToString()
             ?? nameof(Expected)}");
-
-    public string TestCaseName
-    => GetTestCaseName();
 }
 ```
 
@@ -539,9 +535,6 @@ where TException : Exception
     public override sealed string GetTestCaseName()
     => GetTestCaseName(
         $"throws {Expected.GetType().Name}");
-
-    public string TestCaseName
-    => GetTestCaseName();
 }
 ```
 
