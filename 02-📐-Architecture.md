@@ -506,7 +506,7 @@ Test case names are generated to be concise and expressive. Each name combines t
 Naming follows a consistent pattern that appends an expectation clause to the scenario description. Typical expectation clauses include:
 - `['Definition' property value] => [descriptive expectation text]` for general positive result expectations  
 - `['Definition' property value] => returns [string representation of a non-nullable value]` for return-value assertions  
-- `['Definition' property value] => throws [exception type name]` for exception expectations
+- `['Definition' property value] => throws [exception runtime type name]` for exception expectations
 
 This intrinsic naming convention ensures that the display name itself communicates the test’s intent and expected outcome.
 
