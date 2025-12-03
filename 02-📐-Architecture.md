@@ -92,7 +92,7 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 
 ### Core
 **Role**: The non-generic base contract for all test data.  
-**Key concept**: `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and display name semantics.
+**Key concept**: `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and test case name semantics.
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Core.svg)  
 
@@ -262,7 +262,7 @@ The Core package defines template methods that concrete types implement to provi
 ---
 
 ### `string INamedTestCase.GetTestCasename()`  
-  Template method that returns the canonical test case name. Implementations centralize formatting and ensure consistent naming across all TestData types.
+  Abstract template method that returns the canonical test case name. This uniform test case name formatting is supported by the `protected string GetTestCaseName(string result)` method: 
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
@@ -284,59 +284,97 @@ public abstract record TestData(string Definition) : ITestData
         return $"{definition} => {result}";
     }
 }
+```
 
-// --------------------
-// 'TestData'
-// --------------------
+---
+---
+Here’s a refined version of your section, keeping it concise but precise, and aligned with the architectural intent:
+
+---
+
+### `string INamedTestCase.GetTestCaseName()`
+
+`GetTestCaseName()` is an **abstract template method** that defines the canonical naming contract for all test data records. It ensures that every `TestData` type produces a uniform, traceable test case name.  
+
+This formatting is supported by the protected helper:
+
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public abstract record TestData(string Definition) : ITestData
+{
+    public abstract string GetTestCaseName();
+
+    protected string GetTestCaseName(string result)
+    {
+        result = string.IsNullOrWhiteSpace(result) ?
+            nameof(result)
+            : result;
+
+        string definition = string.IsNullOrWhiteSpace(Definition) ?
+            nameof(Definition)
+            : Definition;
+
+        return $"{definition} => {result}";
+    }
+}
+```
+
+Implementations of `GetTestCaseName()` centralize this logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self‑documenting test case system used by `GetDisplayName()` and framework adapters.  
+
+- **`TestData<...>`**
+```csharp
 public record TestData<T1>(
     string Definition,
     string Expected,
     T1? Arg1)
 : TestData(Definition), ITestData<string, T1>
 {
-    public string TestCaseName
+    public override sealed string GetTestCaseName()
     => GetTestCaseName(
         string.IsNullOrWhiteSpace(Expected) ?
             nameof(Expected)
             : Expected);
 
-    public override sealed string GetTestCaseName()
-    => TestCaseName;
+    public string TestCaseName
+    => GetTestCaseName();
 }
+```
 
-// --------------------
-// 'TestDataReturns'
-// --------------------
+- **`TestDataReturns<TStruct, ...>`**
+
+```csharp
 public abstract record TestDataReturns<TStruct>(
     string Definition,
     TStruct Expected)
 : TestData(Definition), ITestDataReturns<TStruct>
 where TStruct : struct
 {
-    public string TestCaseName
+    public override sealed string GetTestCaseName()
     => GetTestCaseName(
         $"returns {Expected.ToString()
             ?? nameof(Expected)}");
 
-    public override sealed string GetTestCaseName()
-    => TestCaseName;
+    public string TestCaseName
+    => GetTestCaseName();
 }
+```
 
-// --------------------
-// 'TestDataThrows'
-// --------------------
+- **`TestDataThrows<TException, ...>`**
+
+```csharp
 public abstract record TestDataThrows<TException>(
     string Definition,
     TException Expected)
 : TestData(Definition), ITestDataThrows<TException>
 where TException : Exception
 {
-    public string TestCaseName
+    public override sealed string GetTestCaseName()
     => GetTestCaseName(
         $"throws {Expected.GetType().Name}");
 
-    public override sealed string GetTestCaseName()
-    => TestCaseName;
+    public string TestCaseName
+    => GetTestCaseName();
 }
 ```
 
