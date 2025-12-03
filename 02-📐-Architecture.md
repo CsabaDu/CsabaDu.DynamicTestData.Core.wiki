@@ -428,7 +428,6 @@ where TEnum : struct, Enum
 
 ---
 
-### **Summary**  
 The guard methods `Defined<TEnum>` and `GetInvalidEnumArgumentException<TEnum>` are small but **critical defensive components** of the Core architecture. By validating `ArgsCode` and `PropsCode` consistently, they ensure that conversion contracts remain **deterministic, safe, and self‑documenting**, reinforcing the stability and reliability of the `CsabaDu.DynamicTestData` ecosystem.
 
 ---
