@@ -9,8 +9,8 @@
 - [TestDataFactory Static Class](#TestDataFactory-Static-Class)  
 - [Strategy Enums](#Strategy-Enums)  
 - [Defensive Guard Methods for Enum Validation](#Defensive-Guard-Methods-for-Enum-Validation)
-- [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
 - [Template Methods](#Template-Methods)  
+- [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
 - [Conclusion](#Conclusion)  
 
 ---
@@ -664,6 +664,40 @@ These template methods form the stable extension points that concrete records im
 
 ---
 
+## Self-Documenting Test Case Names
+
+### Foundational Layer: Identity and Equality
+**Core contract**: `INamedTestCase` extends `IEquatable<INamedTestCase>` and is extended by `ITestData`.  
+**Responsibilities**:
+- Provide a stable, human-readable display name for each test case.  
+- Define equality semantics so semantically identical test cases are comparable and deduplicable.  
+**Architectural role**: This identity foundation underpins traceability, deterministic discovery, and meaningful diagnostics across frameworks.
+
+![CsabaDu_DynamicTestData_TestData_Foundation](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Foundation.svg)  
+
+---
+
+### Human-Readable Descriptive TestCase Names
+Test case names are generated to be concise and expressive. Each name combines the test method with a scenario description and an expectation clause, making failures immediately understandable without inspecting payloads or test code.
+
+---
+
+### Traceable Intrinsic Naming Logic
+Naming follows a consistent pattern that appends an expectation clause to the scenario description. Typical expectation clauses include:
+- `['Definition' property value] => [descriptive expectation text]` for general positive result expectations  
+- `['Definition' property value] => returns [string representation of a non-nullable value]` for return-value assertions  
+- `['Definition' property value] => throws [exception runtime type name]` for exception expectations
+
+This intrinsic naming convention ensures that the display name itself communicates the test’s intent and expected outcome.
+
+---
+
+### Display Name Creation Support
+
+The Core package provides a **centralized mechanism** for display name creation through the `TestDataFactory.GetDisplayName` method. This method unifies formatting rules by combining the test method name with the canonical test case name (from `INamedTestCase`). By centralizing this logic, the Core ensures that display names remain **consistent, stable, and predictable** across all DTOs, framework adapters, and consumers, supporting self‑documenting test cases and deterministic discovery.
+
+---
+
 #### Display Name Generation
 The `GetDisplayName` method composes a display name by:
 - Accepting a test method name and an `object?[]` array  
@@ -697,40 +731,6 @@ public static class TestDataFactory
 This mechanism ensures display names are consistent, deterministic, and aligned with the identity/equality foundation (`INamedTestCase`).
 
 ![DisplayName_Architect](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/Support/DisplayName_Architect.png)   
-
----
-
-## Self-Documenting Test Case Names
-
-### Foundational Layer: Identity and Equality
-**Core contract**: `INamedTestCase` extends `IEquatable<INamedTestCase>` and is extended by `ITestData`.  
-**Responsibilities**:
-- Provide a stable, human-readable display name for each test case.  
-- Define equality semantics so semantically identical test cases are comparable and deduplicable.  
-**Architectural role**: This identity foundation underpins traceability, deterministic discovery, and meaningful diagnostics across frameworks.
-
-![CsabaDu_DynamicTestData_TestData_Foundation](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Foundation.svg)  
-
----
-
-### Human-Readable Descriptive TestCase Names
-Test case names are generated to be concise and expressive. Each name combines the test method with a scenario description and an expectation clause, making failures immediately understandable without inspecting payloads or test code.
-
----
-
-### Traceable Intrinsic Naming Logic
-Naming follows a consistent pattern that appends an expectation clause to the scenario description. Typical expectation clauses include:
-- `['Definition' property value] => [descriptive expectation text]` for general positive result expectations  
-- `['Definition' property value] => returns [string representation of a non-nullable value]` for return-value assertions  
-- `['Definition' property value] => throws [exception runtime type name]` for exception expectations
-
-This intrinsic naming convention ensures that the display name itself communicates the test’s intent and expected outcome.
-
----
-
-### Display Name Creation Support
-
-The Core package provides a **centralized mechanism** for display name creation through the `TestDataFactory.GetDisplayName` method. This method unifies formatting rules by combining the test method name with the canonical test case name (from `INamedTestCase`). By centralizing this logic, the Core ensures that display names remain **consistent, stable, and predictable** across all DTOs, framework adapters, and consumers, supporting self‑documenting test cases and deterministic discovery.
 
 ---
 
