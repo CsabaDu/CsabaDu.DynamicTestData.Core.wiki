@@ -284,8 +284,13 @@ This intrinsic naming convention ensures that the display name itself communicat
 
 ---
 
+Here’s a refined version of your section, keeping it concise but sharper in tone and aligned with the architectural role of `GetDisplayName`:
+
+---
+
 ### Display Name Creation Support
-The Core package exposes a centralized mechanism for display name creation to ensure consistency across DTOs and adapters. This support centralizes formatting rules and ensures that display names remain stable and predictable across different consumers.
+
+The Core package provides a **centralized mechanism** for display name creation through the `TestDataFactory.GetDisplayName` method. This method unifies formatting rules by combining the test method name with the canonical test case name (from `INamedTestCase`). By centralizing this logic, the Core ensures that display names remain **consistent, stable, and predictable** across all DTOs, framework adapters, and consumers, supporting self‑documenting test cases and deterministic discovery.
 
 ![DisplayName_Architect](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/Support/DisplayName_Architect.png)   
 
