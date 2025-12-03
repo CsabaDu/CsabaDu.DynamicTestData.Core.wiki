@@ -261,37 +261,6 @@ The Core package defines template methods that concrete types implement to provi
 
 ---
 
-### `string INamedTestCase.GetTestCasename()`  
-  Abstract template method that returns the canonical test case name. This uniform test case name formatting is supported by the `protected string GetTestCaseName(string result)` method: 
-
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
-
-public abstract record TestData(string Definition) : ITestData
-{
-    public abstract string GetTestCaseName();
-
-    protected string GetTestCaseName(string result)
-    {
-        result = string.IsNullOrWhiteSpace(result) ?
-            nameof(result)
-            : result;
-
-        string definition = string.IsNullOrWhiteSpace(Definition) ?
-            nameof(Definition)
-            : Definition;
-
-        return $"{definition} => {result}";
-    }
-}
-```
-
----
----
-Here’s a refined version of your section, keeping it concise but precise, and aligned with the architectural intent:
-
----
-
 ### `string INamedTestCase.GetTestCaseName()`
 
 `GetTestCaseName()` is an **abstract template method** that defines the canonical naming contract for all test data records. It ensures that every `TestData` type produces a uniform, traceable test case name.  
