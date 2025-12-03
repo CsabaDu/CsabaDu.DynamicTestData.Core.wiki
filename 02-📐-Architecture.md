@@ -1,9 +1,9 @@
 # CsabaDu.DynamicTestData.Core — Architecture
 
 - [Overview](#Overview)  
-- [Namespaces](#Namespaces)  
 - [Core Test Data Concepts](#Core-Test-Data-Concepts)  
 - [Type Naming Conventions](#Type-Naming-Conventions)  
+- [Namespaces](#Namespaces)  
 - [Interface Segregation](#Interface-Segregation)  
 - [Four-layered DTO](#Four-layered-DTO)  
 - [TestDataFactory Static Class](#TestDataFactory-Static-Class)  
@@ -16,25 +16,8 @@
 ---
 
 ## Overview
+
 **CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the *CsabaDu.DynamicTestData* ecosystem. Its goals are to make test intent explicit, preserve compile-time safety, enable predictable runtime behavior, and produce traceable, human-readable test case names for deterministic test discovery and diagnostics.
-
----
-
-## Namespaces
-The Core package is organized to separate contracts, concrete types, and supporting utilities:
-
-- **CsabaDu.DynamicTestData.Core.Statics**  
-  Strategy enums, static helpers, and conversion utilities.  
-
-- **CsabaDu.DynamicTestData.Core.Interfaces**  
-  Contracts for identity, equality, and intent signaling.  
-
-- **CsabaDu.DynamicTestData.Core.TestDataTypes**  
-  Concrete DTO records and the hierarchical TestData types.  
-
-![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
-
-This namespace layout promotes discoverability and clear responsibilities for adapter authors and consumers.
 
 ---
 
@@ -75,6 +58,26 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
   - `Throws` → Always uses `TException` to denote exception‑expecting test cases  
 
 ---
+
+
+## Namespaces
+The Core package is organized to separate contracts, concrete types, and supporting utilities:
+
+- **CsabaDu.DynamicTestData.Core.Statics**  
+  Strategy enums, static helpers, and conversion utilities.  
+
+- **CsabaDu.DynamicTestData.Core.Interfaces**  
+  Contracts for identity, equality, and intent signaling.  
+
+- **CsabaDu.DynamicTestData.Core.TestDataTypes**  
+  Concrete DTO records and the hierarchical TestData types.  
+
+![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
+
+This namespace layout promotes discoverability and clear responsibilities for adapter authors and consumers.
+
+---
+
 
 ## Interface Segregation
 The architecture follows the Interface Segregation Principle: small, focused interfaces expose only the members required by a consumer. This minimizes coupling and enables multiple access patterns:
