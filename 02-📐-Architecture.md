@@ -316,7 +316,6 @@ public record TestData<T1>(
 ---
 
 - **`TestDataReturns<TStruct, ...>`**
-
 ```csharp
 public abstract record TestDataReturns<TStruct>(
     string Definition,
@@ -337,7 +336,6 @@ where TStruct : struct
 ---
 
 - **`TestDataThrows<TException, ...>`**
-
 ```csharp
 public abstract record TestDataThrows<TException>(
     string Definition,
@@ -357,7 +355,7 @@ where TException : Exception
 ---
 
 ### `object?[] ITestData.ToArgs(ArgsCode)`  
-  Template method that extracts argument arrays from a TestData instance according to the provided `ArgsCode`. Implementations ensure consistent conversion logic for framework adapters.
+  Virtual template method that converts a `TestData` instance into an argument array according to the provided `ArgsCode`. This ensures consistent conversion logic for framework adapters and supports both instance‑based and property‑based strategies.
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
@@ -372,36 +370,59 @@ public abstract record TestData(string Definition) : ITestData
         _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
     };
 }
+```
 
-// --------------------
-// 'TestData'
-// --------------------
-public record TestData<T1>(
-    string Definition,
-    string Expected,
-    T1? Arg1)
+**Extension Method:** `object?[] Add<T>(this object?[], ArgsCode, T?)`  
+
+**Purpose:**  
+Provides a uniform way to append arguments to the base array depending on the `ArgsCode`.  
+- `Instance` mode → returns the original array unchanged (record itself already included).  
+- `Properties` mode → appends the new argument value to the array.  
+
+```csharp
+namespace CsabaDu.DynamicTestData.Core.Statics;
+
+public static class Extensions
+{
+    public static object?[] Add<T>(
+        this object?[] args,
+        ArgsCode argsCode,
+        T? newArg)
+    => argsCode switch
+    {
+        ArgsCode.Instance => args,
+        ArgsCode.Properties => [.. args, newArg],
+        _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
+    };
+}
+```
+
+All overrides of `ToArgs(ArgsCode)` in the derived generic `TestData` records call the `Add<T>` extension method, ensuring consistent argument expansion:
+
+---
+
+- **`TestData<...>`**
+```csharp
+public record TestData<T1>(string Definition, string Expected, T1? Arg1)
 : TestData(Definition), ITestData<string, T1>
 {
     public override object?[] ToArgs(ArgsCode argsCode)
     => base.ToArgs(argsCode).Add(argsCode, Arg1);
 }
 
-public record TestData<T1, T2>(
-    string Definition,
-    string Expected,
-    T1? Arg1, T2? Arg2)
+public record TestData<T1, T2>(string Definition, string Expected, T1? Arg1, T2? Arg2)
 : TestData<T1>(Definition, Expected, Arg1), ITestData<string, T1, T2>
 {
     public override object?[] ToArgs(ArgsCode argsCode)
     => base.ToArgs(argsCode).Add(argsCode, Arg2);
 }
+```
 
-// --------------------
-// 'TestDataReturns'
-// --------------------
-public abstract record TestDataReturns<TStruct>(
-    string Definition,
-    TStruct Expected)
+---
+
+- **`TestDataReturns<TStruct, ...>`**
+```csharp
+public abstract record TestDataReturns<TStruct>(string Definition, TStruct Expected)
 : TestData(Definition), ITestDataReturns<TStruct>
 where TStruct : struct
 {
@@ -409,41 +430,29 @@ where TStruct : struct
     => base.ToArgs(argsCode).Add(argsCode, Expected);
 }
 
-public record TestDataReturns<TStruct, T1>(
-    string Definition,
-    TStruct Expected,
-    T1? Arg1)
-: TestDataReturns<TStruct>(
-    Definition,
-    Expected),
-    ITestData<TStruct, T1>
+public record TestDataReturns<TStruct, T1>(string Definition, TStruct Expected, T1? Arg1)
+: TestDataReturns<TStruct>(Definition, Expected), ITestData<TStruct, T1>
 where TStruct : struct
 {
     public override object?[] ToArgs(ArgsCode argsCode)
     => base.ToArgs(argsCode).Add(argsCode, Arg1);
 }
 
-public record TestDataReturns<TStruct, T1, T2>(
-    string Definition,
-    TStruct Expected,
-    T1? Arg1, T2? Arg2)
-: TestDataReturns<TStruct, T1>(
-    Definition,
-    Expected,
-    Arg1),
-    ITestData<TStruct, T1, T2>
+public record TestDataReturns<TStruct, T1>(string Definition, TStruct Expected, T1? Arg1, T2? Arg2)
+: TestDataReturns<TStruct>(Definition, Expected, T1), ITestData<TStruct, T1, T2>
 where TStruct : struct
 {
     public override object?[] ToArgs(ArgsCode argsCode)
     => base.ToArgs(argsCode).Add(argsCode, Arg2);
 }
 
-// --------------------
-// 'TestDataThrows'
-// --------------------
-public abstract record TestDataThrows<TException>(
-    string Definition,
-    TException Expected)
+```
+
+---
+
+- **`TestDataThrows<TException, ...>`**
+```csharp
+public abstract record TestDataThrows<TException>(string Definition, TException Expected)
 : TestData(Definition), ITestDataThrows<TException>
 where TException : Exception
 {
@@ -451,35 +460,25 @@ where TException : Exception
     => base.ToArgs(argsCode).Add(argsCode, Expected);
 }
 
-public record TestDataThrows<TException, T1>(
-    string Definition,
-    TException Expected,
-    T1? Arg1)
-: TestDataThrows<TException>(
-    Definition,
-    Expected),
-    ITestData<TException, T1>
+public record TestDataThrows<TException, T1>(string Definition, TException Expected, T1? Arg1)
+: TestDataThrows<TException>(Definition, Expected), ITestData<TException, T1>
 where TException : Exception
 {
     public override object?[] ToArgs(ArgsCode argsCode)
     => base.ToArgs(argsCode).Add(argsCode, Arg1);
 }
 
-public record TestDataThrows<TException, T1, T2>(
-    string Definition,
-    TException Expected,
-    T1? Arg1, T2? Arg2)
-: TestDataThrows<TException, T1>(
-    Definition,
-    Expected,
-    Arg1),
-    ITestData<TException, T1, T2>
+public record TestDataThrows<TException, T1>(string Definition, TException Expected, T1? Arg1, T2? Arg2)
+: TestDataThrows<TException>(Definition, Expected, T1), ITestData<TException, T1, T2>
 where TException : Exception
 {
     public override object?[] ToArgs(ArgsCode argsCode)
     => base.ToArgs(argsCode).Add(argsCode, Arg2);
 }
 ```
+
+---
+
 
 These template methods form the stable extension points that concrete records implement to participate in display name generation and row conversion.
 
