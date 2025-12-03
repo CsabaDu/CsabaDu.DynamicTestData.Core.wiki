@@ -6,8 +6,8 @@
 - [Type Naming Conventions](#Type-Naming-Conventions)  
 - [Interface Segregation](#Interface-Segregation)  
 - [Four-layered DTO](#Four-layered-DTO)  
-- [Strategy Enums](#Strategy-Enums)  
 - [TestDataFactory Static Class](#TestDataFactory-Static-Class)  
+- [Strategy Enums](#Strategy-Enums)  
 - [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
 - [Template Methods](#Template-Methods)  
 - [Conclusion](#Conclusion)  
@@ -142,6 +142,127 @@ This architecture enables type-safe test data composition while maintaining intu
 
 ---
 
+## `TestDataFactory` Static Class
+
+**TestDataFactory** is the centralized creation point for all test data records within the Core module. This static utility class provides a unified, type‑safe API for constructing the hierarchical DTOs defined in the four‑layered architecture, ensuring consistent instantiation patterns, immutability, and architectural compliance.
+
+---
+
+### Architectural Role
+The factory acts as the **architectural gatekeeper** between test case definition and concrete instantiation. It enforces Core standards, interface hierarchies, and naming conventions, while integrating seamlessly with strategy enums and adapter infrastructure.
+
+---
+
+### Key Responsibilities
+
+#### Centralized Creation Logic
+TestDataFactory consolidates instantiation into three specialized categories:
+
+---
+
+1. **General Test Data** — `CreateTestData<T1>` through `CreateTestData<T1, ..., T9>`  
+
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public static class TestDataFactory
+{
+    public static TestData<T1> CreateTestData<T1>(
+        string definition,
+        string expected,
+        T1? arg1)
+    => new(definition, expected, arg1);
+
+    public static TestData<T1, T2> CreateTestData<T1, T2>(
+        string definition,
+        string expected,
+        T1? arg1, T2? arg2)
+    => new(definition, expected, arg1, arg2);
+
+    // Additional overloads up to T9.
+}
+```
+
+---
+
+2. **Return Value Specialization** — `CreateTestDataReturns<TStruct, T1, ..., T9>` (constrained to `struct`)  
+
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public static class TestDataFactory
+{
+    public static TestDataReturns<TStruct, T1> CreateTestDataReturns<TStruct, T1>(
+        string definition,
+        TStruct expected,
+        T1? arg1)
+    where TStruct : struct
+    => new(definition, expected, arg1);
+
+    public static TestDataReturns<TStruct, T1, T2> CreateTestDataReturns<TStruct, T1, T2>(
+        string definition,
+        TStruct expected,
+        T1? arg1, T2? arg2)
+    where TStruct : struct
+    => new(definition, expected, arg1, arg2);
+
+    // Additional overloads up to T9.
+}
+```
+
+---
+
+3. **Exception Expectation** — `CreateTestDataThrows<TException, T1, ..., T9>` (constrained to `Exception`)
+
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public static class TestDataFactory
+{
+    public static TestDataThrows<TException, T1> CreateTestDataThrows<TException, T1>(
+        string definition,
+        TException expected,
+        T1? arg1)
+    where TException : Exception
+    => new(definition, expected, arg1);
+
+    public static TestDataThrows<TException, T1> CreateTestDataThrows<TException, T1>(
+        string definition,
+        TException expected,
+        T1? arg1, T2? arg2)
+    where TException : Exception
+    => new(definition, expected, arg1, arg2);
+
+    // Additional overloads up to T9.
+}
+```
+
+---
+
+#### Thread Safety Through Immutability
+All factory-created records are immutable (C# record types), ensuring:
+- Safe reuse across test runs  
+- No race conditions in concurrent execution  
+- Stateless, thread-safe creation without synchronization overhead
+
+---
+
+### Architectural Benefits
+- **Consistency Enforcement** — All records conform to interface layering and marker contracts  
+- **Type Safety** — Compile-time constraints for return and exception types  
+- **Framework Readiness** — Predictable structure for adapter consumption  
+- **Single Evolution Point** — Centralized logic for future extensions  
+- **Thread Safety** — Immutable records and stateless methods support safe concurrency
+
+---
+
+### Performance Considerations
+- **Compile-Time Resolution** — Eliminates runtime reflection overhead  
+- **Minimal Allocation** — Direct object creation without wrappers  
+- **Caching Potential** — Immutable instances can be safely reused and cached
+
+---
+
 ## Strategy Enums
 
 **Purpose**: Strategy enums control how TestData is converted into framework rows or argument arrays, enabling adapters to choose representation without altering DTOs.
@@ -256,164 +377,6 @@ public abstract record TestData(string Definition) : ITestData
 
 ---
 
-## `TestDataFactory` Static Class
-
-**TestDataFactory** is the centralized creation point for all test data records within the Core module. This static utility class provides a unified, type‑safe API for constructing the hierarchical DTOs defined in the four‑layered architecture, ensuring consistent instantiation patterns, immutability, and architectural compliance.
-
----
-
-### Architectural Role
-The factory acts as the **architectural gatekeeper** between test case definition and concrete instantiation. It enforces Core standards, interface hierarchies, and naming conventions, while integrating seamlessly with strategy enums and adapter infrastructure.
-
----
-
-### Key Responsibilities
-
-#### Centralized Creation Logic
-TestDataFactory consolidates instantiation into three specialized categories:
-
----
-
-1. **General Test Data** — `CreateTestData<T1>` through `CreateTestData<T1, ..., T9>`  
-
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
-
-public static class TestDataFactory
-{
-    public static TestData<T1> CreateTestData<T1>(
-        string definition,
-        string expected,
-        T1? arg1)
-    => new(definition, expected, arg1);
-
-    public static TestData<T1, T2> CreateTestData<T1, T2>(
-        string definition,
-        string expected,
-        T1? arg1, T2? arg2)
-    => new(definition, expected, arg1, arg2);
-
-    // Additional overloads up to T9.
-}
-```
-
----
-
-2. **Return Value Specialization** — `CreateTestDataReturns<TStruct, T1, ..., T9>` (constrained to `struct`)  
-
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
-
-public static class TestDataFactory
-{
-    public static TestDataReturns<TStruct, T1> CreateTestDataReturns<TStruct, T1>(
-        string definition,
-        TStruct expected,
-        T1? arg1)
-    where TStruct : struct
-    => new(definition, expected, arg1);
-
-    public static TestDataReturns<TStruct, T1, T2> CreateTestDataReturns<TStruct, T1, T2>(
-        string definition,
-        TStruct expected,
-        T1? arg1, T2? arg2)
-    where TStruct : struct
-    => new(definition, expected, arg1, arg2);
-
-    // Additional overloads up to T9.
-}
-```
-
----
-
-3. **Exception Expectation** — `CreateTestDataThrows<TException, T1, ..., T9>` (constrained to `Exception`)
-
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
-
-public static class TestDataFactory
-{
-    public static TestDataThrows<TException, T1> CreateTestDataThrows<TException, T1>(
-        string definition,
-        TException expected,
-        T1? arg1)
-    where TException : Exception
-    => new(definition, expected, arg1);
-
-    public static TestDataThrows<TException, T1> CreateTestDataThrows<TException, T1>(
-        string definition,
-        TException expected,
-        T1? arg1, T2? arg2)
-    where TException : Exception
-    => new(definition, expected, arg1, arg2);
-
-    // Additional overloads up to T9.
-}
-```
-
----
-
-#### Thread Safety Through Immutability
-All factory-created records are immutable (C# record types), ensuring:
-- Safe reuse across test runs  
-- No race conditions in concurrent execution  
-- Stateless, thread-safe creation without synchronization overhead
-
----
-
-#### Display Name Generation
-The `GetDisplayName` method composes a display name by:
-- Accepting a test method name and an `object?[]` array  
-- The array is typically produced by `ITestData.ToArgs` or `ToParams(ArgsCode, PropsCode.TestCaseName)`  
-- Depending on `ArgsCode`:
-  - **Instance** → array contains the `ITestData` record; `ToString()` returns `GetTestCaseName()`  
-  - **Properties** → array contains property values; first item is the `TestCaseName` property  
-- The method combines the test method name with the extracted test case name to produce a traceable, human-readable identifier
-
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
-
-public static class TestDataFactory
-{
-    public static string? GetDisplayName(
-        string? testMethodName,
-        params object?[]? args)
-    {
-        if (string.IsNullOrEmpty(testMethodName)) return null;
-
-        var testCaseName = args?.FirstOrDefault();
-        return !string.IsNullOrEmpty(testCaseName?.ToString()) ?
-            $"{testMethodName}(testData: {testCaseName})"
-            : null;
-    }
-}
-```
-
-This mechanism ensures display names are consistent, deterministic, and aligned with the identity/equality foundation (`INamedTestCase`).
-
----
-
-### Architectural Benefits
-- **Consistency Enforcement** — All records conform to interface layering and marker contracts  
-- **Type Safety** — Compile-time constraints for return and exception types  
-- **Framework Readiness** — Predictable structure for adapter consumption  
-- **Single Evolution Point** — Centralized logic for future extensions  
-- **Thread Safety** — Immutable records and stateless methods support safe concurrency
-
----
-
-### Performance Considerations
-- **Compile-Time Resolution** — Eliminates runtime reflection overhead  
-- **Minimal Allocation** — Direct object creation without wrappers  
-- **Caching Potential** — Immutable instances can be safely reused and cached
-
----
-
-### Summary
-The `TestDataFactory` is not just a utility—it is an **architectural enforcer**. It guarantees that all test data records are created consistently, safely, and traceably. By combining centralized creation logic, strategy-aware display name generation, and immutable design, it forms a robust foundation for scalable, maintainable, and framework-agnostic test automation.
-
----
-
 ## Self-Documenting Test Case Names
 
 ### Foundational Layer: Identity and Equality
@@ -449,6 +412,38 @@ Here’s a refined version of your section, keeping it concise but sharper in to
 ### Display Name Creation Support
 
 The Core package provides a **centralized mechanism** for display name creation through the `TestDataFactory.GetDisplayName` method. This method unifies formatting rules by combining the test method name with the canonical test case name (from `INamedTestCase`). By centralizing this logic, the Core ensures that display names remain **consistent, stable, and predictable** across all DTOs, framework adapters, and consumers, supporting self‑documenting test cases and deterministic discovery.
+
+#### Display Name Generation
+The `GetDisplayName` method composes a display name by:
+- Accepting a test method name and an `object?[]` array  
+- The array is typically produced by `ITestData.ToArgs` or `ToParams(ArgsCode, PropsCode.TestCaseName)`  
+- Depending on `ArgsCode`:
+  - **Instance** → array contains the `ITestData` record; `ToString()` returns `GetTestCaseName()`  
+  - **Properties** → array contains property values; first item is the `TestCaseName` property  
+- The method combines the test method name with the extracted test case name to produce a traceable, human-readable identifier
+
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public static class TestDataFactory
+{
+    public static string? GetDisplayName(
+        string? testMethodName,
+        params object?[]? args)
+    {
+        if (string.IsNullOrEmpty(testMethodName)) return null;
+
+        var testCaseName = args?.FirstOrDefault();
+        return !string.IsNullOrEmpty(testCaseName?.ToString()) ?
+            $"{testMethodName}(testData: {testCaseName})"
+            : null;
+    }
+}
+```
+
+This mechanism ensures display names are consistent, deterministic, and aligned with the identity/equality foundation (`INamedTestCase`).
+
+---
 
 ![DisplayName_Architect](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/Support/DisplayName_Architect.png)   
 
