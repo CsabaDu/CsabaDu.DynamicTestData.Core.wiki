@@ -395,13 +395,18 @@ The Core package defines **defensive guard methods** in the `Extensions` static 
 - **Usage:** Applied to `ArgsCode` and `PropsCode` in conversion methods (`ToArgs`, `ToParams`) to enforce correctness before processing.  
 
 ```csharp
-public static TEnum Defined<TEnum>(
-    this TEnum enumValue,
-    string? paramName)
-where TEnum : struct, Enum
-=> Enum.IsDefined(enumValue) ?
-    enumValue 
-    : throw enumValue.GetInvalidEnumArgumentException(paramName);
+namespace CsabaDu.DynamicTestData.Core.Statics;
+
+public static class Extensions
+{
+    public static TEnum Defined<TEnum>(
+        this TEnum enumValue,
+        string? paramName)
+    where TEnum : struct, Enum
+    => Enum.IsDefined(enumValue) ?
+        enumValue 
+        : throw enumValue.GetInvalidEnumArgumentException(paramName);
+}
 ```
 
 ---
@@ -412,11 +417,16 @@ where TEnum : struct, Enum
 - **Usage:** Called internally by `Defined<TEnum>` and other validation logic to ensure consistent exception formatting.  
 
 ```csharp
-public static InvalidEnumArgumentException GetInvalidEnumArgumentException<TEnum>(
-    this TEnum enumValue,
-    string? paramName)
-where TEnum : struct, Enum
-=> new(paramName, (int)(object)enumValue, typeof(TEnum));
+namespace CsabaDu.DynamicTestData.Core.Statics;
+
+public static class Extensions
+{
+    public static InvalidEnumArgumentException GetInvalidEnumArgumentException<TEnum>(
+        this TEnum enumValue,
+        string? paramName)
+    where TEnum : struct, Enum
+    => new(paramName, (int)(object)enumValue, typeof(TEnum));
+}
 ```
 
 ---
