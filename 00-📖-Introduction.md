@@ -1,70 +1,68 @@
-The **CsabaDu.DynamicTestData.Core** module is the foundation of the *CsabaDu.DynamicTestData* ecosystem, designed to bring **type safety, clarity, and maintainability** to data‑driven testing in .NET. It solves a recurring challenge in modern test frameworks: keeping test inputs, expected outcomes, and exception scenarios consistent and discoverable across diverse test suites.
+Here is a refined version of your section, focusing on clarity, conciseness, and a more impactful professional tone.
 
-At its center is a **type hierarchy** based on the Data Transfer Object (DTO) pattern. This hierarchy transports test‑case information across framework layers while ensuring compile‑time safety and runtime flexibility. Developers can explicitly express test intent—whether a test validates a successful return value, expects a specific exception, or confirms correct construction with valid parameters.
+---
 
-A standout feature is the **automatic test case naming system**, which generates descriptive, human‑readable names for each scenario. These names combine the test method with its data variant, eliminating ambiguity in parameterized test output and making failures immediately traceable.
+The **CsabaDu.DynamicTestData.Core** module is the foundation of the *CsabaDu.DynamicTestData* ecosystem, engineered to bring **type safety, explicit intent, and structural clarity** to data‑driven testing in .NET. It addresses a persistent challenge in modern test automation: maintaining consistent, discoverable, and compiler‑verified test specifications across diverse frameworks and test suites.
 
-The module also introduces **strategy enums** that define how test data is represented in generated rows. Strategies determine whether rows expose full test data instances or selected properties, giving developers flexibility without sacrificing type safety.
+At its heart is a **layered type hierarchy** of immutable Data Transfer Objects (DTOs). This hierarchy cleanly separates test data, expected outcomes, and metadata, enabling compile‑time validation while retaining the flexibility needed for runtime adaptation. Developers can declaratively specify test intent—whether a test expects a return value, a thrown exception, or a behavioral assertion—directly within the type system.
 
-The architecture is organized into a **four‑layer inheritance model** that balances abstraction and usability:
-- **Core interfaces** for universal access across all test types  
-- **Marker interfaces** for intent discovery and pattern matching  
-- **Generic constraints** for compile‑time validation of expectations  
-- **Concrete implementations** for type‑safe operations with full context  
+A defining feature is its **intrinsic, self‑documenting test case naming**. Each test scenario automatically generates a human‑readable, traceable identifier that combines the test method with a descriptive data variant, turning opaque parameterized test output into immediately actionable diagnostics.
 
-Together, these layers deliver a system that is expressive, extensible, and robust for enterprise‑scale testing.
+The module further introduces a **strategy‑based conversion system** via dedicated enums (`ArgsCode`, `PropsCode`). These strategies give adapters fine‑grained control over how test data is materialized into framework‑compatible rows—whether as full DTO instances or as flattened property sets—without altering the underlying model.
+
+This is all built upon a deliberate **four‑layer architectural model** that balances abstraction with concrete usability:
+- **Core layer**: Universal, non‑generic contracts for dynamic handling
+- **Depth layer**: Vertical specialization (general, returns, throws)
+- **Breadth layer**: Consistent generic interfaces across parameter counts
+- **Pattern layer**: Marker interfaces for intent discovery and routing
+
+The result is a cohesive, expressive, and robust foundation for building maintainable, large‑scale test suites.
 
 ---
 
 ### ✅ Benefits & Strengths
 
-**Zero‑Dependency Core**
-- Self‑contained, no external dependencies  
-- Framework‑agnostic, integrates with xUnit, NUnit, MSTest  
-- Pure .NET implementation leveraging modern C# features  
+**Architectural Integrity**
+- **Zero‑Dependency Core**: Pure .NET Standard implementation with no external dependencies.
+- **Framework‑Agnostic Design**: Seamlessly integrates with xUnit, NUnit, and MSTest via dedicated adapters.
+- **Immutability & Thread Safety**: Built on C# records, ensuring safe reuse and parallel execution.
 
-**Architectural Advantages**
-- Type‑safe test composition with compile‑time validation  
-- Explicit intent signaling via specialized interfaces (standard, returns, throws)  
-- Structured hierarchy enabling both broad access and specific operations  
-- Automatic traceability with descriptive test names  
+**Developer Experience & Productivity**
+- **Compile‑Time Safety**: Generic constraints prevent mismatched expectations (e.g., expecting an exception in a return‑value test).
+- **Explicit Intent Signaling**: Specialized interfaces (`ITestDataReturns`, `ITestDataThrows`) make test purpose unambiguous.
+- **Reduced Boilerplate**: Centralized factory and template methods eliminate repetitive test data construction code.
+- **Automated Traceability**: Descriptive test names are generated intrinsically, linking failures directly to their data variant.
 
-**Superior to Built‑in Types**
-- More expressive than xUnit’s `TheoryData`  
-- Richer hierarchy than `ITheoryDataRow`  
-- More structured than NUnit’s `TestCaseData`  
-- Compile‑time safety prevents common runtime mismatches  
+**Superiority to Built‑in Mechanisms**
+- **More Expressive than `TheoryData`/`TestCaseData`**: Richer model capturing intent, identity, and strategy.
+- **Structured beyond `ITheoryDataRow`**: Provides a full hierarchy for both generic and non‑generic consumption.
+- **Prevents Runtime Surprises**: Catches logic errors during compilation that typical row‑based approaches miss.
 
-**Developer Experience**
-- Reduced boilerplate through programmatic test data generation  
-- Consistent patterns across test types and frameworks  
-- Clear differentiation of test expectations  
-- Seamless transport across architectural layers  
+**Enterprise‑Grade Extensibility**
+- **Clean Separation of Concerns**: DTOs carry data; adapters handle framework integration.
+- **Strategy‑Based Configuration**: Decouples data definition from its representation in test reports.
+- **Consistent Patterns**: Uniform API across all test types and parameter counts reduces cognitive load.
 
 ---
 
-### ⚠️ Limitations & Considerations
+### ⚠️ Considerations & Trade-offs
 
 **Architectural Complexity**
-- Steeper learning curve due to advanced type systems and patterns  
-- Object creation overhead from multiple abstraction layers  
-- Larger memory footprint compared to simple collections  
+- **Learning Curve**: The advanced type system and layered model require initial investment to master.
+- **Abstraction Overhead**: Multiple layers of indirection may impact object creation performance in micro‑benchmarks (typically negligible in real‑world testing contexts).
 
-**Practical Constraints**
-- Risk of over‑engineering for simple test cases  
-- Requires team familiarity with generics and interface inheritance  
-- Less suited for rapid prototyping or ad‑hoc scenarios  
+**Practical Adoption**
+- **Best for Structured Codebases**: Optimal for large, long‑lived projects with complex domain logic; may be over‑engineered for simple or throw‑away tests.
+- **Team Skill Alignment**: Requires familiarity with advanced C# features (generics, pattern matching, immutable collections).
+- **Prototyping Speed**: Less fluid than inline arrays or tuples for quick, exploratory testing.
 
-**Use Case Specificity**
-- Optimized for enterprise‑scale testing, not small projects  
-- Structured approach less flexible than ad‑hoc test data creation  
-- Tightly coupled with C# type system  
+**When Simpler Alternatives May Suffice**
+- **Basic Parameterization**: For straightforward, stable test cases, built‑in types like `TheoryData` or `TestCaseData` are sufficient.
+- **Rapid Experimentation**: Manual collections or anonymous types can be faster for one‑off validation.
+- **Minimalist Contexts**: Projects with very simple testing needs may not require the full structural benefits.
 
-**When Simpler Alternatives Suffice**
-- `TheoryData` for basic xUnit parameterized tests  
-- `ITheoryDataRow` for simple row iteration  
-- `TestCaseData` for straightforward NUnit scenarios  
-- Manual collections for quick, experimental tests  
+**Design Philosophy Alignment**
+- **Opinionated Structure**: Favors explicit, compile‑time‑safe patterns over dynamic flexibility.
+- **Tight C# Integration**: Leverages the latest language features; less applicable to polyglot environments.
 
 ---
-
