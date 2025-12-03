@@ -399,8 +399,8 @@ public static TEnum Defined<TEnum>(
     this TEnum enumValue,
     string? paramName)
 where TEnum : struct, Enum
-=> Enum.IsDefined(enumValue) 
-    ? enumValue 
+=> Enum.IsDefined(enumValue) ?
+    enumValue 
     : throw enumValue.GetInvalidEnumArgumentException(paramName);
 ```
 
