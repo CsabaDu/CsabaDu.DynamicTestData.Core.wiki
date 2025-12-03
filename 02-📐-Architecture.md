@@ -315,7 +315,7 @@ public enum PropsCode
     // Useful for NUnit/TestNG style tests returning values
     Returns,
 
-    // Excludes the Expected property if the 'ITestData' instance implements
+    // Excludes also the 'Expected' property if the 'ITestData' instance implements
     // 'ITestDataThrows'. Otherwise, the 'Expected' property is included.
     Throws,
 }
