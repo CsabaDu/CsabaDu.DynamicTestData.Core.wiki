@@ -306,12 +306,13 @@ namespace CsabaDu.DynamicTestData.Core.Statics;
 public enum PropsCode
 {
     // Includes all properties of the 'ITestData' instance in the test data object array,
-    // including the 'TestCaseName' property. This is the most comprehensive inclusion option.
+    // including the test case name returned by 'GetTestCaseName()'.
+    // This is the most comprehensive inclusion option.
     // For MSTest: 'DynamicDataAttribute.DynamicDataDisplayName' can use
     // 'TestDataFactory.GetDisplayName' to construct the display name.
     TestCaseName,
 
-    // Includes all properties of the 'ITestData' instance except the 'TestCaseName' property.
+    // Includes all properties of the 'ITestData' instance except the test case name.
     // Most common case: Useful when the test case name isn't needed to be contained 
     // by the test data object array.
     Expected,
@@ -704,7 +705,7 @@ The `GetDisplayName` method composes a display name by:
 - The array is typically produced by `ITestData.ToArgs` or `ToParams(ArgsCode, PropsCode.TestCaseName)`  
 - Depending on `ArgsCode`:
   - **Instance** → array contains the `ITestData` record; `ToString()` returns `GetTestCaseName()`  
-  - **Properties** → array contains property values; first item is the `TestCaseName` property  
+  - **Properties** → array contains property values; first item is the test case name returned by `GetTestCaseName()`   
 - The method combines the test method name with the extracted test case name to produce a traceable, human-readable identifier
 
 ```csharp
