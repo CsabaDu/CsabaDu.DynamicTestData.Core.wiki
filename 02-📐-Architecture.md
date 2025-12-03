@@ -226,7 +226,7 @@ public static class TestDataFactory
     where TException : Exception
     => new(definition, expected, arg1);
 
-    public static TestDataThrows<TException, T1> CreateTestDataThrows<TException, T1>(
+    public static TestDataThrows<TException, T1> CreateTestDataThrows<TException, T1, T2>(
         string definition,
         TException expected,
         T1? arg1, T2? arg2)
