@@ -496,6 +496,8 @@ Implementations of `GetTestCaseName()` centralize this `Definition => result` lo
 
 - **`TestData<...>`**
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
 public record TestData<T1>(
     string Definition,
     string Expected,
@@ -511,6 +513,8 @@ public record TestData<T1>(
 
 - **`TestDataReturns<TStruct, ...>`**
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
 public abstract record TestDataReturns<TStruct>(
     string Definition,
     TStruct Expected)
@@ -529,6 +533,8 @@ where TStruct : struct
 
 - **`TestDataThrows<TException, ...>`**
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
 public abstract record TestDataThrows<TException>(
     string Definition,
     TException Expected)
@@ -594,6 +600,8 @@ All overrides of `ToArgs(ArgsCode)` in the derived generic `TestData` records ca
 
 - **`TestData<...>`**
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
 public record TestData<T1>(string Definition, string Expected, T1? Arg1)
 : TestData(Definition), ITestData<string, T1>
 {
@@ -613,6 +621,8 @@ public record TestData<T1, T2>(string Definition, string Expected, T1? Arg1, T2?
 
 - **`TestDataReturns<TStruct, ...>`**
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
 public abstract record TestDataReturns<TStruct>(string Definition, TStruct Expected)
 : TestData(Definition), ITestDataReturns<TStruct>
 where TStruct : struct
@@ -643,6 +653,8 @@ where TStruct : struct
 
 - **`TestDataThrows<TException, ...>`**
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
 public abstract record TestDataThrows<TException>(string Definition, TException Expected)
 : TestData(Definition), ITestDataThrows<TException>
 where TException : Exception
