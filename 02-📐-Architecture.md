@@ -465,16 +465,20 @@ public abstract record TestData(string Definition) : ITestData
 {
     public abstract string GetTestCaseName();
 
-    protected string GetTestCaseName(string? resultPrefix, string? result)
+    protected string GetTestCaseName(string? result)
     {
         string paramName = nameof(Definition);
         string definition = validated(Definition);
-        paramName = resultPrefix is null ? nameof(result) : "Expected";
+
+        var expected = this as IExpected;
+        bool isExpected = expected is not null;
+
+        paramName = isExpected ? "Expected" : nameof(result);
         result = validated(result);
 
-        return resultPrefix is null ?
-            $"{definition} => {result}"
-            : $"{definition} => {resultPrefix} {result}";
+        return isExpected ?
+            $"{definition} => {expected!.ResultPrefix} {result}"
+            : $"{definition} => {result}";
 
         #region Local function
         string validated(string? value)
@@ -499,7 +503,7 @@ public record TestData<T1>(
 : TestData(Definition), ITestData<string, T1>
 {
     public override sealed string GetTestCaseName()
-    => GetTestCaseName(null, Expected);
+    => GetTestCaseName(Expected);
 }
 ```
 
@@ -517,7 +521,7 @@ where TStruct : struct
     => "returns";
 
     public override sealed string GetTestCaseName()
-    => GetTestCaseName(ResultPrefix, Expected.ToString());
+    => GetTestCaseName(Expected.ToString());
 }
 ```
 
@@ -535,7 +539,7 @@ where TException : Exception
     => "throws";
 
     public override sealed string GetTestCaseName()
-    => GetTestCaseName(ResultPrefix, Expected.GetType().Name);
+    => GetTestCaseName(Expected.GetType().Name);
 }
 ```
 
