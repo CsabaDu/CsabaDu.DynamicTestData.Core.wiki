@@ -531,8 +531,8 @@ public abstract record TestDataThrows<TException>(
 : TestData(Definition), ITestDataThrows<TException>
 where TException : Exception
 {
-      public string ResultPrefix
-      => "throws";
+    public string ResultPrefix
+    => "throws";
 
     public override sealed string GetTestCaseName()
     => GetTestCaseName(ResultPrefix, Expected.GetType().Name);
