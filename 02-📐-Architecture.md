@@ -306,7 +306,7 @@ namespace CsabaDu.DynamicTestData.Core.Statics;
 public enum PropsCode
 {
     // Includes all properties of the 'ITestData' instance in the test data object array,
-    // including the test case name returned by 'GetTestCaseName()'.
+    // including the test case name returned by 'TestCaseName'.
     // This is the most comprehensive inclusion option.
     // For MSTest: 'DynamicDataAttribute.DynamicDataDisplayName' can use
     // 'TestDataFactory.GetDisplayName' to construct the display name.
@@ -368,7 +368,7 @@ public abstract record TestData(string Definition) : ITestData
         PropsCode propsCode,
         out string testCaseName)
     {
-        testCaseName = GetTestCaseName();
+        testCaseName = TestCaseName;
         return ToParams(argsCode, propsCode);
     }
 }
@@ -446,15 +446,15 @@ The guard methods `Defined<TEnum>` and `GetInvalidEnumArgumentException<TEnum>` 
 
 ---
 
-## Template Methods
+## Template Members
 
-The Core package defines template methods that concrete types implement to provide consistent naming and argument extraction behavior:
+The Core package defines template members that concrete types implement to provide consistent naming and argument extraction behavior:
 
 ---
 
-### `string INamedTestCase.GetTestCaseName()`
+### `string INamedTestCase.TestCaseName`
 
-`GetTestCaseName()` is an **abstract template method** that defines the canonical naming contract for all test data records. It ensures that every `TestData` type produces a uniform, traceable test case name.  
+`TestCaseName` is an **abstract template property** that defines the canonical naming contract for all test data records. It ensures that every `TestData` type produces a uniform, traceable test case name.  
 
 This formatting is supported by the protected helper:
 
@@ -463,7 +463,7 @@ namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
 public abstract record TestData(string Definition) : ITestData
 {
-    public abstract string GetTestCaseName();
+    public abstract string TestCaseName { get; }
 
     protected string GetTestCaseName(string? result)
     {
@@ -492,7 +492,7 @@ public abstract record TestData(string Definition) : ITestData
 
 ---
 
-Implementations of `GetTestCaseName()` centralize this `Definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self-documenting test case system used by `GetDisplayName()` and framework adapters.  
+Implementations of `TestCaseName` centralize this `Definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self-documenting test case system used by `GetDisplayName()` and framework adapters.  
 
 - **`TestData<...>`**
 ```csharp
@@ -504,7 +504,7 @@ public record TestData<T1>(
     T1? Arg1)
 : TestData(Definition), ITestData<string, T1>
 {
-    public override sealed string GetTestCaseName()
+    public override sealed string TestCaseName
     => GetTestCaseName(Expected);
 }
 ```
@@ -524,7 +524,7 @@ where TStruct : struct
     public string ResultPrefix
     => "returns";
 
-    public override sealed string GetTestCaseName()
+    public override sealed string TestCaseName
     => GetTestCaseName(Expected.ToString());
 }
 ```
@@ -544,7 +544,7 @@ where TException : Exception
     public string ResultPrefix
     => "throws";
 
-    public override sealed string GetTestCaseName()
+    public override sealed string TestCaseName
     => GetTestCaseName(Expected.GetType().Name);
 }
 ```
@@ -563,7 +563,7 @@ public abstract record TestData(string Definition) : ITestData
     => argsCode switch
     {
         ArgsCode.Instance => [this],
-        ArgsCode.Properties => [GetTestCaseName()],
+        ArgsCode.Properties => [TestCaseName],
         _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
     };
 }
@@ -729,8 +729,8 @@ The `GetDisplayName` method composes a display name by:
 - Accepting a test method name and an `object?[]` array  
 - The array is typically produced by `ITestData.ToArgs` or `ToParams(ArgsCode, PropsCode.TestCaseName)`  
 - Depending on `ArgsCode`:
-  - **Instance** → array contains the `ITestData` record; `ToString()` returns `GetTestCaseName()`  
-  - **Properties** → array contains property values; first item is the test case name returned by `GetTestCaseName()`   
+  - **Instance** → array contains the `ITestData` record; `ToString()` returns `TestCaseName`  
+  - **Properties** → array contains property values; first item is the test case name returned by `TestCaseName`   
 - The method combines the test method name with the extracted test case name to produce a traceable, human-readable identifier
 
 ```csharp
