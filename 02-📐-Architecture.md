@@ -473,7 +473,7 @@ public abstract record TestData(string Definition) : ITestData
         var expected = this as IExpected;
         bool isExpected = expected is not null;
 
-        paramName = isExpected ? "Expected" : nameof(result);
+        paramName = isExpected ? nameof(expected) : nameof(result);
         result = validated(result);
 
         return isExpected ?
