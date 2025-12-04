@@ -1,4 +1,4 @@
-# CsabaDu.DynamicTestData.Core — Architecture
+# CsabaDu.DynamicTestData.Core - Architecture
 
 - [Overview](#Overview)  
 - [Core Test Data Concepts](#Core-Test-Data-Concepts)  
@@ -24,17 +24,17 @@
 ## Core Test Data Concepts
 The Core module models test cases as immutable, intent-bearing DTOs. Key concepts:
 
-- **Identity and Equality** — Every test case exposes a stable, human-readable identity and implements semantic equality to support deduplication and grouping.
+- **Identity and Equality** - Every test case exposes a stable, human-readable identity and implements semantic equality to support deduplication and grouping.
 
-- **Intent Signaling** — Interfaces explicitly indicate whether a test expects a return value, an exception, or a standard assertion, enabling adapters and runners to route handling appropriately.
+- **Intent Signaling** - Interfaces explicitly indicate whether a test expects a return value, an exception, or a standard assertion, enabling adapters and runners to route handling appropriately.
 
-- **Type Safety** — Generic interfaces and concrete records enforce compile-time validation of payloads and expected outcomes.
+- **Type Safety** - Generic interfaces and concrete records enforce compile-time validation of payloads and expected outcomes.
 
-- **Traceability** — Built-in display name generation ties a test method and its data variant to a descriptive label that appears in test output.
+- **Traceability** - Built-in display name generation ties a test method and its data variant to a descriptive label that appears in test output.
 
-- **Separation of Concerns** — DTOs carry data and metadata only; behavior and framework integration are handled by adapters and higher-level packages.  
+- **Separation of Concerns** - DTOs carry data and metadata only; behavior and framework integration are handled by adapters and higher-level packages.  
 
-- **Strategy** — Independent configuration surface that governs how test data is represented when converted into framework-compatible rows.
+- **Strategy** - Independent configuration surface that governs how test data is represented when converted into framework-compatible rows.
 
 ---
 
@@ -44,18 +44,18 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
 
 | Type Parameter | Constraint | Usage Context | Purpose |
 |---------------|------------|---------------|---------|
-| **`TResult`** | `where TResult : notnull` | All generic `ITestdata` extension | Represents a non‑nullable type used as the expected test result or its description |
-| **`TStruct`** | `where TStruct : struct` | Methods and types ending with `Returns` | Represents a non‑nullable `ValueType` (primitive, enum, or custom struct) expected as the test return value  |
+| **`TResult`** | `where TResult : notnull` | All generic `ITestdata` extension | Represents a non-nullable type used as the expected test result or its description |
+| **`TStruct`** | `where TStruct : struct` | Methods and types ending with `Returns` | Represents a non-nullable `ValueType` (primitive, enum, or custom struct) expected as the test return value  |
 | **`TException`** | `where TException : Exception` | Methods and types ending with `Throws` | Represents the compile type of the expected `Exception` to be thrown |
 | **`T1`-`T9`** | *(none)* | `ITestData` concrete implementations and test data generation | General purpose test parameters of any type |
 
 **Key characteristics**:  
-- **`TResult`** — used by all generic `ITestData` extensions for describing expected outcomes  
-- **`TStruct`** — reserved exclusively for value‑return scenarios, ensuring compile‑time enforcement of non‑nullable `ValueType` results  
-- **`TException`** — appears only in exception testing contexts  
+- **`TResult`** - used by all generic `ITestData` extensions for describing expected outcomes  
+- **`TStruct`** - reserved exclusively for value-return scenarios, ensuring compile-time enforcement of non-nullable `ValueType` results  
+- **`TException`** - appears only in exception testing contexts  
 - **Consistent suffix rules**: 
-  - `Returns` → Always uses `TStruct` to denote value‑returning test cases  
-  - `Throws` → Always uses `TException` to denote exception‑expecting test cases  
+  - `Returns` → Always uses `TStruct` to denote value-returning test cases  
+  - `Throws` → Always uses `TException` to denote exception-expecting test cases  
 
 ---
 
@@ -108,9 +108,9 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 **Role**: Progressive vertical specialization through generic type parameters.  
 **Structure**: A family of concrete records that scale from single-parameter to nine-parameter variants, including specialized branches for return-value and exception expectations.  
 **Examples of branches**:  
-- `TestData<T1, ..., T9>` — general purpose test data records  
-- `TestDataReturns<TStruct, T1, ..., T9>` — return-value focused records  
-- `TestDataThrows<TException, T1, ..., T9>` — exception-focused records
+- `TestData<T1, ..., T9>` - general purpose test data records  
+- `TestDataReturns<TStruct, T1, ..., T9>` - return-value focused records  
+- `TestDataThrows<TException, T1, ..., T9>` - exception-focused records
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
 
@@ -150,7 +150,7 @@ This architecture enables type-safe test data composition while maintaining intu
 
 ## `TestDataFactory` Static Class
 
-**TestDataFactory** is the centralized creation point for all test data records within the Core module. This static utility class provides a unified, type‑safe API for constructing the hierarchical DTOs defined in the four‑layered architecture, ensuring consistent instantiation patterns, immutability, and architectural compliance.
+**TestDataFactory** is the centralized creation point for all test data records within the Core module. This static utility class provides a unified, type-safe API for constructing the hierarchical DTOs defined in the four-layered architecture, ensuring consistent instantiation patterns, immutability, and architectural compliance.
 
 ---
 
@@ -166,7 +166,7 @@ TestDataFactory consolidates instantiation into three specialized categories:
 
 ---
 
-1. **General Test Data** — `CreateTestData<T1>` through `CreateTestData<T1, ..., T9>`  
+1. **General Test Data** - `CreateTestData<T1>` through `CreateTestData<T1, ..., T9>`  
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
@@ -191,7 +191,7 @@ public static class TestDataFactory
 
 ---
 
-2. **Return Value Specialization** — `CreateTestDataReturns<TStruct, T1, ..., T9>` (constrained to `struct`)  
+2. **Return Value Specialization** - `CreateTestDataReturns<TStruct, T1, ..., T9>` (constrained to `struct`)  
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
@@ -218,7 +218,7 @@ public static class TestDataFactory
 
 ---
 
-3. **Exception Expectation** — `CreateTestDataThrows<TException, T1, ..., T9>` (constrained to `Exception`)
+3. **Exception Expectation** - `CreateTestDataThrows<TException, T1, ..., T9>` (constrained to `Exception`)
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
@@ -254,18 +254,18 @@ All factory-created records are immutable (C# record types), ensuring:
 ---
 
 ### Architectural Benefits
-- **Consistency Enforcement** — All records conform to interface layering and marker contracts  
-- **Type Safety** — Compile-time constraints for return and exception types  
-- **Framework Readiness** — Predictable structure for adapter consumption  
-- **Single Evolution Point** — Centralized logic for future extensions  
-- **Thread Safety** — Immutable records and stateless methods support safe concurrency
+- **Consistency Enforcement** - All records conform to interface layering and marker contracts  
+- **Type Safety** - Compile-time constraints for return and exception types  
+- **Framework Readiness** - Predictable structure for adapter consumption  
+- **Single Evolution Point** - Centralized logic for future extensions  
+- **Thread Safety** - Immutable records and stateless methods support safe concurrency
 
 ---
 
 ### Performance Considerations
-- **Compile-Time Resolution** — Eliminates runtime reflection overhead  
-- **Minimal Allocation** — Direct object creation without wrappers  
-- **Caching Potential** — Immutable instances can be safely reused and cached
+- **Compile-Time Resolution** - Eliminates runtime reflection overhead  
+- **Minimal Allocation** - Direct object creation without wrappers  
+- **Caching Potential** - Immutable instances can be safely reused and cached
 
 ---
 
@@ -436,13 +436,13 @@ public static class Extensions
 ---
 
 ### **Architectural Role**  
-- **Validation Backbone:** Acts as guardrails for all enum‑driven strategies (`ArgsCode`, `PropsCode`), intercepting invalid values at the entry point of conversion logic.  
-- **Consistency & Diagnostics:** Centralizes exception creation so all invalid enum scenarios produce uniform, actionable error messages—simplifying debugging and maintaining integrity.  
-- **Fail‑Fast Protection:** Enforces fail‑fast principles, preventing undefined enum values from propagating into core conversion methods (`ToArgs`, `ToParams`) and causing downstream errors.  
+- **Validation Backbone:** Acts as guardrails for all enum-driven strategies (`ArgsCode`, `PropsCode`), intercepting invalid values at the entry point of conversion logic.  
+- **Consistency & Diagnostics:** Centralizes exception creation so all invalid enum scenarios produce uniform, actionable error messages-simplifying debugging and maintaining integrity.  
+- **Fail-Fast Protection:** Enforces fail-fast principles, preventing undefined enum values from propagating into core conversion methods (`ToArgs`, `ToParams`) and causing downstream errors.  
 
 ---
 
-The guard methods `Defined<TEnum>` and `GetInvalidEnumArgumentException<TEnum>` are small but **critical defensive components** of the Core architecture. By validating `ArgsCode` and `PropsCode` consistently, they ensure that conversion contracts remain **deterministic, safe, and self‑documenting**, reinforcing the stability and reliability of the `CsabaDu.DynamicTestData` ecosystem.
+The guard methods `Defined<TEnum>` and `GetInvalidEnumArgumentException<TEnum>` are small but **critical defensive components** of the Core architecture. By validating `ArgsCode` and `PropsCode` consistently, they ensure that conversion contracts remain **deterministic, safe, and self-documenting**, reinforcing the stability and reliability of the `CsabaDu.DynamicTestData` ecosystem.
 
 ---
 
@@ -492,7 +492,7 @@ public abstract record TestData(string Definition) : ITestData
 
 ---
 
-Implementations of `GetTestCaseName()` centralize this `Definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self‑documenting test case system used by `GetDisplayName()` and framework adapters.  
+Implementations of `GetTestCaseName()` centralize this `Definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self-documenting test case system used by `GetDisplayName()` and framework adapters.  
 
 - **`TestData<...>`**
 ```csharp
@@ -546,7 +546,7 @@ where TException : Exception
 ---
 
 ### `object?[] ITestData.ToArgs(ArgsCode)`  
-  Virtual template method that converts a `TestData` instance into an argument array according to the provided `ArgsCode`. This ensures consistent conversion logic for framework adapters and supports both instance‑based and property‑based strategies.
+  Virtual template method that converts a `TestData` instance into an argument array according to the provided `ArgsCode`. This ensures consistent conversion logic for framework adapters and supports both instance-based and property-based strategies.
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
@@ -700,15 +700,15 @@ Naming follows a consistent pattern that appends an expectation clause to the sc
 - `['Definition' property value] => returns [string representation of a non-nullable value]` for return-value assertions  
   Example: "Foo does something with Bar => returns 42"  
 - `['Definition' property value] => throws [exception runtime type name]` for exception expectations  
-  Example: "Foo does something wrong with Bar => thows DefinedException"  
+  Example: "Foo does something wrong with Bar => thows RuntimeTypeException"  
 
-This intrinsic naming convention ensures that the display name itself communicates the test’s intent and expected outcome.
+This intrinsic naming convention ensures that the display name itself communicates the test's intent and expected outcome.
 
 ---
 
 ### Display Name Creation Support
 
-The Core package provides a **centralized mechanism** for display name creation through the `TestDataFactory.GetDisplayName` method. This method unifies formatting rules by combining the test method name with the canonical test case name (from `INamedTestCase`). By centralizing this logic, the Core ensures that display names remain **consistent, stable, and predictable** across all DTOs, framework adapters, and consumers, supporting self‑documenting test cases and deterministic discovery.
+The Core package provides a **centralized mechanism** for display name creation through the `TestDataFactory.GetDisplayName` method. This method unifies formatting rules by combining the test method name with the canonical test case name (from `INamedTestCase`). By centralizing this logic, the Core ensures that display names remain **consistent, stable, and predictable** across all DTOs, framework adapters, and consumers, supporting self-documenting test cases and deterministic discovery.
 
 ---
 
