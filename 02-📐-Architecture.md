@@ -513,8 +513,11 @@ public abstract record TestDataReturns<TStruct>(
 : TestData(Definition), ITestDataReturns<TStruct>
 where TStruct : struct
 {
+    public string ResultPrefix
+    => "returns";
+
     public override sealed string GetTestCaseName()
-    => GetTestCaseName("returns", Expected.ToString());
+    => GetTestCaseName(ResultPrefix, Expected.ToString());
 }
 ```
 
@@ -528,8 +531,11 @@ public abstract record TestDataThrows<TException>(
 : TestData(Definition), ITestDataThrows<TException>
 where TException : Exception
 {
+      public string ResultPrefix
+      => "throws";
+
     public override sealed string GetTestCaseName()
-    => GetTestCaseName("throws", Expected.GetType().Name);
+    => GetTestCaseName(ResultPrefix, Expected.GetType().Name);
 }
 ```
 
