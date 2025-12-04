@@ -465,17 +465,23 @@ public abstract record TestData(string Definition) : ITestData
 {
     public abstract string GetTestCaseName();
 
-    protected string GetTestCaseName(string result)
+    protected string GetTestCaseName(string? resultPrefix, string? result)
     {
-        result = string.IsNullOrWhiteSpace(result) ?
-            nameof(result)
-            : result;
+        string paramName = nameof(Definition);
+        string definition = validated(Definition);
+        paramName = resultPrefix is null ? nameof(result) : "Expected";
+        result = validated(result);
 
-        string definition = string.IsNullOrWhiteSpace(Definition) ?
-            nameof(Definition)
-            : Definition;
+        return resultPrefix is null ?
+            $"{definition} => {result}"
+            : $"{definition} => {resultPrefix} {result}";
 
-        return $"{definition} => {result}";
+        #region Local function
+        string validated(string? value)
+        => string.IsNullOrWhiteSpace(value) ?
+            paramName
+            : value;
+        #endregion
     }
 }
 ```
@@ -493,10 +499,7 @@ public record TestData<T1>(
 : TestData(Definition), ITestData<string, T1>
 {
     public override sealed string GetTestCaseName()
-    => GetTestCaseName(
-        string.IsNullOrWhiteSpace(Expected) ?
-            nameof(Expected)
-            : Expected);
+    => GetTestCaseName(null, Expected);
 }
 ```
 
@@ -511,9 +514,7 @@ public abstract record TestDataReturns<TStruct>(
 where TStruct : struct
 {
     public override sealed string GetTestCaseName()
-    => GetTestCaseName(
-        $"returns {Expected.ToString()
-            ?? nameof(Expected)}");
+    => GetTestCaseName("returns", Expected.ToString());
 }
 ```
 
@@ -528,8 +529,7 @@ public abstract record TestDataThrows<TException>(
 where TException : Exception
 {
     public override sealed string GetTestCaseName()
-    => GetTestCaseName(
-        $"throws {Expected.GetType().Name}");
+    => GetTestCaseName("throws", Expected.GetType().Name);
 }
 ```
 
