@@ -3,7 +3,7 @@
 - [Overview](#Overview)  
 - [Core Test Data Concepts](#Core-Test-Data-Concepts)  
 - [Type Naming Conventions](#Type-Naming-Conventions)  
-- [Namespaces Hierarchy](#Namespaces-Hierarchy)  
+- [Namespace Hierarchy](#Namespace-Hierarchy)  
 - [Interface Segregation](#Interface-Segregation)  
 - [Four-layered DTO](#Four-layered-DTO)  
 - [TestDataFactory Static Class](#TestDataFactory-Static-Class)  
@@ -60,7 +60,7 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
 ---
 
 
-## Namespaces Hierarchy
+## Namespace Hierarchy
 The Core package is organized to separate contracts, concrete types, and supporting utilities:
 
 - **CsabaDu.DynamicTestData.Core.Statics**  
