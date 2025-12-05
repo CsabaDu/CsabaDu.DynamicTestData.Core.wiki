@@ -3,13 +3,13 @@
 - [Overview](#Overview)  
 - [Core Test Data Concepts](#Core-Test-Data-Concepts)  
 - [Type Naming Conventions](#Type-Naming-Conventions)  
-- [Namespaces](#Namespaces)  
+- [Namespaces Hierarchy](#Namespaces-Hierarchy)  
 - [Interface Segregation](#Interface-Segregation)  
 - [Four-layered DTO](#Four-layered-DTO)  
 - [TestDataFactory Static Class](#TestDataFactory-Static-Class)  
 - [Strategy Enums](#Strategy-Enums)  
 - [Defensive Guard Methods for Enum Validation](#Defensive-Guard-Methods-for-Enum-Validation)
-- [Template Methods](#Template-Methods)  
+- [Template Memberd](#Template-Members)  
 - [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
 - [Conclusion](#Conclusion)  
 
@@ -60,7 +60,7 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
 ---
 
 
-## Namespaces
+## Namespaces Hierarchy
 The Core package is organized to separate contracts, concrete types, and supporting utilities:
 
 - **CsabaDu.DynamicTestData.Core.Statics**  
@@ -712,7 +712,7 @@ Naming follows a consistent pattern that appends an expectation clause to the sc
 - `['Definition' property value] => returns [string representation of a non-nullable value]` for return-value assertions  
   Example: `Foo aggregates Bar => returns 42`  
 - `['Definition' property value] => throws [exception runtime type name]` for exception expectations  
-  Example: `Invalid Foo and valid Bar => thows RuntimeTypeException`  
+  Example: `Invalid Foo and valid Bar => throws RuntimeTypeException`  
 
 This intrinsic naming convention ensures that the display name itself communicates the test's intent and expected outcome.
 
