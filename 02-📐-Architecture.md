@@ -306,13 +306,12 @@ namespace CsabaDu.DynamicTestData.Core.Statics;
 public enum PropsCode
 {
     // Includes all properties of the 'ITestData' instance in the test data object array,
-    // including the test case name returned by 'TestCaseName'.
-    // This is the most comprehensive inclusion option.
+    // including the 'TestCaseName'. This is the most comprehensive inclusion option.
     // For MSTest: 'DynamicDataAttribute.DynamicDataDisplayName' can use
     // 'TestDataFactory.GetDisplayName' to construct the display name.
     TestCaseName,
 
-    // Includes all properties of the 'ITestData' instance except the test case name.
+    // Includes all properties of the 'ITestData' instance except 'TestCaseName'.
     // Most common case: Useful when the test case name isn't needed to be contained 
     // by the test data object array.
     Expected,
