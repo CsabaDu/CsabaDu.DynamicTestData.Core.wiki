@@ -357,7 +357,7 @@ public abstract record TestData(string Definition) : ITestData
             _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
         };
 
-        // Local methods:
+        // Local functions:
         // 'object?[] argsWithoutTestCaseName()'
         // 'object?[] argsWithoutExpectedIf(bool typeMatches)'
     }
@@ -467,13 +467,13 @@ public abstract record TestData(string Definition) : ITestData
 
     protected string GetTestCaseName(string? result)
     {
-        string paramName = nameof(Definition);
+        string substitute = nameof(Definition);
         string definition = validated(Definition);
 
         var expected = this as IExpected;
         bool isExpected = expected is not null;
 
-        paramName = isExpected ? nameof(expected) : nameof(result);
+        substitute = isExpected ? nameof(expected) : nameof(result);
         result = validated(result);
 
         return isExpected ?
@@ -482,8 +482,8 @@ public abstract record TestData(string Definition) : ITestData
 
         #region Local function
         string validated(string? value)
-        => string.IsNullOrWhiteSpace(value) ?
-            paramName
+        => string.IsNullOrEmpty(value) ?
+            substitute
             : value;
         #endregion
     }
@@ -552,7 +552,7 @@ where TException : Exception
 ---
 
 ### `object?[] ITestData.ToArgs(ArgsCode)`  
-  Virtual template method that converts a `TestData` instance into an argument array according to the provided `ArgsCode`. This ensures consistent conversion logic for framework adapters and supports both instance-based and property-based strategies.
+  `ToArgs` is a **virtual template method** that converts a `TestData` instance into an argument array according to the provided `ArgsCode`. This ensures consistent conversion logic for framework adapters and supports both instance-based and property-based strategies.
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
