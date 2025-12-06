@@ -161,25 +161,35 @@ Here’s a refined version with shorter, clearer sentences:
 
 ## TestData Specialization  
 
-The **TestData system** has two layers.  
+The **TestData system** is organized into two conceptual layers: the **general scenario depth** and the **specialization depth**. These are **parallel hierarchies**, each inheriting from the generic `ITestData<TResult, T1..T9>` interface, but serving different purposes in test modeling.  
 
 ---
 
 ### General Scenario  
-The **general scenario hierarchy** defines the baseline structure for general purpose test data records. In this layer, `TResult` is fixed as `string`, serving as a **literal expectation of positive behavior** (e.g., descriptive labels or outcome identifiers). Contracts (`ITestData<string, T1..T9>`) and their concrete record implementations (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string. This design ensures **type safety**, **immutability**, and **extensibility**, while making test cases both explicit and human-readable.  
-
----
+The **general scenario hierarchy** defines test data records for general-purpose cases. Here, `TResult` is fixed as `string`, representing a **literal expectation of positive behavior** (e.g., descriptive labels or identifiers). Contracts (`ITestData<string, T1..T9>`) and concrete records (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string. This design ensures **type safety**, **immutability**, and **extensibility**, while keeping test cases explicit and human-readable.  
 
 ![CsabaDu_DynamicTestData_TestData_GeneralScenario](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_GeneralScenario.svg)  
 
 ---
 
 ### Specialization  
-The **specialization layer** alternates the general scenario by explicitly distinguishing between **success** (`Returns`) and **failure** (`Throws`). Success scenarios are constrained to value types (`struct`), while failure scenarios are constrained to exception types (`Exception`). Contracts (`ITestDataReturns<TStruct>`, `ITestDataThrows<TException>`) inherit from the shared `IExpected` interface, and abstract records (`TestDataReturns<TStruct>`, `TestDataThrows<TException>`) enforce fixed outcome prefixes (`"returns"` / `"throws"`) with immutable implementations. Concrete records (`TestDataReturns<TStruct, T1..T9>`, `TestDataThrows<TException, T1..T9>`) extend these abstractions to support up to nine arguments, ensuring type safety, structural symmetry, and self-documenting test specifications.  
+The **specialization hierarchy** runs in parallel to the general scenario, explicitly distinguishing between **success** (`Returns`) and **failure** (`Throws`). Success scenarios are constrained to value types (`struct`), while failure scenarios are constrained to exception types (`Exception`). Contracts (`ITestDataReturns<TStruct>`, `ITestDataThrows<TException>`) extend `IExpected`, and abstract records (`TestDataReturns<TStruct>`, `TestDataThrows<TException>`) enforce fixed outcome prefixes (`"returns"` / `"throws"`) with immutable implementations. Concrete records (`TestDataReturns<TStruct, T1..T9>`, `TestDataThrows<TException, T1..T9>`) scale these abstractions to support up to nine arguments, ensuring **type safety**, **structural symmetry**, and **self-documenting specifications**.  
 
 ![CsabaDu_DynamicTestData_TestData_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Specialization.svg)  
 
-Together, the general scenario and its specialization establish a **type-safe framework** for modeling outcomes in data-driven testing. By explicitly separating return values from exceptions, the system enforces clarity of intent, guarantees structural consistency, and produces self-documenting test specifications that are easy to maintain and extend.  
+---
+
+### TestData Depths Comparison  
+
+| Depth            | Purpose                                    | `TResult` Type | Contracts / Records                                | Outcome Prefix | Notes                                                                 |
+|------------------|--------------------------------------------|----------------|---------------------------------------------------|----------------|----------------------------------------------------------------------|
+| **General**      | Literal expectation of positive behavior   | `string`       | `ITestData<string, T1..T9>` → `TestData<T1..T9>`  | *(none)*       | Used for descriptive labels or identifiers; human-readable outcomes. |
+| **Returns**      | Success scenarios (value outcomes)         | `struct`       | `ITestDataReturns<TStruct>` → `TestDataReturns<TStruct, T1..T9>` | `"returns"`    | Constrained to value types; immutable records; type-safe success.    |
+| **Throws**       | Failure scenarios (exception outcomes)     | `Exception`    | `ITestDataThrows<TException>` → `TestDataThrows<TException, T1..T9>` | `"throws"`     | Constrained to exception types; immutable records; type-safe failure.|
+
+---
+
+The **General**, **Returns**, and **Throws** hierarchies are **parallel depths** within the TestData system. Each inherits from `ITestData<TResult, T1..T9>` but serves a distinct role: literal string expectations, value-type success outcomes, or exception-type failure outcomes. Together, they form a **type-safe, symmetrical, and self-documenting framework** for data-driven testing.  
 
 ---
 
