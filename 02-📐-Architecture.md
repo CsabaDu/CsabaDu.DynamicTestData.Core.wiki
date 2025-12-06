@@ -318,7 +318,7 @@ public enum PropsCode
 
     // Excludes also the 'Expected' property if the 'ITestData' instance implements
     // 'ITestDataReturns'. Otherwise, the 'Expected' property is included.
-    // Useful for NUnit/TestNG style tests returning values
+    // Useful for NUnit/TestNG style tests returning values.
     Returns,
 
     // Excludes also the 'Expected' property if the 'ITestData' instance implements
@@ -689,13 +689,35 @@ These template methods form the stable extension points that concrete records im
 ## Self-Documenting Test Case Names
 
 ### Foundational Layer: Identity and Equality
+
+![CsabaDu_DynamicTestData_TestData_Foundation](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Foundation.svg)  
+
 **Core contract**: `INamedTestCase` extends `IEquatable<INamedTestCase>` and is extended by `ITestData`.  
 **Responsibilities**:
 - Provide a stable, human-readable display name for each test case.  
 - Define equality semantics so semantically identical test cases are comparable and deduplicable.  
 **Architectural role**: This identity foundation underpins traceability, deterministic discovery, and meaningful diagnostics across frameworks.
 
-![CsabaDu_DynamicTestData_TestData_Foundation](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Foundation.svg)  
+```csharp
+public abstract record TestData(string Definition)
+: ITestData
+{
+    // Initialized in the derived specialized records.
+    public abstract string TestCaseName { get; }
+
+    // Determines whether the current instance is contained 
+    // within the specified collection of named test cases.
+    public bool ContainedBy(IEnumerable<INamedTestCase>? namedTestCases)
+    => namedTestCases?.Any(Equals) == true;
+
+    // IEquatable<INamedTestCase>.Equals
+    public bool Equals(INamedTestCase? other)
+    => other?.TestCaseName == TestCaseName;
+
+    public override int GetHashCode()
+    => TestCaseName.GetHashCode();
+}
+```
 
 ---
 
