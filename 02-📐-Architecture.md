@@ -166,7 +166,7 @@ The **TestData system** has two layers.
 ---
 
 ### General Scenario  
-The **general scenario hierarchy** defines the baseline structure for all test data records. In this layer, `TResult` is fixed as `string`, serving as a **literal expectation of positive behavior** (e.g., descriptive labels or outcome identifiers). Contracts (`ITestData<string, T1..T9>`) and their concrete record implementations (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string. This design ensures **type safety**, **immutability**, and **extensibility**, while making test cases both explicit and human-readable.  
+The **general scenario hierarchy** defines the baseline structure for general purpose test data records. In this layer, `TResult` is fixed as `string`, serving as a **literal expectation of positive behavior** (e.g., descriptive labels or outcome identifiers). Contracts (`ITestData<string, T1..T9>`) and their concrete record implementations (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string. This design ensures **type safety**, **immutability**, and **extensibility**, while making test cases both explicit and human-readable.  
 
 ---
 
@@ -175,7 +175,7 @@ The **general scenario hierarchy** defines the baseline structure for all test d
 ---
 
 ### Specialization  
-The **specialization layer** extends the general scenario by explicitly distinguishing between **success** (`Returns`) and **failure** (`Throws`). Success scenarios are constrained to value types (`struct`), while failure scenarios are constrained to exception types (`Exception`). Contracts (`ITestDataReturns<TStruct>`, `ITestDataThrows<TException>`) inherit from the shared `IExpected` interface, and abstract records (`TestDataReturns<TStruct>`, `TestDataThrows<TException>`) enforce fixed outcome prefixes (`"returns"` / `"throws"`) with immutable implementations. Concrete records (`TestDataReturns<TStruct, T1..T9>`, `TestDataThrows<TException, T1..T9>`) extend these abstractions to support up to nine arguments, ensuring type safety, structural symmetry, and self-documenting test specifications.  
+The **specialization layer** alternates the general scenario by explicitly distinguishing between **success** (`Returns`) and **failure** (`Throws`). Success scenarios are constrained to value types (`struct`), while failure scenarios are constrained to exception types (`Exception`). Contracts (`ITestDataReturns<TStruct>`, `ITestDataThrows<TException>`) inherit from the shared `IExpected` interface, and abstract records (`TestDataReturns<TStruct>`, `TestDataThrows<TException>`) enforce fixed outcome prefixes (`"returns"` / `"throws"`) with immutable implementations. Concrete records (`TestDataReturns<TStruct, T1..T9>`, `TestDataThrows<TException, T1..T9>`) extend these abstractions to support up to nine arguments, ensuring type safety, structural symmetry, and self-documenting test specifications.  
 
 ![CsabaDu_DynamicTestData_TestData_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Specialization.svg)  
 
