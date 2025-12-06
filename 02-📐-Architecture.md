@@ -92,7 +92,7 @@ The architecture follows the Interface Segregation Principle: small, focused int
 
 ## Four-layered DTO
 
-The TestData DTOs are organized into four conceptual layers that separate responsibilities and enable both breadth and depth of specialization.
+The TestData DTOs are organized into four conceptual layers that separate responsibilities and enable both breadth and depth of specialization, and pattern matching.
 
 ---
 
@@ -729,7 +729,7 @@ The `GetDisplayName` method composes a display name by:
 - The array is typically produced by `ITestData.ToArgs` or `ToParams(ArgsCode, PropsCode.TestCaseName)`  
 - Depending on `ArgsCode`:
   - **Instance** → array contains the `ITestData` record; `ToString()` returns `TestCaseName`  
-  - **Properties** → array contains property values; first item is the test case name returned by `TestCaseName`   
+  - **Properties** → array contains property values; first item is the `TestCaseName`   
 - The method combines the test method name with the extracted test case name to produce a traceable, human-readable identifier
 
 ```csharp
