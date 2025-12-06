@@ -10,7 +10,7 @@
 - [TestDataFactory Static Class](#TestDataFactory-Static-Class)  
 - [Strategy Enums](#Strategy-Enums)  
 - [Defensive Guard Methods for Enum Validation](#Defensive-Guard-Methods-for-Enum-Validation)
-- [Template Memberd](#Template-Members)  
+- [Template Members](#Template-Members)  
 - [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
 - [Conclusion](#Conclusion)  
 
