@@ -129,12 +129,12 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 **Role**: Runtime intent discrimination using marker interfaces.  
 **Key markers**:  
 - `IExpected` as a common marker for expectation-bearing test data  
-- `ITestDataReturns` and `ITestDataThrows` to distinguish return vs exception intent  
+- `IReturns` and `IThrows` to distinguish return vs exception intent  
 **Behavior**: Consumers perform pattern matching against these markers to route test cases to the appropriate assertion or execution path.  
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
 
-The specialized test data types can be accessed through the `IExpected` interface, and through the inherited corresponding `ITestDataReturns` and `ITestDataThrows` marker interfaces. This enables pattern matching.  
+The specialized test data types can be accessed through the `IExpected` interface, and through the inherited corresponding `IReturns` and `IThrows` marker interfaces. This enables pattern matching.  
 
 - **Type Discrimination Flow**:  
 
@@ -144,7 +144,7 @@ The specialized test data types can be accessed through the `IExpected` interfac
 This architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test record can be accessed either through**:  
   - The non-generic `ITestData` base interface for **reflection or dynamic handling**, or  
   - The strongly-typed `ITestData<TExpected, T1, ..., T9>` interface for **compile-time-safe** operations without purpose specialization, or  
-  - The specialization marker interfaces `IExpected`, `ITestDataReturns` and `ITestDataThrows` for **specific test case result** expectations, or  
+  - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
   - The actual concrete generic type for **type-safe** operations.  
 
 ---
@@ -171,23 +171,23 @@ public interface IExpected
 }
 
 // 'Returns' specialization
-public interface ITestDataReturns : IExpected;
+public interface IReturns : IExpected;
 
 public interface ITestDataReturns<out TStruct> 
-: ITestDataReturns, ITestData<TStruct>
+: IReturns, ITestData<TStruct>
 where TStruct : struct;
 
 // 'Throws' specialization
-public interface ITestDataThrows : IExpected;
+public interface IThrows : IExpected;
 
 public interface ITestDataThrows<out TException> 
-: ITestDataThrows, ITestData<TException>
+: IThrows, ITestData<TException>
 where TException : Exception;
 ```
 
 - **`IExpected`** → Common contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
-- **`ITestDataReturns` / `ITestDataReturns<TStruct>`** → Success scenario contracts, constrained to value types.  
-- **`ITestDataThrows` / `ITestDataThrows<TException>`** → Failure scenario contracts, constrained to exception types.  
+- **`IReturns` / `ITestDataReturns<TStruct>`** → Success scenario contracts, constrained to value types.  
+- **`IThrows` / `ITestDataThrows<TException>`** → Failure scenario contracts, constrained to exception types.  
 
 ---
 
@@ -427,12 +427,12 @@ public enum PropsCode
     Expected,
 
     // Excludes also the 'Expected' property if the 'ITestData' instance implements
-    // 'ITestDataReturns'. Otherwise, the 'Expected' property is included.
+    // 'IReturns'. Otherwise, the 'Expected' property is included.
     // Useful for NUnit/TestNG style tests returning values.
     Returns,
 
     // Excludes also the 'Expected' property if the 'ITestData' instance implements
-    // 'ITestDataThrows'. Otherwise, the 'Expected' property is included.
+    // 'IThrows'. Otherwise, the 'Expected' property is included.
     Throws,
 }
 ```
@@ -459,8 +459,8 @@ public abstract record TestData(string Definition) : ITestData
             {
                 PropsCode.TestCaseName => args,
                 PropsCode.Expected => argsWithoutTestCaseName(),
-                PropsCode.Returns => argsWithoutExpectedIf(this is ITestDataReturns),
-                PropsCode.Throws => argsWithoutExpectedIf(this is ITestDataThrows),
+                PropsCode.Returns => argsWithoutExpectedIf(this is IReturns),
+                PropsCode.Throws => argsWithoutExpectedIf(this is IThrows),
                 _ => throw propsCode.GetInvalidEnumArgumentException(nameof(propsCode)),
             },
             _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
