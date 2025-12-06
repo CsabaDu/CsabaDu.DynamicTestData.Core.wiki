@@ -64,3 +64,7 @@ The result is a cohesive, expressive, and robust foundation for building maintai
 - **Tight C# Integration**: Leverages the latest language features; less applicable to polyglot environments.
 
 ---
+
+#### ❔ **Decision Flow: Should You Use CsabaDu.DynamicTestData?**
+
+![CsabaDu_DynamicTestData_UseWhen](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_UseWhen.svg)  
