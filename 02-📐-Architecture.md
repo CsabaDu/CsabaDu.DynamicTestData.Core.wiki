@@ -163,21 +163,26 @@ The **TestData specialization system** provides a type‑safe foundation for mod
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes.Intefaces;
 
+// Base contract
 public interface IExpected
 {
     string ResultPrefix { get; }
     object GetExpected();
 }
 
+// 'Returns' specialization
 public interface ITestDataReturns : IExpected;
-public interface ITestDataReturns<out TStruct> 
-    : ITestDataReturns, ITestData<TStruct>
-    where TStruct : struct;
 
+public interface ITestDataReturns<out TStruct> 
+: ITestDataReturns, ITestData<TStruct>
+where TStruct : struct;
+
+// 'Throws' specialization
 public interface ITestDataThrows : IExpected;
+
 public interface ITestDataThrows<out TException> 
-    : ITestDataThrows, ITestData<TException>
-    where TException : Exception;
+: ITestDataThrows, ITestData<TException>
+where TException : Exception;
 ```
 
 - **`IExpected`** → Common contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
