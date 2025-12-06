@@ -253,7 +253,7 @@ where TException : Exception
 ---
 
 ### Design Patterns
-- **Parallel Hierarchy** → Symmetry between `Returns` and `Throws` contracts and records.  
+- **Parallel Hierarchy** → Symmetry between `Returns` and `Throws` contracts and records (including general scenario types).  
 - **Marker Interfaces** → Enable runtime discrimination of scenario categories.  
 - **Covariance** → `out` parameters allow flexible assignment across hierarchies.  
 - **Immutable Records** → Guarantee value‑based equality, immutability, and safe reuse.  
