@@ -6,6 +6,7 @@
 - [Namespace Hierarchy](#Namespace-Hierarchy)  
 - [Interface Segregation](#Interface-Segregation)  
 - [Four-layered DTO](#Four-layered-DTO)  
+- [TestData Specialization](#TestData-Specialization)  
 - [TestDataFactory Static Class](#TestDataFactory-Static-Class)  
 - [Strategy Enums](#Strategy-Enums)  
 - [Defensive Guard Methods for Enum Validation](#Defensive-Guard-Methods-for-Enum-Validation)
@@ -160,6 +161,8 @@ The **TestData specialization system** provides a type‑safe foundation for mod
 ### Core Interfaces
 
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes.Intefaces;
+
 public interface IExpected
 {
     string ResultPrefix { get; }
@@ -186,14 +189,19 @@ public interface ITestDataThrows<out TException>
 ### Abstract Records
 
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
 public abstract record TestDataReturns<TStruct>(
     string Definition,
     TStruct Expected)
 : TestData(Definition), ITestDataReturns<TStruct>
 where TStruct : struct
 {
-    public string ResultPrefix => "returns";
-    public object GetExpected() => Expected;
+    public string ResultPrefix
+    => "returns";
+
+    public object GetExpected()
+    => Expected;
 }
 
 public abstract record TestDataThrows<TException>(
@@ -202,8 +210,11 @@ public abstract record TestDataThrows<TException>(
 : TestData(Definition), ITestDataThrows<TException>
 where TException : Exception
 {
-    public string ResultPrefix => "throws";
-    public object GetExpected() => Expected;
+    public string ResultPrefix
+    => "throws";
+
+    public object GetExpected()
+    => Expected;
 }
 ```
 
