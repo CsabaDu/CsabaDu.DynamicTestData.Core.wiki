@@ -261,11 +261,11 @@ where TException : Exception
 ---
 
 ### Benefits
-1. **Clarity** → Explicit success vs. failure intent.  
-2. **Type Safety** → Compile‑time enforcement of return/exception types.  
-3. **Consistency** → Uniform structure across all test data.  
-4. **Extensibility** → Easy to add new specialized records.  
-5. **Readable Tests** → Reports automatically generate `"returns X"` or `"throws Y"`.  
+- **Clarity** → Explicit success vs. failure intent.  
+- **Type Safety** → Compile‑time enforcement of return/exception types.  
+- **Consistency** → Uniform structure across all test data.  
+- **Extensibility** → Easy to add new specialized records.  
+- **Readable Tests** → Reports automatically generate different human readable test names for each test scenario.  
 
 ---
 
