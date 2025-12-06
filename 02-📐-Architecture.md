@@ -154,7 +154,22 @@ Here’s a **consolidated and refined Architecture section** on **TestData Speci
 ---
 
 ## TestData Specialization
-The **TestData specialization system** provides a type‑safe foundation for modeling both success and failure scenarios in data‑driven testing. By separating return values from exceptions, it ensures clarity, consistency, and self‑documenting test specifications.
+
+The **TestData system** is built in two layers:  
+
+- **General Scenario**  
+  Provides the baseline hierarchy for test data records. Contracts (`ITestData<TResult, T1..T9>`) and records (`TestData<T1..T9>`) model test cases with typed expected results and up to nine arguments. This ensures type safety, immutability, and extensibility across all test data definitions.  
+
+![CsabaDu_DynamicTestData_TestData_GeneralScenario](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_GeneralScenario.svg)  
+
+---
+
+- **Specialization**  
+  Extends the general scenario to distinguish between **success** (`Returns`) and **failure** (`Throws`). Success scenarios are constrained to value types (`struct`), while failure scenarios are constrained to exception types (`Exception`). Abstract records (`TestDataReturns<TStruct>`, `TestDataThrows<TException>`) enforce fixed outcome prefixes (`"returns"` / `"throws"`) and provide immutable implementations.  
+
+Together, the general scenario and its specialization establish a **type‑safe framework** for modeling outcomes in data‑driven testing. By explicitly separating return values from exceptions, the system enforces clarity of intent, guarantees structural consistency, and produces self‑documenting test specifications that are easy to maintain and extend.  
+
+![CsabaDu_DynamicTestData_TestData_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Specialization.svg)  
 
 ---
 
