@@ -200,7 +200,7 @@ The **General**, **Returns**, and **Throws** hierarchies are **parallel depths**
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes.Intefaces;
 
-// Base contract
+// Root contract of Pattern Matchable
 public interface IExpected
 {
     string ResultPrefix { get; }
@@ -213,17 +213,19 @@ public interface IReturns : IExpected;
 // 'Throws' specialization
 public interface IThrows : IExpected;
 
-// Generic specializations
+// Generic 'ITestData' specialization
 public interface ITestData<out TResult> : ITestData
 where TResult : notnull
 {
     TResult Expected { get; }
 }
 
+// Generic 'ITestDataReturns'
 public interface ITestDataReturns<out TStruct> 
 : IReturns, ITestData<TStruct>
 where TStruct : struct;
 
+// Generic 'ITestDataThrows'
 public interface ITestDataThrows<out TException> 
 : IThrows, ITestData<TException>
 where TException : Exception;
