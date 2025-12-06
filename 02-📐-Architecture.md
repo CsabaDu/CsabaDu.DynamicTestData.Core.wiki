@@ -173,6 +173,14 @@ Together, the general scenario and its specialization establish a **type‑safe 
 
 ---
 
+### Constraints
+- Success scenarios must use **structs** (non-nullable value types).  
+- Failure scenarios must use **exceptions**.  
+- Abstract records require **concrete implementations**.  
+- Immutability **prevents runtime modification** of expectations.  
+
+---
+
 ### Core Interfaces
 
 ```csharp
@@ -258,14 +266,6 @@ where TException : Exception
 3. **Consistency** → Uniform structure across all test data.  
 4. **Extensibility** → Easy to add new specialized records.  
 5. **Readable Tests** → Reports automatically generate `"returns X"` or `"throws Y"`.  
-
----
-
-### Constraints
-- Success scenarios must use **structs**.  
-- Failure scenarios must use **exceptions**.  
-- Abstract records require concrete implementations.  
-- Immutability prevents runtime modification of expectations.  
 
 ---
 
