@@ -148,6 +148,100 @@ This architecture enables type-safe test data composition while maintaining intu
 
 ---
 
+Here’s a **consolidated and refined Architecture section** on **TestData Specialization**, merging the two drafts into a concise, structured form:
+
+---
+
+## TestData Specialization
+The **TestData specialization system** provides a type‑safe foundation for modeling both success and failure scenarios in data‑driven testing. By separating return values from exceptions, it ensures clarity, consistency, and self‑documenting test specifications.
+
+---
+
+### Core Interfaces
+
+```csharp
+public interface IExpected
+{
+    string ResultPrefix { get; }
+    object GetExpected();
+}
+
+public interface ITestDataReturns : IExpected;
+public interface ITestDataReturns<out TStruct> 
+    : ITestDataReturns, ITestData<TStruct>
+    where TStruct : struct;
+
+public interface ITestDataThrows : IExpected;
+public interface ITestDataThrows<out TException> 
+    : ITestDataThrows, ITestData<TException>
+    where TException : Exception;
+```
+
+- **`IExpected`** → Common contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
+- **`ITestDataReturns` / `ITestDataReturns<TStruct>`** → Success scenario contracts, constrained to value types.  
+- **`ITestDataThrows` / `ITestDataThrows<TException>`** → Failure scenario contracts, constrained to exception types.  
+
+---
+
+### Abstract Records
+
+```csharp
+public abstract record TestDataReturns<TStruct>(
+    string Definition,
+    TStruct Expected)
+: TestData(Definition), ITestDataReturns<TStruct>
+where TStruct : struct
+{
+    public string ResultPrefix => "returns";
+    public object GetExpected() => Expected;
+}
+
+public abstract record TestDataThrows<TException>(
+    string Definition,
+    TException Expected)
+: TestData(Definition), ITestDataThrows<TException>
+where TException : Exception
+{
+    public string ResultPrefix => "throws";
+    public object GetExpected() => Expected;
+}
+```
+
+- **`TestDataReturns<TStruct>`** → Immutable record for success scenarios, always `"returns"`.  
+- **`TestDataThrows<TException>`** → Immutable record for failure scenarios, always `"throws"`.  
+- Both provide `Definition` + `Expected` and implement `GetExpected()` for polymorphic handling.  
+
+---
+
+### Design Patterns
+- **Parallel Hierarchy** → Symmetry between `Returns` and `Throws` contracts and records.  
+- **Marker Interfaces** → Enable runtime discrimination of scenario categories.  
+- **Covariance** → `out` parameters allow flexible assignment across hierarchies.  
+- **Immutable Records** → Guarantee value‑based equality, immutability, and safe reuse.  
+
+---
+
+### Benefits
+1. **Clarity** → Explicit success vs. failure intent.  
+2. **Type Safety** → Compile‑time enforcement of return/exception types.  
+3. **Consistency** → Uniform structure across all test data.  
+4. **Extensibility** → Easy to add new specialized records.  
+5. **Readable Tests** → Reports automatically generate `"returns X"` or `"throws Y"`.  
+
+---
+
+### Constraints
+- Success scenarios must use **structs**.  
+- Failure scenarios must use **exceptions**.  
+- Abstract records require concrete implementations.  
+- Immutability prevents runtime modification of expectations.  
+
+---
+
+The specialization system creates a **robust, symmetrical hierarchy** for success and failure scenarios. By combining marker interfaces, covariance, and immutable records, it ensures test data is **type‑safe, self‑documenting, and framework‑agnostic**.
+
+---
+
 ## `TestDataFactory` Static Class
 
 **TestDataFactory** is the centralized creation point for all test data records within the Core module. This static utility class provides a unified, type-safe API for constructing the hierarchical DTOs defined in the four-layered architecture, ensuring consistent instantiation patterns, immutability, and architectural compliance.
