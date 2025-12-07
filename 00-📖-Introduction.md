@@ -5,7 +5,7 @@ The **CsabaDu.DynamicTestData.Core** module is the foundation of the *CsabaDu.Dy
 The **TestData system** defines three **parallel depths**, each inheriting from contracts:  
 
 - **General Scenario** → Uses `string` to represent **literal positive expectations**, such as descriptive labels or identifiers.
-- **Returns Specialization** → Models **success outcomes** constrained to value types (`struct`).
+- **Returns Specialization** → Models **success outcomes** constrained to non-nullable value types (`struct`).
 - **Throws Specialization** → Models **failure outcomes** constrained to exception types (`Exception`).
 
 Together, these three hierarchies form a **symmetrical, type-safe, and self-documenting framework** for data-driven testing. They make test intent explicit, separate literal expectations from typed outcomes, and provide a consistent structure that scales across scenarios.  
