@@ -37,23 +37,23 @@ The result is a cohesive, expressive, and robust foundation for building maintai
 
 ## Benefits & Strengths
 
-**Architectural Integrity**
+### **Architectural Integrity**
 - **Zero-Dependency Core**: Pure .NET Standard implementation with no external dependencies.
 - **Framework-Agnostic Design**: Seamlessly integrates with xUnit, NUnit, and MSTest via dedicated adapters.
 - **Immutability & Thread Safety**: Built on C# records, ensuring safe reuse and parallel execution.
 
-**Developer Experience & Productivity**
+### **Developer Experience & Productivity**
 - **Compile-Time Safety**: Generic constraints prevent mismatched expectations (e.g., expecting an exception in a return-value test).
-- **Explicit Intent Signaling**: Specialized interfaces (`ITestDataReturns`, `ITestDataThrows`) make test purpose unambiguous.
+- **Explicit Intent Signaling**: Specialized interfaces (`IReturns`, `IThrows`) make test purpose unambiguous.
 - **Reduced Boilerplate**: Centralized factory and template methods eliminate repetitive test data construction code.
 - **Automated Traceability**: Descriptive test names are generated intrinsically, linking failures directly to their data variant.
 
-**Superiority to Built-in Mechanisms**
+### **Superiority to Built-in Mechanisms**
 - **More Expressive than `TheoryData`/`TestCaseData`**: Richer model capturing intent, identity, and strategy.
 - **Structured beyond `ITheoryDataRow`**: Provides a full hierarchy for both generic and non-generic consumption.
 - **Prevents Runtime Surprises**: Catches logic errors during compilation that typical row-based approaches miss.
 
-**Enterprise-Grade Extensibility**
+### **Enterprise-Grade Extensibility**
 - **Clean Separation of Concerns**: DTOs carry data; adapters handle framework integration.
 - **Strategy-Based Configuration**: Decouples data definition from its representation in test reports.
 - **Consistent Patterns**: Uniform API across all test types and parameter counts reduces cognitive load.
@@ -62,21 +62,21 @@ The result is a cohesive, expressive, and robust foundation for building maintai
 
 ## Considerations & Trade-offs
 
-**Architectural Complexity**
+### **Architectural Complexity**
 - **Learning Curve**: The advanced type system and layered model require initial investment to master.
 - **Abstraction Overhead**: Multiple layers of indirection may impact object creation performance in micro-benchmarks (typically negligible in real-world testing contexts).
 
-**Practical Adoption**
+### **Practical Adoption**
 - **Best for Structured Codebases**: Optimal for large, long-lived projects with complex domain logic; may be over-engineered for simple or throw-away tests.
 - **Team Skill Alignment**: Requires familiarity with advanced C# features (generics, pattern matching, immutable collections).
 - **Prototyping Speed**: Less fluid than inline arrays or tuples for quick, exploratory testing.
 
-**When Simpler Alternatives May Suffice**
+### **When Simpler Alternatives May Suffice**
 - **Basic Parameterization**: For straightforward, stable test cases, built-in types like `TheoryData` or `TestCaseData` are sufficient.
 - **Rapid Experimentation**: Manual collections or anonymous types can be faster for one-off validation.
 - **Minimalist Contexts**: Projects with very simple testing needs may not require the full structural benefits.
 
-**Design Philosophy Alignment**
+### **Design Philosophy Alignment**
 - **Opinionated Structure**: Favors explicit, compile-time-safe patterns over dynamic flexibility.
 - **Tight C# Integration**: Leverages the latest language features; less applicable to polyglot environments.
 
