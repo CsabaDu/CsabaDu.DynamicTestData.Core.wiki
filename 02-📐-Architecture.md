@@ -296,21 +296,27 @@ The specialization system creates a **robust, symmetrical hierarchy** for succes
 
 ---
 
-## `TestDataFactory` Static Class
+## `TestDataFactory` Static Class  
 
-**TestDataFactory** is the centralized creation point for all test data records within the Core module. This static utility class provides a unified, type-safe API for constructing the hierarchical DTOs defined in the four-layered architecture, ensuring consistent instantiation patterns, immutability, and architectural compliance.
-
----
-
-### Architectural Role
-The factory acts as the **architectural gatekeeper** between test case definition and concrete instantiation. It enforces Core standards, interface hierarchies, and naming conventions, while integrating seamlessly with strategy enums and adapter infrastructure.
+**TestDataFactory** is the centralized creation point for all test data records within the Core module. This static utility class provides a unified, type-safe API for constructing the hierarchical DTOs defined in the four-layered architecture, ensuring consistent instantiation patterns, immutability, and architectural compliance.  
 
 ---
 
-### Key Responsibilities
+### Architectural Role  
+The factory acts as the **architectural gatekeeper** between test case definition and concrete instantiation. It enforces Core standards, interface hierarchies, and naming conventions, while integrating seamlessly with strategy enums and adapter infrastructure.  
 
-#### Centralized Creation Logic
-TestDataFactory consolidates instantiation into three specialized categories:
+---
+
+### Key Responsibilities  
+
+#### Centralized Creation Logic  
+TestDataFactory consolidates instantiation into three specialized categories. Importantly, the **parameter sequence is identical across all depths**:  
+
+```
+(definition, expected, arg1..arg9)
+```
+
+This uniformity guarantees consistency and reduces cognitive load when switching between general, return, and throw scenarios.  
 
 ---
 
@@ -333,7 +339,7 @@ public static class TestDataFactory
         T1? arg1, T2? arg2)
     => new(definition, expected, arg1, arg2);
 
-    // Additional overloads up to T9.
+    // Overloads continue up to T9.
 }
 ```
 
@@ -360,7 +366,7 @@ public static class TestDataFactory
     where TStruct : struct
     => new(definition, expected, arg1, arg2);
 
-    // Additional overloads up to T9.
+    // Overloads continue up to T9.
 }
 ```
 
@@ -387,33 +393,36 @@ public static class TestDataFactory
     where TException : Exception
     => new(definition, expected, arg1, arg2);
 
-    // Additional overloads up to T9.
+    // Overloads continue up to T9.
 }
 ```
 
 ---
 
-#### Thread Safety Through Immutability
-All factory-created records are immutable (C# record types), ensuring:
+---
+
+#### Thread Safety Through Immutability  
+All factory-created records are immutable (C# record types), ensuring:  
 - Safe reuse across test runs  
 - No race conditions in concurrent execution  
-- Stateless, thread-safe creation without synchronization overhead
+- Stateless, thread-safe creation without synchronization overhead  
 
 ---
 
-### Architectural Benefits
+### Architectural Benefits  
+- **Uniform Parameter Sequence** - `(definition, expected, arg1..arg9)` across all depths  
 - **Consistency Enforcement** - All records conform to interface layering and marker contracts  
 - **Type Safety** - Compile-time constraints for return and exception types  
 - **Framework Readiness** - Predictable structure for adapter consumption  
 - **Single Evolution Point** - Centralized logic for future extensions  
-- **Thread Safety** - Immutable records and stateless methods support safe concurrency
+- **Thread Safety** - Immutable records and stateless methods support safe concurrency  
 
 ---
 
-### Performance Considerations
+### Performance Considerations  
 - **Compile-Time Resolution** - Eliminates runtime reflection overhead  
 - **Minimal Allocation** - Direct object creation without wrappers  
-- **Caching Potential** - Immutable instances can be safely reused and cached
+- **Caching Potential** - Immutable instances can be safely reused and cached  
 
 ---
 
@@ -540,7 +549,7 @@ The Core package defines **defensive guard methods** in the `Extensions` static 
 
 ### **Method Specifications**
 
-#### **`Defined<TEnum>` – Runtime Enum Validation**  
+#### **`Defined<TEnum>` - Runtime Enum Validation**  
 - **Purpose:** Ensures that an enum value is defined within its type.  
 - **Behavior:** Returns the original value if valid; otherwise throws a descriptive `InvalidEnumArgumentException`.  
 - **Usage:** Applied to `ArgsCode` and `PropsCode` in conversion methods (`ToArgs`, `ToParams`) to enforce correctness before processing.  
@@ -562,7 +571,7 @@ public static class Extensions
 
 ---
 
-#### **`GetInvalidEnumArgumentException<TEnum>` – Standardized Exception Factory**  
+#### **`GetInvalidEnumArgumentException<TEnum>` - Standardized Exception Factory**  
 - **Purpose:** Provides a uniform mechanism for constructing `InvalidEnumArgumentException` instances with full diagnostic context.  
 - **Behavior:** Creates an exception containing the parameter name, invalid numeric value, and expected enum type.  
 - **Usage:** Called internally by `Defined<TEnum>` and other validation logic to ensure consistent exception formatting.  
