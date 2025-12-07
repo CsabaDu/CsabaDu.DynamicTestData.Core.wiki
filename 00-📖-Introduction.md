@@ -2,6 +2,14 @@
 
 The **CsabaDu.DynamicTestData.Core** module is the foundation of the *CsabaDu.DynamicTestData* ecosystem, engineered to bring **type safety, explicit intent, and structural clarity** to data‑driven testing in .NET. It addresses a persistent challenge in modern test automation: maintaining consistent, discoverable, and compiler‑verified test specifications across diverse frameworks and test suites.
 
+The **TestData system** defines three **parallel depths**, each inheriting from the generic `ITestData<TResult, T1..T9>` contracts:  
+
+- **General Scenario** → Uses `TResult = string` to represent **literal positive expectations**, such as descriptive labels or identifiers.
+- **Returns Specialization** → Models **success outcomes** constrained to value types (`struct`).
+- **Throws Specialization** → Models **failure outcomes** constrained to exception types (`Exception`).
+
+Together, these three hierarchies form a **symmetrical, type-safe, and self-documenting framework** for data-driven testing. They make test intent explicit, separate literal expectations from typed outcomes, and provide a consistent structure that scales across scenarios.  
+
 At its heart is a **layered type hierarchy** of immutable Data Transfer Objects (DTOs). This hierarchy cleanly separates test data, expected outcomes, and metadata, enabling compile‑time validation while retaining the flexibility needed for runtime adaptation. Developers can declaratively specify test intent—whether a test expects a return value, a thrown exception, or a behavioral assertion—directly within the type system.
 
 A defining feature is its **intrinsic, self‑documenting test case naming**. Each test scenario automatically generates a human‑readable, traceable identifier that combines the test method with a descriptive data variant, turning opaque parameterized test output into immediately actionable diagnostics.
