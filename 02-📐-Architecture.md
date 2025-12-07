@@ -20,14 +20,6 @@
 
 **CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the *CsabaDu.DynamicTestData* ecosystem. Its goals are to make test intent explicit, preserve compile-time safety, enable predictable runtime behavior, and produce traceable, human-readable test case names for deterministic test discovery and diagnostics.
 
-The **TestData system** defines three **parallel depths**, each inheriting from the generic `ITestData<TResult, T1..T9>` contracts:  
-
-- **General Scenario** → Uses `TResult = string` to represent **literal positive expectations**, such as descriptive labels or identifiers. Records (`TestData<T1..T9>`) capture up to nine arguments with a string outcome, ensuring readability and extensibility.  
-- **Returns Specialization** → Models **success outcomes** constrained to value types (`struct`). Records (`TestDataReturns<TStruct, T1..T9>`) enforce the `"returns"` prefix and guarantee type-safe, immutable success data.  
-- **Throws Specialization** → Models **failure outcomes** constrained to exception types (`Exception`). Records (`TestDataThrows<TException, T1..T9>`) enforce the `"throws"` prefix and guarantee type-safe, immutable failure data.  
-
-Together, these three hierarchies form a **symmetrical, type-safe, and self-documenting framework** for data-driven testing. They make test intent explicit, separate literal expectations from typed outcomes, and provide a consistent structure that scales across scenarios.  
-
 ---
 
 ## Core Test Data Concepts
