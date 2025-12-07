@@ -1,28 +1,28 @@
-## Overview
+## Overview  
 
-The **CsabaDu.DynamicTestData.Core** module is the foundation of the *CsabaDu.DynamicTestData* ecosystem, engineered to bring **type safety, explicit intent, and structural clarity** to data‑driven testing in .NET. It addresses a persistent challenge in modern test automation: maintaining consistent, discoverable, and compiler‑verified test specifications across diverse frameworks and test suites.
+The **CsabaDu.DynamicTestData.Core** module is the foundation of the *CsabaDu.DynamicTestData* ecosystem. It brings **type safety, explicit intent, and structural clarity** to data‑driven testing in .NET. Its goal is to solve a persistent challenge in modern test automation: keeping test specifications consistent, discoverable, and compiler‑verified across diverse frameworks and suites.  
 
-The **TestData system** defines three **parallel depths**, each inheriting from contracts:  
+The **TestData system** defines three **parallel depths**, each inheriting from the same contracts:  
 
-- **General Scenario** → Uses `string` to represent **literal positive expectations**, such as descriptive labels or identifiers.
-- **Returns Specialization** → Models **success outcomes** constrained to non-nullable value types (`struct`).
-- **Throws Specialization** → Models **failure outcomes** constrained to exception types (`Exception`).
+- **General Scenario** → Uses `string` to capture **literal positive expectations**, such as descriptive labels or identifiers.  
+- **Returns Specialization** → Models **success outcomes** constrained to non‑nullable value types (`struct`).  
+- **Throws Specialization** → Models **failure outcomes** constrained to exception types (`Exception`).  
 
-Together, these three hierarchies form a **symmetrical, type-safe, and self-documenting framework** for data-driven testing. They make test intent explicit, separate literal expectations from typed outcomes, and provide a consistent structure that scales across scenarios.  
+Together, these hierarchies form a **symmetrical, type‑safe, and self‑documenting framework**. They make test intent explicit, separate literal expectations from typed outcomes, and provide a consistent structure that scales across scenarios.  
 
-At its heart is a **layered type hierarchy** of immutable Data Transfer Objects (DTOs). This hierarchy cleanly separates test data, expected outcomes, and metadata, enabling compile‑time validation while retaining the flexibility needed for runtime adaptation. Developers can declaratively specify test intent—whether a test expects a return value, a thrown exception, or a behavioral assertion—directly within the type system.
+At the core is a **layered type hierarchy** of immutable Data Transfer Objects (DTOs). This hierarchy separates test data, expected outcomes, and metadata. It enables compile‑time validation while remaining flexible for runtime adaptation. Developers can declare test intent—whether expecting a return value, a thrown exception, or a behavioral assertion—directly in the type system.  
 
-A defining feature is its **intrinsic, self‑documenting test case naming**. Each test scenario automatically generates a human‑readable, traceable identifier that combines the test method with a descriptive data variant, turning opaque parameterized test output into immediately actionable diagnostics.
+A defining feature is **intrinsic, self‑documenting test case naming**. Each scenario generates a human‑readable identifier that combines the test method with a descriptive data variant. This turns opaque parameterized test output into actionable diagnostics.  
 
-The module further introduces a **strategy‑based conversion system** via dedicated enums (`ArgsCode`, `PropsCode`). These strategies give adapters fine‑grained control over how test data is materialized into framework‑compatible rows—whether as full DTO instances or as flattened property sets—without altering the underlying model.
+The module also introduces a **strategy‑based conversion system** via enums (`ArgsCode`, `PropsCode`). These strategies give adapters fine‑grained control over how test data is materialized into framework‑compatible rows—either as full DTO instances or flattened property sets—without altering the underlying model.  
 
-This is all built upon a deliberate **four‑layer architectural model** that balances abstraction with concrete usability:
-- **Core layer**: Universal, non‑generic contracts for dynamic handling
-- **Depth layer**: Vertical specialization (general, returns, throws)
-- **Breadth layer**: Consistent generic interfaces across parameter counts
-- **Pattern layer**: Marker interfaces for intent discovery and routing
+All of this rests on a deliberate **four‑layer architectural model**:  
+- **Core layer** → Universal, non‑generic contracts for dynamic handling  
+- **Depth layer** → Parallel specialization (general, returns, throws)  
+- **Breadth layer** → Generic interfaces across parameter counts  
+- **Pattern layer** → Marker interfaces for intent discovery and routing  
 
-The result is a cohesive, expressive, and robust foundation for building maintainable, large‑scale test suites.
+The result is a cohesive, expressive, and robust foundation for building maintainable, large‑scale test suites.  
 
 ---
 
