@@ -2,7 +2,7 @@
 
 The **CsabaDu.DynamicTestData.Core** module is the foundation of the *CsabaDu.DynamicTestData* ecosystem, engineered to bring **type safety, explicit intent, and structural clarity** to data‑driven testing in .NET. It addresses a persistent challenge in modern test automation: maintaining consistent, discoverable, and compiler‑verified test specifications across diverse frameworks and test suites.
 
-The **TestData system** defines three **parallel depths**, each inheriting from the generic `ITestData<TResult, T1..T9>` contracts:  
+The **TestData system** defines three **parallel depths**, each inheriting from contracts:  
 
 - **General Scenario** → Uses `TResult = string` to represent **literal positive expectations**, such as descriptive labels or identifiers.
 - **Returns Specialization** → Models **success outcomes** constrained to value types (`struct`).
