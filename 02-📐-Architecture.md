@@ -237,7 +237,7 @@ where TException : Exception;
 
 ---
 
-### Abstract Records
+### Abstract Specialized Records
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
