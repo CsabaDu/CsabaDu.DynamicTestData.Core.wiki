@@ -1,8 +1,8 @@
 # CsabaDu.DynamicTestData.Core - Itroduction
 
-- [Overview](#overview)
-- [Benefits & Strengths](#Benefits-&-Strengths)
-- [Considerations & Trade-offs](#considerations-&-Trade-offs)
+- [Overview](#Overview)
+- [Benefits & Strengths](#-Benefits-&-Strengths)
+- [Considerations & Trade-offs](#-Considerations-&-Trade-offs)
 - [Decision Flow: Should You Use *CsabaDu.DynamicTestData*?](#Decision-Flow-Should-You-Use-CsabaDuDynamicTestData)  
 
 ---
