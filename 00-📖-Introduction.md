@@ -1,9 +1,9 @@
 # CsabaDu.DynamicTestData.Core - Itroduction
 
 - [Overview](#Overview)  
-- [✅ Benefits & Strengths](#✅-Benefits-&-Strengths)  
-- [⚠️ Considerations & Trade-offs](#⚠️-Considerations-&-Trade-offs)  
-- [❔ Decision Flow: Should You Use *CsabaDu.DynamicTestData*?](#❔-Decision-Flow-Should-You-Use-CsabaDu-DynamicTestData)  
+- [Benefits & Strengths](#Benefits-&-Strengths)  
+- [Considerations & Trade-offs](#Considerations-&-Trade-offs)  
+- [Decision Flow: Should You Use *CsabaDu.DynamicTestData*?](#Decision-Flow-Should-You-Use-CsabaDu-DynamicTestData)  
 
 ---
 
@@ -35,7 +35,7 @@ The result is a cohesive, expressive, and robust foundation for building maintai
 
 ---
 
-## ✅ Benefits & Strengths
+## Benefits & Strengths
 
 **Architectural Integrity**
 - **Zero-Dependency Core**: Pure .NET Standard implementation with no external dependencies.
@@ -60,7 +60,7 @@ The result is a cohesive, expressive, and robust foundation for building maintai
 
 ---
 
-## ⚠️ Considerations & Trade-offs
+## Considerations & Trade-offs
 
 **Architectural Complexity**
 - **Learning Curve**: The advanced type system and layered model require initial investment to master.
@@ -82,6 +82,6 @@ The result is a cohesive, expressive, and robust foundation for building maintai
 
 ---
 
-## ❔ Decision Flow: Should You Use *CsabaDu.DynamicTestData*?
+## Decision Flow: Should You Use *CsabaDu.DynamicTestData*?
 
 ![CsabaDu_DynamicTestData_UseWhen](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_UseWhen.svg)  
