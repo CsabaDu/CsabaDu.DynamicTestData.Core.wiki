@@ -1,4 +1,13 @@
-## Overview  
+# CsabaDu.DynamicTestData.Core - Itroduction
+
+- [Overview](#Overview)  
+- [✅ Benefits & Strengths](#✅-Benefits-&-Strengths)  
+- [⚠️ Considerations & Trade-offs](#⚠️-Considerations-&-Trade-offs)  
+- [❔ Decision Flow: Should You Use *CsabaDu.DynamicTestData*?](#❔-Decision-Flow-Should-You-Use-CsabaDu-DynamicTestData)  
+
+---
+
+  ## Overview  
 
 The **CsabaDu.DynamicTestData.Core** module is the foundation of the *CsabaDu.DynamicTestData* ecosystem. It brings **type safety, explicit intent, and structural clarity** to data-driven testing in .NET. Its goal is to solve a persistent challenge in modern test automation: keeping test specifications consistent, discoverable, and compiler-verified across diverse frameworks and suites.  
 
@@ -73,6 +82,6 @@ The result is a cohesive, expressive, and robust foundation for building maintai
 
 ---
 
-## ❔ **Decision Flow: Should You Use *CsabaDu.DynamicTestData*?**
+## ❔ Decision Flow: Should You Use *CsabaDu.DynamicTestData*?
 
 ![CsabaDu_DynamicTestData_UseWhen](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_UseWhen.svg)  
