@@ -1,6 +1,6 @@
 [🚀 Quick Start Guide →](01-🚀-Quick-Start-Guide) 
 
-# CsabaDu.DynamicTestData.Core - Itroduction
+# CsabaDu.DynamicTestData.Core - Introduction
 
 - [Overview](#Overview)
 - [Benefits & Strengths](#Benefits--Strengths)
