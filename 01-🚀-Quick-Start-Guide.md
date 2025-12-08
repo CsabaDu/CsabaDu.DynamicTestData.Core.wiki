@@ -3,9 +3,9 @@
 # CsabaDu.DynamicTestData.Core - Quick Start Guide
 
 [1. Install the NuGet Package](#1-install-the-nuget-package)  
-[2. Create a Test Data Source Class](#2-create-a-test-data-source-class)  
+[2. Create a Data Source Class](#2-create-a-data-source-class)  
 [3. Create Data Source Methods](#3-create-data-source-methods)  
-[4. Declare the Dynamic Data Source in Your Test Class](#4-declare-the-dynamic-data-source-in-your-test-class)  
+[4. Declare the Data Source in Your Test Class](#4-declare-the-data-source-in-your-test-class)  
 [5. Prepare Test Methods & Run Tests](#5-prepare-test-methods--run-tests)  
 
 ---
@@ -20,7 +20,7 @@ Install-Package CsabaDu.DynamicTestData.Core
 
 ---
   
-### 2. Create a Test Data Source Class  
+### 2. Create a Data Source Class  
 
 For each test class, **define a corresponding data source class**:  
 
@@ -99,7 +99,7 @@ public IEnumerable<object?[]> MyTestDataSourceMethod(ArgsCode argsCode, PropsCod
 
 ---
 
-### 4. Declare the Dynamic Data Source in Your Test Class  
+### 4. Declare the Data Source in Your Test Class  
 
 - **Create a test class**  
 - **Declare a static instance of your custom data source class**  
