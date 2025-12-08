@@ -45,6 +45,10 @@ Within the `IEnumerable<object?[]>` returning type methods -
 
 ---
 
+> 🛠️ Represent the expected outcome as a descriptive string when you use a general-purpose `TestData<...>` type.   
+
+---
+
 * #### **Usage and Decision Flow**
   - **Which concrete `ITestData` type should you use?**   
 
@@ -55,14 +59,6 @@ Within the `IEnumerable<object?[]>` returning type methods -
 > 🛠️ The example variants below use the **`TestDataReturns<int, string>`** type, where the first generic type parameter (`int`) represents the expected return value. The subsequent parameters define the types of the actual test inputs - in these examples, that’s a single `string` argument.  
 
 ---
-
-> 🛠️ Represent the expected outcome as a descriptive string when you use a general-purpose `TestData<...>` type.   
-> 
-> 🛠️ To ensure **parameter order consistency** and enhance **readability**, it is recommended to define **local methods** within your data source methods.  
-
----
-
-#### A) **Example: `MyDataSource` Class Data Source Method**  
 
 ```csharp
 public IEnumerable<object?[]> MyDataSourceMethod()
@@ -92,35 +88,7 @@ public IEnumerable<object?[]> MyDataSourceMethod()
 
 ---
 
-#### B) **Example: `MyDataRowSource` Class Data Source Method**  
-
-```csharp
-public IEnumerable<object?[]> MyDataRowSourceMethod()
-{
-    string? fooBar = null;
-    string definition = "'null' does nothing";
-    int expected = 0;
-    add();
-
-    fooBar = "foo";
-    definition = fooBar + " does something";
-    ++expected;
-    add();
-
-    fooBar = "bar";
-    definition = fooBar + " does something else";
-    expected = 42;
-    add();
-
-    return GetRows(null);
-
-    // Local method to add a row in consistent format
-    void add() => AddReturns(
-        definition,
-        expected,
-        fooBar);
-}
-```
+> 🛠️ To ensure **parameter order consistency** and enhance **readability**, it is recommended to define **local methods** within your data source methods.  
 
 ---
 
