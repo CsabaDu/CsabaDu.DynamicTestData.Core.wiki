@@ -1,5 +1,7 @@
 [← 📖 Introduction](00-📖-Introduction) | [📐 Architecture →](02-📐-Architecture)
 
+---
+
 # CsabaDu.DynamicTestData.Core - Quick Start Guide
 
 [1. Install the NuGet Package](#1-install-the-nuget-package)  
