@@ -33,19 +33,6 @@ public class TestDataSource
 
 **Create `IEnumerable<object?[]>` returning type methods** in your data source classes to provide test data.  
 
-
-* #### **Usage and Decision Flow**
-
-  - **Which concrete `ITestData` type should you use?**   
-
-![CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow.svg)  
-
----
-
-> 🛠️ The example variants below use the **`TestDataReturns<int, string>`** type, where the first generic type parameter (`int`) represents the expected return value. The subsequent parameters define the types of the actual test inputs - in these examples, that’s a single `string` argument.  
-
----
-
 * #### **Create & Add Rows**
 
 Within the `IEnumerable<object?[]>` returning type methods -  
@@ -56,12 +43,21 @@ Within the `IEnumerable<object?[]>` returning type methods -
   - Convert the `TestData` instances to rows with `ToParams` method
   - Add rows with `yield return`
 
+---
+
+* #### **Usage and Decision Flow**
+  - **Which concrete `ITestData` type should you use?**   
+
+![CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow.svg)  
 
 ---
+
+> 🛠️ The example variants below use the **`TestDataReturns<int, string>`** type, where the first generic type parameter (`int`) represents the expected return value. The subsequent parameters define the types of the actual test inputs - in these examples, that’s a single `string` argument.  
+
+---
+
 > 🛠️ Represent the expected outcome as a descriptive string when you use a general-purpose `TestData<...>` type.   
-
-> ---
-
+> 
 > 🛠️ To ensure **parameter order consistency** and enhance **readability**, it is recommended to define **local methods** within your data source methods.  
 
 ---
