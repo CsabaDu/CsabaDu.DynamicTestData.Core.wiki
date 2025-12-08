@@ -155,7 +155,7 @@ In the test class -
 private static IEnumerable<object?[]> MyDataSource_Instance
     => DataSource.MyDataSourceMethod(ArgsCode.Instance, default);
 
-// Example test method with 'ArgsCode.Properties'
+// Example test method with 'ArgsCode.Instance'
 [TestMethod, DynamicData(nameof(MyDataSource_Instance))]
 public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string> testData)
 {
@@ -180,7 +180,7 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
 private static IEnumerable<object?[]> MyDataSource_Properties
     => DataRowSource.MyDataRowSourceMethod(ArgsCode.Properties, PropsCode.Expected);
 
-// Example test method with 'ArgsCode.Instance'
+// Example test method with 'ArgsCode.Properties'
 [TestMethod, DynamicData(nameof(MyDataSource_Properties))]
 public void MyClassTest_Properties_DoSomething_returns_Expected(int expected, string fooBoar)
 {
