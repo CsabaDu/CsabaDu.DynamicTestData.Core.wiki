@@ -154,7 +154,7 @@ In the test class -
 ---
 
 ```csharp
-// Example test data source member for the test method
+// Example data source member with 'ArgsCode.Instance'
 private static IEnumerable<object?[]> MyDataSource_Instance
 => DataSource.MyDataSourceMethod(ArgsCode.Instance, default);
 
@@ -178,7 +178,7 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
 // MyClassTest_DoSomething_returns_Expected(foo does something => returns 1)
 // MyClassTest_DoSomething_returns_Expected(bar does something else => returns 42)
 
-// Example test data row source member for the test method
+// Example data source member with 'ArgsCode.Properties'
 private static IEnumerable<object?[]> MyDataSource_Properties
 => DataRowSource.MyDataRowSourceMethod(ArgsCode.Properties, PropsCode.Expected);
 
