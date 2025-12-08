@@ -1,5 +1,7 @@
 [← 📖 Introduction](00-📖-Introduction) | [📐 Architecture →](02-📐-Architecture)
 
+# CsabaDu.DynamicTestData.Core - Quick Start Guide
+
 ---
 **Integrate **CsabaDu.DynamicTestData** into your test project in five simple steps**:  
 
