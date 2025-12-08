@@ -145,15 +145,10 @@ In the test class -
   | xUnit / xUnit.v3 | `[MemberData]` |  
 
 - **Write the test method** and define parameters in accordance with the data strategy:  
-  - **With `ArgsCode.Instance`**:
-    - Add a single strongly-typed `testData` parameter of type `ITestData`
-    - Access values via properties like `Expected`, `Arg1`, `Arg2`, etc.  
-  - **With `ArgsCode.Properties`**:
-    - Add individual parameters in the same order as defined
-    - Access them directly by name  
-- Once configured, simply **run the tests**. The framework will consume the generated rows, apply the correct display names, and enforce type‑safe expectations.
 
----
+- **With `ArgsCode.Instance`**:
+  - Add a single strongly-typed `testData` parameter of type `ITestData`
+  - Access values via properties like `Expected`, `Arg1`, `Arg2`, etc.  
 
 ```csharp
 // Example data source member with 'ArgsCode.Instance'
@@ -179,6 +174,18 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
 // MyClassTest_DoSomething_returns_Expected('null' does nothing => returns 0)
 // MyClassTest_DoSomething_returns_Expected(foo does something => returns 1)
 // MyClassTest_DoSomething_returns_Expected(bar does something else => returns 42)
+```
+
+---
+
+- **With `ArgsCode.Properties`**:
+  - Add individual parameters in the same order as defined
+  - Access them directly by name  
+- Once configured, simply **run the tests**. The framework will consume the generated rows, apply the correct display names, and enforce type‑safe expectations.
+
+---
+
+```csharp
 
 // Example data source member with 'ArgsCode.Properties'
 private static IEnumerable<object?[]> MyDataSource_Properties
