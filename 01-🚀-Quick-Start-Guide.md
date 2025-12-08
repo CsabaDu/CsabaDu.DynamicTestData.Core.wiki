@@ -2,9 +2,9 @@
 
 # CsabaDu.DynamicTestData.Core - Quick Start Guide
 
----
+[1. Install the NuGet Package](#1-install-the-nuget-package)
 
-**Integrate **CsabaDu.DynamicTestData** into your test project in five simple steps**:  
+---
 
 ### 1. Install the NuGet Package
 
