@@ -54,12 +54,12 @@ public class TestDataSource
 
 ---
 
-> 🛠️ The example variants below use the **`TestDataReturns<int, string>`** type, where the first generic type parameter (`int`) represents the expected return value. The subsequent parameters define the types of the actual test inputs - in these examples, that’s a single `string` argument.  
+> 🛠️ The example below uses the **`TestDataReturns<int, string>`** type, where the first generic type parameter (`int`) represents the expected return value. The subsequent parameters define the types of the actual test inputs - in these examples, that’s a single `string` argument.  
 
 ---
 
 ```csharp
-public IEnumerable<object?[]> MyDataSourceMethod()
+public IEnumerable<object?[]> MyTestDataSourceMethod(ArgsCode argsCode, PropsCode propsCode)
 {
     string? fooBar = null;
     string definition = "'null' does nothing";
@@ -77,10 +77,12 @@ public IEnumerable<object?[]> MyDataSourceMethod()
     yield return testDataToParams();
 
     // Local method to create a row in consistent format
-    void testDataToParams() => TestDataReturnsToParams(
+    void testDataToParams()
+    => CreateTestDataReturns(
         definition,
         expected,
-        fooBar);
+        fooBar)
+        .ToParams(argsCode, propsCode);
 }
 ```
 
@@ -94,15 +96,9 @@ public IEnumerable<object?[]> MyDataSourceMethod()
 
 - **Create a test class**  
 - **Declare a static instance of your custom data source class**  
-- **Initialize** it with one of the following `ArgsCode` options, depending on how you want your test method to receive parameters and how display names should appear:
-  - **`ArgsCode.Instance`**
-    - The test method will receive a single, strongly-typed `TTestData` instance as its parameter.
-    - The actual test arguments (e.g., inputs and expected results) are exposed as properties of this instance.
-    - This enables rich, descriptive display names based on the `TestCaseName` property of the `TTestData` record, which is surfaced via the overridden `ToString()`.
-  - **`ArgsCode.Properties`**
-    - The test method will receive multiple parameters directly, corresponding to the properties of the `TTestData` record.
-    - This uses default display name formatting based on parameter values.
+
 ---
+
 > 🛠️ **Cleanup Requirement**  
 > When using `DynamicObjectArrayRowSource`, implement cleanup to reset the internal data holder between test runs:  
 > - **MSTest**: Use `[ClassCleanup]`  
@@ -122,11 +118,7 @@ using CsabaDu.DynamicTestData.Statics;
 public MyTestClass
 {
     // Static instances of the data sources
-    private static MyDataSource DataSource
-        => new(ArgsCode.Properties);
-
-    private static MyDataRowSource DataRowSource
-        => new(ArgsCode.Instance);
+    private static TestDataSource DataSource => new();
 
     // Cleanup method to reset the data row holder
     [ClassCleanup]
