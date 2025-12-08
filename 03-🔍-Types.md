@@ -1,4 +1,4 @@
-[← 📐 Architecture](02-📐-Architecture) | [📐 Architecture →](04-🌍-Project-Ecosystem)
+[← 📐 Architecture](02-📐-Architecture) | [🌍 Project Ecosystem →](04-🌍-Project-Ecosystem)
 
 ---
 
