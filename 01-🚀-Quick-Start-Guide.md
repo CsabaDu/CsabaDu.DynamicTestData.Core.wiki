@@ -161,12 +161,18 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
     Assert.AreEqual(testData.Expected, actual);
 }
 
+// == VisualStudio Test Explorer will display the test names as: ==
+
+// MyClassTest_DoSomething_returns_Expected(foobar: null, expected: 0)
+// MyClassTest_DoSomething_returns_Expected(foobar: foo, expected: 1)
+// MyClassTest_DoSomething_returns_Expected(foobar: bar, expected: 42)
+
 // Example test data row source member for the test method
 private static IEnumerable<object?[]> MyDataSource_Properties
     => DataRowSource.MyDataRowSourceMethod(ArgsCode.Properties, PropsCode.Expected);
 
 // Example test method with 'ArgsCode.Instance'
-[TestMethod, DynamicData(nameof(MyDataRowSourceProperty))]
+[TestMethod, DynamicData(nameof(MyDataSource_Properties))]
 public void MyClassTest_Properties_DoSomething_returns_Expected(int expected, string fooBoar)
 {
     // Arrange
