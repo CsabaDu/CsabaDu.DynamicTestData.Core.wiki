@@ -3,6 +3,7 @@
 # CsabaDu.DynamicTestData.Core - Quick Start Guide
 
 ---
+
 **Integrate **CsabaDu.DynamicTestData** into your test project in five simple steps**:  
 
 ### 1. Install the NuGet Package
@@ -10,52 +11,17 @@
 Run this command in the **NuGet Package Manager Console**:
 
 ```shell
-Install-Package CsabaDu.DynamicTestData
+Install-Package CsabaDu.DynamicTestData.Core
 ```
 
 ---
   
-### 2. Create a Dynamic Data Source Class  
+### 2. Create a Test Data Source Class  
 
-For each test class, **define a corresponding data source class** by extending one of the following:  
-
-| Base Class | Purpose |
-|------------|---------|
-| `DynamicExpectedObjectArraySource` | Supports generating `IEnumerable<object?[]>` using `yield return` |
-| `DynamicExpectedObjectArrayRowSource` | Uses `IDataRowHolder<object?[], TTestData>` to manage rows |
-
-You need to declare a constructor in your extended data source class that accepts an `ArgsCode` parameter for default data strategy settings.  
-
----
-> 🛠️ It is recommended to use a primary constructor for this purpose, ensuring cleaner syntax and better integration with the data source logic.  
-
----
-
-#### A) **`DynamicExpectedObjectArraySource` class extension**  
-  _Quick and lightweight approach with minimal integration overhead._
+For each test class, **define a corresponding data source class**:  
 
 ```csharp
-using CsabaDu.DynamicTestData.DynamicDataSources;
-using CsabaDu.DynamicTestData.Statics;
-
-public class MyDataSource(ArgsCode argsCode)
-  : DynamicExpectedObjectArraySource(argsCode)
-{
-    // Your data source methods here
-}
-```
-
----
-
-#### B) **`DynamicExpectedObjectArrayRowSource` class extension**  
-  _Designed for deeper integration and extended feature support._
-
-```csharp
-using CsabaDu.DynamicTestData.DynamicDataSources;
-using CsabaDu.DynamicTestData.Statics;
-
-public class MyDataRowSource(ArgsCode argsCode)
-  : DynamicExpectedObjectArrayRowSource(argsCode)
+public class TestDataSource
 {
     // Your data source methods here
 }
@@ -86,36 +52,15 @@ Within the `IEnumerable<object?[]>` returning type methods -
 - declare variables for the test parameters,  
 - set them dynamically row by row, and  
 - create and add data -  
-  - using **`DynamicExpectedObjectArraySource`**:  
-    - Use inherited methods: `TestDataToParams`, `TestDataReturnsToParams`, `TestDataThrowsToParams`  
-    - Add rows with `yield return`
-  - using **`DynamicExpectedObjectArrayRowSource`**:  
-    - Use inherited methods: `Add`, `AddReturns`, `AddThrows`  
+  - Use factory methods of TestDataFactory static class: `CreateTestData`, `CreateTestDataReturns`, `CreateTestDataThrows`  
+  - Convert the `TestData` instances to test data rows with the `ToParams` method
+  - Add rows with `yield return`
 
----
-
-* #### **Row Structure**
-
-Each row must follow this sequence:
-  1. **`string definition`** - description of the test case scenario 
-  2. **`TResult expected`** - *non-nullable* expected result: 
-     - `string` for general cases ( `Add`, `TestDataToParams`) 
-     - `ValueType` for return-based tests (`AddReturns`, `TestDataReturnsToParams`) 
-     - `Exception` for throw-based tests (`AddThrows`, `TestDataThrowsToParams`)  
-  3. **Test parameters** - any type  
-     - Must include **1 to 9 parameters** per row,
-     - in **consistent order**  
 
 ---
 > 🛠️ Represent the expected outcome as a descriptive string when you use a general-purpose `TestData<...>` type.   
 
----
-
-* #### **Return Rows**
-
-When using **`DynamicExpectedObjectArrayRowSource`**, after the last row added, return rows with **`GetRows(null)`**  
-
----
+> ---
 
 > 🛠️ To ensure **parameter order consistency** and enhance **readability**, it is recommended to define **local methods** within your data source methods.  
 
