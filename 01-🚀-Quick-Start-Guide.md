@@ -123,14 +123,15 @@ In the test class -
 - **Expose test data** via static `IEnumerable<object?[]>` property or method  
 - **Initialize** it with one of the following `ArgsCode` options, depending on how you want your test method to receive parameters and how display names should appear:
   - **`ArgsCode.Instance`**
-    - The test method will receive a single, strongly-typed `TTestData` instance as its parameter.
-    - The actual test arguments (e.g., inputs and expected results) are exposed as properties of this instance.
-    - This enables rich, descriptive display names based on the `TestCaseName` property of the `TTestData` record, which is surfaced via the overridden `ToString()`.
-    - When `ArgsCode.Instance` option is selected, PropsCode parameter is ignored, so you can initialize it with `default` value.
+    - The test method receives a single, strongly-typed `TTestData` instance as its parameter.
+    - Inputs and expected results are exposed as properties (`Expected`, `Arg1`, `Arg2`, …).
+    - Display names are rich and descriptive, generated from the `TestCaseName` property (via ToString()).
+ `TestCaseName` property of the `TTestData` record, which is surfaced via the overridden `ToString()`.
+    - When using `ArgsCode.Instance`, the `PropsCode` parameter is ignored (initialize with `default`).
   - **`ArgsCode.Properties`**
-    - The test method will receive multiple parameters directly, corresponding to the properties of the `TTestData` record.
-    - This uses default display name formatting based on parameter values.
-    - **Initialize** it with `PropsCode.Expected` option to exclude the `TestCaseName` property from the row.
+    - The test method receives multiple parameters directly, mathching the properties of the `TTestData` record.
+    - Display names use default formatting based on parameter values.
+    - Use `PropsCode.Expected` for second parameter to exclude the `TestCaseName` property from the row.
 - **Apply the correct attribute** based on your test framework:  
   | Framework | Attribute |  
   |----------|-----------|  
@@ -145,8 +146,7 @@ In the test class -
   - **With `ArgsCode.Properties`**:
     - Add individual parameters in the same order as defined
     - Access them directly by name  
-
-- **Run test.**
+- Once configured, simply **run the tests**. The framework will consume the generated rows, apply the correct display names, and enforce type‑safe expectations.
 
 ---
 
