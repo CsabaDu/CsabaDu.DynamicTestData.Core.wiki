@@ -59,6 +59,9 @@ public class TestDataSource
 ---
 
 ```csharp
+using CsabaDu.DynamicTestData.Statics;
+using static CsabaDu.DynamicTestData.TestDataTypes.TestDataFactory;
+
 public IEnumerable<object?[]> MyTestDataSourceMethod(ArgsCode argsCode, PropsCode propsCode)
 {
     string? fooBar = null;
@@ -110,9 +113,6 @@ public IEnumerable<object?[]> MyTestDataSourceMethod(ArgsCode argsCode, PropsCod
 ---
 
 ```csharp
-using CsabaDu.DynamicTestData.DynamicDataSources;
-using CsabaDu.DynamicTestData.Statics;
-
 // Example MSTest test class
 [TestClass]
 public MyTestClass
