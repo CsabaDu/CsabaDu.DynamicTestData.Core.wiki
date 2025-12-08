@@ -129,13 +129,24 @@ In the test class -
   - **`ArgsCode.Instance`**
     - The test method receives a single, strongly-typed `TTestData` instance as its parameter.
     - Inputs and expected results are exposed as properties (`Expected`, `Arg1`, `Arg2`, …).
-    - Display names are rich and descriptive, generated from the `TestCaseName` property (via ToString()).
- `TestCaseName` property of the `TTestData` record, which is surfaced via the overridden `ToString()`.
-    - When using `ArgsCode.Instance`, the `PropsCode` parameter is ignored (initialize with `default`).
+    - Display names are rich and descriptive, generated from the `TestCaseName` property`of the `TTestData` record (via `ToString()`).
+
+---
+
+> 🛠️ When using `ArgsCode.Instance`, the `PropsCode` parameter is ignored (initialize with `default`).
+
+---
+
   - **`ArgsCode.Properties`**
     - The test method receives multiple parameters directly, mathching the properties of the `TTestData` record.
     - Display names use default formatting based on parameter values.
-    - **Use `PropsCode.Expected`** for second parameter to exclude the `TestCaseName` property from the row.
+
+---
+
+> 🛠️ Use `PropsCode.Expected` for second parameter to exclude the `TestCaseName` property from the row.
+
+---
+
 - **Apply the correct attribute** based on your test framework:  
   | Framework | Attribute |  
   |----------|-----------|  
@@ -175,7 +186,6 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
 }
 
 // == VisualStudio Test Explorer will display the test names as: ==
-
 // MyClassTest_DoSomething_returns_Expected('null' does nothing => returns 0)
 // MyClassTest_DoSomething_returns_Expected(foo does something => returns 1)
 // MyClassTest_DoSomething_returns_Expected(bar does something else => returns 42)
@@ -199,7 +209,6 @@ public void MyClassTest_Properties_DoSomething_returns_Expected(int expected, st
 }
 
 // == VisualStudio Test Explorer will display the test names as: ==
-
 // MyClassTest_DoSomething_returns_Expected(foobar: null, expected: 0)
 // MyClassTest_DoSomething_returns_Expected(foobar: foo, expected: 1)
 // MyClassTest_DoSomething_returns_Expected(foobar: bar, expected: 42)
@@ -216,4 +225,3 @@ Happy Testing and Good Luck!
 ---
 
 [↑ Top](#csabadudynamictestdatacore---quick-start-guide)
-
