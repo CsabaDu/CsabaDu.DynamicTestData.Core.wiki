@@ -181,12 +181,10 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
 - **With `ArgsCode.Properties`**:
   - Add individual parameters in the same order as defined
   - Access them directly by name  
-- Once configured, simply **run the tests**. The framework will consume the generated rows, apply the correct display names, and enforce type‑safe expectations.
 
 ---
 
 ```csharp
-
 // Example data source member with 'ArgsCode.Properties'
 private static IEnumerable<object?[]> MyDataSource_Properties
 => DataRowSource.MyDataRowSourceMethod(ArgsCode.Properties, PropsCode.Expected);
@@ -210,6 +208,10 @@ public void MyClassTest_Properties_DoSomething_returns_Expected(int expected, st
 // MyClassTest_DoSomething_returns_Expected(foobar: foo, expected: 1)
 // MyClassTest_DoSomething_returns_Expected(foobar: bar, expected: 42)
 ```
+
+---
+
+- Once configured, simply **run the tests**. The framework will consume the generated rows, apply the correct display names, and enforce type‑safe expectations.
 
 ---
 
