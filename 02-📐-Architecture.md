@@ -1,5 +1,7 @@
 [← 🚀 Quick Start Guide](01-🚀-Quick-Start-Guide) | [🔍 Types →](03-🔍-Types)
 
+---
+
 # CsabaDu.DynamicTestData.Core - Architecture
 
 - [Overview](#Overview)  
