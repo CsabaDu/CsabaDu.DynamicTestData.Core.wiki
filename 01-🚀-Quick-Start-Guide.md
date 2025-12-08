@@ -121,7 +121,16 @@ public MyTestClass
 In the test class -  
 
 - **Expose test data** via static `IEnumerable<object?[]>` property or method  
-
+- **Initialize** it with one of the following `ArgsCode` options, depending on how you want your test method to receive parameters and how display names should appear:
+  - **`ArgsCode.Instance`**
+    - The test method will receive a single, strongly-typed `TTestData` instance as its parameter.
+    - The actual test arguments (e.g., inputs and expected results) are exposed as properties of this instance.
+    - This enables rich, descriptive display names based on the `TestCaseName` property of the `TTestData` record, which is surfaced via the overridden `ToString()`.
+    - When `ArgsCode.Instance` option is selected, PropsCode parameter is ignored, so you can initialize it with `default` value.
+  - **`ArgsCode.Properties`**
+    - The test method will receive multiple parameters directly, corresponding to the properties of the `TTestData` record.
+    - This uses default display name formatting based on parameter values.
+    - **Initialize** it with `PropsCode.Expected` option to exclude the `TestCaseName` property from the row.
 - **Apply the correct attribute** based on your test framework:  
   | Framework | Attribute |  
   |----------|-----------|  
