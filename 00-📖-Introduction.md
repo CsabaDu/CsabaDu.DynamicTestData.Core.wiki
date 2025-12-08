@@ -1,3 +1,5 @@
+[🚀 Quick Start Guide →](01-🚀-Quick-Start-Guide) 
+
 # CsabaDu.DynamicTestData.Core - Itroduction
 
 - [Overview](#Overview)
