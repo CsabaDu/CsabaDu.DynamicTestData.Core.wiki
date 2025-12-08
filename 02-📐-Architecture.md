@@ -399,8 +399,6 @@ public static class TestDataFactory
 
 ---
 
----
-
 #### Thread Safety Through Immutability  
 All factory-created records are immutable (C# record types), ensuring:  
 - Safe reuse across test runs  
