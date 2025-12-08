@@ -48,7 +48,7 @@ public class TestDataSource
 ---
 
 * #### **Usage and Decision Flow**
-  - **Which concrete `ITestData` type should you use?**   
+  Which concrete `ITestData` type should you use?   
 
 ![CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow.svg)  
 
