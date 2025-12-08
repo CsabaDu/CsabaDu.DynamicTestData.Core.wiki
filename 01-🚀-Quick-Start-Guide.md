@@ -131,7 +131,7 @@ In the test class -
   - **`ArgsCode.Properties`**
     - The test method receives multiple parameters directly, mathching the properties of the `TTestData` record.
     - Display names use default formatting based on parameter values.
-    - Use `PropsCode.Expected` for second parameter to exclude the `TestCaseName` property from the row.
+    - **Use `PropsCode.Expected`** for second parameter to exclude the `TestCaseName` property from the row.
 - **Apply the correct attribute** based on your test framework:  
   | Framework | Attribute |  
   |----------|-----------|  
