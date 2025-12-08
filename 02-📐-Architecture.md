@@ -940,3 +940,7 @@ This mechanism ensures display names are consistent, deterministic, and aligned 
 
 ## Conclusion
 **CsabaDu.DynamicTestData.Core** defines a compact, expressive, and type-safe foundation for representing test cases. Its layered DTO architecture separates identity, core contracts, vertical and horizontal specialization, and runtime intent discrimination. Self-documenting names and strategy enums provide the traceability and representation flexibility required for robust, framework-agnostic test automation. The Core package intentionally focuses on immutable DTOs, contracts, and conversion primitives; framework integration and execution behavior are implemented by adapters and higher-level packages that consume these Core types.
+
+---
+
+[↑ Top](#csabadudynamictestdatacore---architecture)
