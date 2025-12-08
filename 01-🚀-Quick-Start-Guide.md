@@ -143,29 +143,11 @@ In the test class -
 
 ```csharp
 // Example test data source member for the test method
-private static IEnumerable<object?[]> MyDataSourceProperty
-    => DataSource.MyDataSourceMethod();
+private static IEnumerable<object?[]> MyDataSource_Instance
+    => DataSource.MyDataSourceMethod(ArgsCode.Instance, default);
 
 // Example test method with 'ArgsCode.Properties'
-[TestMethod, DynamicData(nameof(MyDataSourceProperty))]
-public void MyClassTest_Properties_DoSomething_returns_Expected(int expected, string fooBoar)
-{
-    // Arrange
-    var sut = new MyClass();
-
-    // Act
-    var actual = sut.DoSomething(fooBar);
-
-    // Assert
-    Assert.AreEqual(expected, actual);
-}
-
-// Example test data row source member for the test method
-private static IEnumerable<object?[]> MyDataRowSourceProperty
-    => DataRowSource.MyDataRowSourceMethod();
-
-// Example test method with 'ArgsCode.Instance'
-[TestMethod, DynamicData(nameof(MyDataRowSourceProperty))]
+[TestMethod, DynamicData(nameof(MyDataSource_Instance))]
 public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string> testData)
 {
     // Arrange
@@ -177,6 +159,24 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
 
     // Assert
     Assert.AreEqual(testData.Expected, actual);
+}
+
+// Example test data row source member for the test method
+private static IEnumerable<object?[]> MyDataSource_Properties
+    => DataRowSource.MyDataRowSourceMethod(ArgsCode.Properties, PropsCode.Expected);
+
+// Example test method with 'ArgsCode.Instance'
+[TestMethod, DynamicData(nameof(MyDataRowSourceProperty))]
+public void MyClassTest_Properties_DoSomething_returns_Expected(int expected, string fooBoar)
+{
+    // Arrange
+    var sut = new MyClass();
+
+    // Act
+    var actual = sut.DoSomething(fooBar);
+
+    // Assert
+    Assert.AreEqual(expected, actual);
 }
 
 // == VisualStudio Test Explorer will display the test names as: ==
