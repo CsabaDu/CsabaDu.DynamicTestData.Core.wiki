@@ -163,9 +163,9 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
 
 // == VisualStudio Test Explorer will display the test names as: ==
 
-// MyClassTest_DoSomething_returns_Expected(foobar: null, expected: 0)
-// MyClassTest_DoSomething_returns_Expected(foobar: foo, expected: 1)
-// MyClassTest_DoSomething_returns_Expected(foobar: bar, expected: 42)
+// MyClassTest_DoSomething_returns_Expected('null' does nothing => returns 0)
+// MyClassTest_DoSomething_returns_Expected(foo does something => returns 1)
+// MyClassTest_DoSomething_returns_Expected(bar does something else => returns 42)
 
 // Example test data row source member for the test method
 private static IEnumerable<object?[]> MyDataSource_Properties
@@ -187,9 +187,9 @@ public void MyClassTest_Properties_DoSomething_returns_Expected(int expected, st
 
 // == VisualStudio Test Explorer will display the test names as: ==
 
-// MyClassTest_DoSomething_returns_Expected('null' does nothing => returns 0)
-// MyClassTest_DoSomething_returns_Expected(foo does something => returns 1)
-// MyClassTest_DoSomething_returns_Expected(bar does something else => returns 42)
+// MyClassTest_DoSomething_returns_Expected(foobar: null, expected: 0)
+// MyClassTest_DoSomething_returns_Expected(foobar: foo, expected: 1)
+// MyClassTest_DoSomething_returns_Expected(foobar: bar, expected: 42)
 ```
 
 ---
