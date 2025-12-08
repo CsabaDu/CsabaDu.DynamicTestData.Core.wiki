@@ -2,4 +2,4 @@
 
 ---
 
-# CsabaDu.DynamicTestData.Core - Introduction
+# CsabaDu.DynamicTestData.Core - Types
