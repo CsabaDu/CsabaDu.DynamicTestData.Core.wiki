@@ -146,6 +146,8 @@ In the test class -
 
 - **Write the test method** and define parameters in accordance with the data strategy:  
 
+---
+
 - **With `ArgsCode.Instance`**:
   - Add a single strongly-typed `testData` parameter of type `ITestData`
   - Access values via properties like `Expected`, `Arg1`, `Arg2`, etc.  
@@ -180,7 +182,6 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
   - Add individual parameters in the same order as defined
   - Access them directly by name  
 
----
 
 ```csharp
 private static IEnumerable<object?[]> MyDataSource_Properties
