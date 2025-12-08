@@ -3,6 +3,10 @@
 # CsabaDu.DynamicTestData.Core - Quick Start Guide
 
 [1. Install the NuGet Package](#1-install-the-nuget-package)
+[2. Create a Test Data Source Class](#2-create-a-test-data-source-class)
+[3. Create Data Source Methods](#3-create-data-source-methods)
+[4. Declare the Dynamic Data Source in Your Test Class](#4-declare-the-dynamic-data-source-in-your-test-class)
+[1. Install the NuGet Package](#1-install-the-nuget-package)
 
 ---
 
