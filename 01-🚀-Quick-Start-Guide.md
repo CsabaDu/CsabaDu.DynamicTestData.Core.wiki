@@ -53,7 +53,7 @@ Within the `IEnumerable<object?[]>` returning type methods -
 - set them dynamically row by row, and  
 - create and add data -  
   - Use factory methods of TestDataFactory static class: `CreateTestData`, `CreateTestDataReturns`, `CreateTestDataThrows`  
-  - Convert the `TestData` instances to test data rows with the `ToParams` method
+  - Convert the `TestData` instances to rows with `ToParams` method
   - Add rows with `yield return`
 
 
