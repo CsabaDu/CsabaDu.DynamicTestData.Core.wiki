@@ -30,18 +30,16 @@ public class TestDataSource
 ---
 
 ### 3. Create Data Source Methods  
-
 **Create `IEnumerable<object?[]>` returning type methods** in your data source classes to provide test data.  
 
 * #### **Create & Add Rows**
-
-Within the `IEnumerable<object?[]>` returning type methods -  
-- declare variables for the test parameters,  
-- set them dynamically row by row, and  
-- create and add data -  
-  - Use factory methods of TestDataFactory static class: `CreateTestData`, `CreateTestDataReturns`, `CreateTestDataThrows`  
-  - Convert the `TestData` instances to rows with `ToParams` method
-  - Add rows with `yield return`
+  Within the `IEnumerable<object?[]>` returning type methods -  
+  - declare variables for the test parameters,  
+  - set them dynamically row by row, and  
+  - create and add data -  
+    - Use factory methods of TestDataFactory static class: `CreateTestData`, `CreateTestDataReturns`, `CreateTestDataThrows`  
+    - Convert the `TestData` instances to rows with `ToParams` method
+    - Add rows with `yield return`
 
 ---
 
