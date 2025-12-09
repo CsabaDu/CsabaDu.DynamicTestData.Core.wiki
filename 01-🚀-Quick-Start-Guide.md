@@ -56,7 +56,7 @@ public class TestDataSource
   2. **`TResult expected`** - *non-nullable* expected result: 
      - `string` for general cases ( `TestData` with `CreateTestData`) 
      - `ValueType` for return-based tests (`TestDataReturns` with `CreateTestDataReturns`) 
-     - `Exception` for throw-based tests (`TestDataThrows`, `CreateTestDataThrows`)  
+     - `Exception` for throw-based tests (`TestDataThrows` with `CreateTestDataThrows`)  
   3. **Test parameters** - any type  
      - Must include **1 to 9 parameters** per row,
      - in **consistent order**  
