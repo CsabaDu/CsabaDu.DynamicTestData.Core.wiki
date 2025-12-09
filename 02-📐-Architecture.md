@@ -276,7 +276,7 @@ where TException : Exception
 
 - **`TestDataReturns<TStruct>`** → Immutable record for success scenarios, always `"returns"`.  
 - **`TestDataThrows<TException>`** → Immutable record for failure scenarios, always `"throws"`.  
-- Both provide `Definition` + `Expected` and implement `GetExpected()` for polymorphic handling.  
+- Both provide `Definition` + `ResultPrefix` + `Expected` and implement `GetExpected()` for polymorphic handling.  
 
 ---
 
