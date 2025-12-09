@@ -25,7 +25,7 @@ Together, these hierarchies form a **symmetrical, type-safe, and self-documentin
 
 At the core is a **layered type hierarchy** of immutable Data Transfer Objects (DTOs). This hierarchy separates test data, expected outcomes, and metadata. It enables compile-time validation while remaining flexible for runtime adaptation. Developers can declare test intent - whether expecting a return value, a thrown exception, or a behavioral assertion - directly in the type system.  
 
-A defining feature is **intrinsic, self-documenting test case naming**. Each scenario generates a human-readable identifier that combines the test method with a descriptive data variant. This turns opaque parameterized test output into actionable diagnostics. Test case name examples:  
+A defining feature is **intrinsic, self-documenting test case naming**. Each scenario generates a human-readable identifier that combines the test method with a descriptive data variant. This turns opaque parameterized test output into actionable diagnostics. Auto-generated test case name examples:  
 
 - **General Scenario:** `Foo does something => Bar behaves as required`  
 - **Returns Specialization:** `Foo aggregates Bar => returns 42`  
