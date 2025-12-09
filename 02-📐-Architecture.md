@@ -614,7 +614,7 @@ The Core package defines template members that concrete types implement to provi
 
 `TestCaseName` is an **abstract template property** that defines the canonical naming contract for all test data records. It ensures that every `TestData` type produces a uniform, traceable test case name.  
 
-This formatting is supported by the protected helper:
+This formatting is supported by the protected `GetTestCaseName` helper method:
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
@@ -650,7 +650,7 @@ public abstract record TestData(string Definition) : ITestData
 
 ---
 
-Implementations of `TestCaseName` centralize this `Definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self-documenting test case system used by `GetDisplayName()` and framework adapters.  
+Implementations of `TestCaseName` centralize this `Definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self-documenting test case system used by `GetDisplayName(string?, object?[])` and framework adapters.  
 
 - **`TestData<...>`**
 ```csharp
