@@ -29,7 +29,7 @@ You can integrate the Core module into your test project in two ways:
 
 ---
 
-Once installed, **add `CsabaDu.DynamicTestData.Core` as a dependency** to your test project. This ensures the framework’s contracts, DTOs, and factory methods are available for use in your test suite.  
+Once installed, **add `CsabaDu.DynamicTestData.Core` as a dependency** to your test project.  
 
 ---
   
