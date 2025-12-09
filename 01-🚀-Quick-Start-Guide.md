@@ -14,7 +14,7 @@
 
 ## 1. Add `CsabaDu.DynamicTestData.Core` to Your Test Project  
 
-- **Choose either way of the followings to integrate:**  
+- Choose either way of the followings to integrate:  
   - **Clone the project from GitHub**  
     Copy the link:  
     ```
