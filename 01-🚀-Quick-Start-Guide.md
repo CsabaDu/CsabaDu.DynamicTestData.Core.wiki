@@ -29,7 +29,7 @@ Install-Package CsabaDu.DynamicTestData.Core
 
 --
   
-### 2. Create a Data Source Class  
+## 2. Create a Data Source Class  
 
 For each test class, **define a corresponding data source class**:  
 
@@ -42,10 +42,10 @@ public class TestDataSource
 
 ---
 
-### 3. Create Data Source Methods  
+## 3. Create Data Source Methods  
 **Create `IEnumerable<object?[]>` returning type methods** in your data source classes to provide test data.  
 
-* #### **Create & Add Rows**
+* ### **Create & Add Rows**
   Within the `IEnumerable<object?[]>` returning type methods -  
   - declare variables for the test parameters,  
   - set them dynamically row by row, and  
@@ -56,7 +56,7 @@ public class TestDataSource
 
 ---
 
-* #### **Row Structure**
+* ### **Row Structure**
 
   Each row must follow this sequence:
   1. **`string definition`** - description of the test case scenario 
@@ -73,7 +73,7 @@ public class TestDataSource
 
 ---
 
-* #### **Usage and Decision Flow**
+* ### **Usage and Decision Flow**
   Which concrete `ITestData` type should you use?   
 
 ![CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow.svg)  
@@ -118,7 +118,7 @@ public IEnumerable<object?[]> MyTestDataSourceMethod(ArgsCode argsCode, PropsCod
 
 ---
 
-### 4. Declare the Data Source in Your Test Class  
+## 4. Declare the Data Source in Your Test Class  
 
 - **Create a test class**  
 - **Declare a static instance of your custom data source class**  
@@ -139,7 +139,7 @@ public MyTestClass
 ---
 
 
-### 5. Prepare Test Methods & Run Tests  
+## 5. Prepare Test Methods & Run Tests  
 
 In the test class -  
 
