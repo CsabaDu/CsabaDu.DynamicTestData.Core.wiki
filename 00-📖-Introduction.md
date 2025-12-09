@@ -18,17 +18,18 @@ The **CsabaDu.DynamicTestData.Core** module is the foundation of the *CsabaDu.Dy
 The **TestData system** defines three **parallel depths**, each inheriting from the same contracts:  
 
 - **General Scenario** → Uses `string` to capture **literal positive expectations**, such as descriptive labels or identifiers.  
-  (`Foo does something => Bar behaves as required`)  
 - **Returns Specialization** → Models **success outcomes** constrained to non-nullable value types (`struct`).  
-  (`Foo aggregates Bar => returns 42`)  
 - **Throws Specialization** → Models **failure outcomes** constrained to exception types (`Exception`).  
-  (`Invalid Foo and valid Bar => throws RuntimeTypeException`)  
 
 Together, these hierarchies form a **symmetrical, type-safe, and self-documenting framework**. They make test intent explicit, separate literal expectations from typed outcomes, and provide a consistent structure that scales across scenarios.  
 
 At the core is a **layered type hierarchy** of immutable Data Transfer Objects (DTOs). This hierarchy separates test data, expected outcomes, and metadata. It enables compile-time validation while remaining flexible for runtime adaptation. Developers can declare test intent - whether expecting a return value, a thrown exception, or a behavioral assertion - directly in the type system.  
 
 A defining feature is **intrinsic, self-documenting test case naming**. Each scenario generates a human-readable identifier that combines the test method with a descriptive data variant. This turns opaque parameterized test output into actionable diagnostics.  
+
+- **General Scenario:** `Foo does something => Bar behaves as required`  
+- **Returns Specialization:** `Foo aggregates Bar => returns 42`  
+- **Throws Specialization:** `Invalid Foo and valid Bar => throws RuntimeTypeException`  
 
 The module also introduces a **strategy-based conversion system** via enums (`ArgsCode`, `PropsCode`). These strategies give adapters fine-grained control over how test data is materialized into framework-compatible rows - either as full DTO instances or flattened property sets - without altering the underlying model.  
 
