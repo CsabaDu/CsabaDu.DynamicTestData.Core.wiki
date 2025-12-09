@@ -16,7 +16,8 @@
 
 - **Choose either way of the followings to integrate:**  
   - **Clone the project from GitHub**  
-    Copy the link: `https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core.git`  
+    Copy the link:  
+    `https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core.git`  
   - **Install the NuGet Package**  
     Run this command in the **NuGet Package Manager Console**:  
 ```shell
