@@ -4,7 +4,7 @@
 
 # CsabaDu.DynamicTestData.Core - Quick Start Guide
 
-[1. Add CsabaDu.DynamicTestData.Core to Your Test Project](#1-install-the-nuget-package)  
+[1. Add CsabaDu.DynamicTestData.Core to Your Test Project](#1-add-csabadudynamictestdatacore-to-your-test-project)  
 [2. Create a Data Source Class](#2-create-a-data-source-class)  
 [3. Create Data Source Methods](#3-create-data-source-methods)  
 [4. Declare the Data Source in Your Test Class](#4-declare-the-data-source-in-your-test-class)  
