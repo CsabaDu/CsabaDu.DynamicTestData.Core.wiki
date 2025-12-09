@@ -51,7 +51,7 @@ public class TestDataSource
 
 * #### **Row Structure**
 
-Each row must follow this sequence:
+  Each row must follow this sequence:
   1. **`string definition`** - description of the test case scenario 
   2. **`TResult expected`** - *non-nullable* expected result: 
      - `string` for general cases ( `Add`, `TestDataToParams`) 
