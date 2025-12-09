@@ -86,12 +86,12 @@ public IEnumerable<object?[]> MyTestDataSourceMethod(ArgsCode argsCode, PropsCod
     yield return testDataToParams();
 
     fooBar = "foo";
-    definition = fooBar + " does something";
+    definition = $"{fooBar} does something";
     ++expected;
     yield return testDataToParams();
 
     fooBar = "bar";
-    definition = fooBar + " does something else";
+    definition = $"{fooBar} does something else";
     expected = 42;
     yield return testDataToParams();
 
