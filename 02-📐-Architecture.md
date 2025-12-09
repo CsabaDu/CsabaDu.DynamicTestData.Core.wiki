@@ -905,7 +905,7 @@ The `GetDisplayName` method composes a display name by:
 - The array is typically produced by `ITestData.ToArgs` or `ToParams(ArgsCode, PropsCode.TestCaseName)`  
 - Depending on `ArgsCode`:
   - **Instance** → array contains the `ITestData` record; `ToString()` returns `TestCaseName`  
-  - **Properties** → array contains property values; when using `PropsCode.TestCaseName` (`default` value), first item is the `TestCaseName`   
+  - **Properties** → array contains property values; when using `PropsCode.TestCaseName` (default value), first item is the `TestCaseName`   
 - The method combines the test method name with the extracted test case name to produce a traceable, human-readable identifier
 
 ```csharp
