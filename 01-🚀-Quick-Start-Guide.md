@@ -22,9 +22,9 @@
     ```  
   - **Install the NuGet Package**  
     Run this command in the **NuGet Package Manager Console**:  
-```shell
-Install-Package CsabaDu.DynamicTestData.Core
-```
+    ```shell
+    Install-Package CsabaDu.DynamicTestData.Core
+    ```
 
 ---
 
