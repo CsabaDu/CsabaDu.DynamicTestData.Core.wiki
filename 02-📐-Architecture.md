@@ -895,18 +895,24 @@ This intrinsic naming convention ensures that the display name itself communicat
 
 ### Display Name Creation Support
 
-The Core package provides a **centralized mechanism** for display name creation through the `TestDataFactory.GetDisplayName` method. This method unifies formatting rules by combining the test method name with the canonical test case name (from `INamedTestCase`). By centralizing this logic, the Core ensures that display names remain **consistent, stable, and predictable** across all DTOs, framework adapters, and consumers, supporting self-documenting test cases and deterministic discovery.
+The Core package provides a **centralized mechanism** for display name creation through the `TestDataFactory.GetDisplayName` method. This method unifies formatting rules by combining the test method name with the canonical test case name (from `INamedTestCase`). By centralizing this logic, the Core ensures that display names remain **consistent, stable, and predictable** across all DTOs, framework adapters, and consumers, supporting self-documenting test cases and deterministic discovery.Here’s a refined version of your **Display Name Generation** section. I’ve tightened the phrasing, clarified the role of `ArgsCode` and `PropsCode`, and emphasized the traceability benefit:
 
 ---
 
-#### Display Name Generation
-The `GetDisplayName` method composes a display name by:
-- Accepting a test method name and an `object?[]` array  
-- The array is typically produced by `ITestData.ToArgs` or `ToParams(ArgsCode, PropsCode.TestCaseName)`  
-- Depending on `ArgsCode`:
-  - **Instance** → array contains the `ITestData` record; `ToString()` returns `TestCaseName`  
-  - **Properties** → array contains property values; when using `PropsCode.TestCaseName` (default value), first item is the `TestCaseName`   
-- The method combines the test method name with the extracted test case name to produce a traceable, human-readable identifier
+#### Display Name Generation  
+
+The `GetDisplayName` method produces a **human‑readable, traceable identifier** for each test case by:  
+
+- Accepting a **test method name** and an `object?[]` array.  
+- The array is typically generated via `ITestData.ToArgs()` or `ToParams(ArgsCode, PropsCode.TestCaseName)`.  
+- Behavior depends on `ArgsCode`:  
+  - **Instance** → The array contains the `ITestData` record itself.  
+    - `ToString()` returns the `TestCaseName`, which is used in the display name.  
+  - **Properties** → The array contains property values.  
+    - With `PropsCode.TestCaseName` (default), the first item is the `TestCaseName`.  
+    - The test case name can also be added separately as a `string`.  
+
+The method then **combines the test method name with the extracted test case name**, yielding a descriptive identifier that makes parameterized test output immediately actionable.  
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
