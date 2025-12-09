@@ -4,7 +4,7 @@
 
 # CsabaDu.DynamicTestData.Core - Quick Start Guide
 
-[1. Install the NuGet Package](#1-install-the-nuget-package)  
+[1. Add CsabaDu.DynamicTestData.Core to Your Test Project](#1-install-the-nuget-package)  
 [2. Create a Data Source Class](#2-create-a-data-source-class)  
 [3. Create Data Source Methods](#3-create-data-source-methods)  
 [4. Declare the Data Source in Your Test Class](#4-declare-the-data-source-in-your-test-class)  
@@ -12,15 +12,22 @@
 
 ---
 
-### 1. Install the NuGet Package
+## 1. Add `CsabaDu.DynamicTestData.Core` to Your Test Project  
 
-Run this command in the **NuGet Package Manager Console**:
-
+- **Choose either way of the followings to integrate:**  
+  - **Clone the project from GitHub**
+    Copy the link: `https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core.git` 
+  - **Install the NuGet Package**
+    Run this command in the **NuGet Package Manager Console**:
 ```shell
 Install-Package CsabaDu.DynamicTestData.Core
 ```
 
 ---
+
+- Add `CsabaDu.DynamicTestData.Core` to your test project as dependency.
+
+--
   
 ### 2. Create a Data Source Class  
 
