@@ -680,9 +680,6 @@ public abstract record TestDataReturns<TStruct>(
 : TestData(Definition), ITestDataReturns<TStruct>
 where TStruct : struct
 {
-    public string ResultPrefix
-    => "returns";
-
     public override sealed string TestCaseName
     => GetTestCaseName(Expected.ToString());
 }
@@ -700,9 +697,6 @@ public abstract record TestDataThrows<TException>(
 : TestData(Definition), ITestDataThrows<TException>
 where TException : Exception
 {
-    public string ResultPrefix
-    => "throws";
-
     public override sealed string TestCaseName
     => GetTestCaseName(Expected.GetType().Name);
 }
