@@ -235,8 +235,8 @@ public interface ITestDataThrows<out TException>
 where TException : Exception;
 ```
 
-- **`IExpected`** → Common contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
-- **`ITestData<TResult>`** → Base generic contract exposing strongly‑typed `Expected`.
+- **`IExpected`** → Base contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
+- **`ITestData<TResult>`** → Common generic contract exposing strongly‑typed `Expected`.
 - **`IReturns` / `ITestDataReturns<TStruct>`** → Success scenario contracts, constrained to value types.  
 - **`IThrows` / `ITestDataThrows<TException>`** → Failure scenario contracts, constrained to exception types.  
 
