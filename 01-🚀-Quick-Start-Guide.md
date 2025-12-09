@@ -12,23 +12,24 @@
 
 ---
 
-## 1. Add `CsabaDu.DynamicTestData.Core` to Your Test Solution   
+## 1. Add `CsabaDu.DynamicTestData.Core` to Your Test Solution  
 
-- Choose either way of the followings for integration:  
-  - **Clone the project from GitHub**  
-    Copy the link:  
-    ```
-    https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core.git
-    ```  
-  - **Install the NuGet Package**  
-    Run this command in the **NuGet Package Manager Console**:  
-    ```shell
-    Install-Package CsabaDu.DynamicTestData.Core
-    ```
+You can integrate the Core module into your test project in two ways:  
+
+- **Clone from GitHub**  
+  ```text
+  https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core.git
+  ```  
+
+- **Install via NuGet**  
+  Run in the **Package Manager Console**:  
+  ```shell
+  Install-Package CsabaDu.DynamicTestData.Core
+  ```  
 
 ---
 
-- Add `CsabaDu.DynamicTestData.Core` to your test project as dependency.
+Once installed, **add `CsabaDu.DynamicTestData.Core` as a dependency** to your test project. This ensures the framework’s contracts, DTOs, and factory methods are available for use in your test suite.  
 
 ---
   
