@@ -15,10 +15,10 @@
 ## 1. Add `CsabaDu.DynamicTestData.Core` to Your Test Project  
 
 - **Choose either way of the followings to integrate:**  
-  - **Clone the project from GitHub**
-    Copy the link: `https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core.git` 
-  - **Install the NuGet Package**
-    Run this command in the **NuGet Package Manager Console**:
+  - **Clone the project from GitHub**  
+    Copy the link: `https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core.git`  
+  - **Install the NuGet Package**  
+    Run this command in the **NuGet Package Manager Console**:  
 ```shell
 Install-Package CsabaDu.DynamicTestData.Core
 ```
