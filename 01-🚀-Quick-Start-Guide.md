@@ -52,7 +52,7 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
 * ### **Create & Add Rows**
   Within the `IEnumerable<object?[]>` returning type methods -  
   - **Declare variables** for the test parameters,  
-  - **Set them dynamically** row by row, and  
+  - **Set them dynamically** row by row,  
   - **Create and add data** using one of the factory methods of `TestDataFactory` static class:  
     - `CreateTestData` → for positive behavior assertion,  
     - `CreateTestDataReturns` → for returned value assertion,  
