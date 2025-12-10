@@ -87,6 +87,8 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
 ---
 
 > 🛠️ The example below uses the **`TestDataReturns<int, string>`** type, where the first generic type parameter (`int`) represents the expected return value. The subsequent parameters define the types of the actual test inputs - in these examples, that’s a single `string` argument.  
+>
+> 🛠️ To ensure **parameter order consistency** and enhance **readability**, it is recommended to define **local methods** within your data source methods.  
 
 ---
 
@@ -117,10 +119,6 @@ public IEnumerable<object?[]> MyTestDataSourceMethod(ArgsCode argsCode, PropsCod
         .ToParams(argsCode, propsCode);
 }
 ```
-
----
-
-> 🛠️ To ensure **parameter order consistency** and enhance **readability**, it is recommended to define **local methods** within your data source methods.  
 
 ---
 
