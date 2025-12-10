@@ -54,7 +54,10 @@ public class TestDataSource
   - declare variables for the test parameters,  
   - set them dynamically row by row, and  
   - create and add data -  
-    - Use factory methods of `TestDataFactory` static class: `CreateTestData`, `CreateTestDataReturns`, `CreateTestDataThrows`  
+    - Use factory methods of `TestDataFactory` static class:  
+      - `CreateTestData`,  
+      - `CreateTestDataReturns`,  
+      - `CreateTestDataThrows`  
     - Convert the `TestData` instances to rows with `ToParams` method
     - Add rows with `yield return`
 
@@ -65,9 +68,9 @@ public class TestDataSource
   Each row must follow this sequence:
   1. **`string definition`** - description of the test case scenario 
   2. **`TResult expected`** - *non-nullable* expected result: 
-     - `string` for general cases ( `TestData` with `CreateTestData`) 
-     - `ValueType` for return-based tests (`TestDataReturns` with `CreateTestDataReturns`) 
-     - `Exception` for throw-based tests (`TestDataThrows` with `CreateTestDataThrows`)  
+     - `string` for general cases ( `TestData` usage with `CreateTestData`) 
+     - `ValueType` for return-based tests (`TestDataReturns` usage with `CreateTestDataReturns`) 
+     - `Exception` for throw-based tests (`TestDataThrows` usage with `CreateTestDataThrows`)  
   3. **Test parameters** - any type  
      - Must include **1 to 9 parameters** per row,
      - in **consistent order**  
