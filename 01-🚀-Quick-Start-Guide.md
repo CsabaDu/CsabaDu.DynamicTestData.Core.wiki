@@ -238,6 +238,83 @@ public void MyClassTest_Properties_DoSomething_returns_Expected(int expected, st
 
 ---
 
+## A Comprehensive Real-Word Example
+
+### Sample Testable Class
+
+The following sample code demonstrates a simple testable class that demonstrates each type of test scenario supported by the framework.
+
+The class is a simple BirthDay class that has a name (string) and a date of birth (DateOnly). The class implements the IComparable<BirthDay> interface to allow comparison based on the date of birth. The class also has a static field for the current date, which is used to validate the date of birth.
+
+```csharp
+namespace CsabaDu.DynamicTestData.SampleCodes.Testables;
+
+public class BirthDay : IComparable<BirthDay>
+{
+    #region Static Fields
+    private static readonly DateOnly Today =
+        DateOnly.FromDateTime(DateTime.Now);
+    public const string GreaterThanTheCurrentDateMessage =
+        "Date of birth cannot be greater than the current date.";
+    #endregion
+
+    #region Properties
+    public string Name { get; init; }
+    public DateOnly DateOfBirth { get; init; }
+    #endregion
+
+    #region Constructor
+    // -----------
+    // TEST CASES:
+    // -----------
+    // - GENERAL -
+    // ('creates')
+    // -----------
+    // Valid name and dateOfBirth is equal with the current day => creates BirthDay instance
+    // Valid name and dateOfBirth is greater than the current day => creates BirthDay instance
+    // -----------
+    // - THROWS -
+    // -----------
+    // name is null => throws ArgumentNullException
+    // name is empty => throws ArgumentException
+    // name is white space => throws ArgumentException
+    // dateOfBirth is less than the current day => throws ArgumentOutOfRangeException
+    public BirthDay(string name, DateOnly dateOfBirth)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(
+            name,
+            nameof(name));
+
+        if (dateOfBirth > Today)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(dateOfBirth),
+                GreaterThanTheCurrentDateMessage);
+        }
+
+        Name = name;
+        DateOfBirth = dateOfBirth;
+    }
+    #endregion
+
+    #region Methods
+    // -----------
+    // TEST CASES:
+    // -----------
+    // - RETURNS -
+    // -----------
+    // other is null => returns -1
+    // this.DateOfBirth is less than other.DateOfBirth => returns -1
+    // this.DateOfBirth is equal with other.DateOfBirth => returns 0
+    // this.DateOfBirth is greater than other.DateOfBirth => returns 1
+    public int CompareTo(BirthDay? other)
+    => DateOfBirth.CompareTo(other?.DateOfBirth ?? DateOnly.MaxValue);
+    #endregion
+}
+```
+
+---
+
 * ### 🔗 **Explore Examples**
 
 Explore examples in the [Usage](Usage) and [Advanced Usage](Advanced-Usage) sections, or dive into the [Sample Code Library](https://github.com/CsabaDu/CsabaDu.DynamicTestData.SampleCodes) for test framework specific implementations.
