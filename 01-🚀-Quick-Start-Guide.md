@@ -57,7 +57,7 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
     - `CreateTestData` → for positive behavior assertion,  
     - `CreateTestDataReturns` → for returned value assertion,  
     - `CreateTestDataThrows` → for thrown exception asserion  
-  - **Convert each** `TestData` instance into a row with `ToParams` method  
+  - **Convert each** `ITestData` instance into a row with `ToParams` method  
   - **Add rows** with `yield return`  
 
 ---
