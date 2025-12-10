@@ -62,7 +62,14 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
 
 ---
 
-### **Row Structure**  
+* ### **Usage and Decision Flow**
+  Which factory method should you use?   
+
+![CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow.svg)  
+
+---
+
+* ### **Row Structure**  
 
 Each data row must follow a **consistent sequence**:  
 
@@ -78,13 +85,6 @@ Each data row must follow a **consistent sequence**:
 ```csharp
 (string definition, TResult expected, T1? arg1, ..., T9? arg9)
 ```
-
----
-
-* ### **Usage and Decision Flow**
-  Which factory method should you use?   
-
-![CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow.svg)  
 
 ---
 
