@@ -111,8 +111,7 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 
 ### Depth
 **Role**: Progressive vertical specialization through generic type parameters.  
-**Structure**: A family of concrete records that scale from single-parameter to nine-parameter variants, including specialized branches for return-value and exception expectations.  
-**Examples of branches**:  
+**Structure**: A family of concrete records that scale from single-parameter to nine-parameter variants, including specialized branches for return-value and exception expectations:   
 - `TestData<T1, ..., T9>` - general purpose test data records  
 - `TestDataReturns<TStruct, T1, ..., T9>` - return-value focused records  
 - `TestDataThrows<TException, T1, ..., T9>` - exception-focused records
