@@ -62,20 +62,22 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
 
 ---
 
-* ### **Row Structure**
+### **Row Structure**  
 
-  Each row must follow this sequence:
-  1. **`string definition`** - description of the test case scenario 
-  2. **`TResult expected`** - *non-nullable* expected result: 
-     - `string` for general cases ( `TestData` usage with `CreateTestData`) 
-     - `ValueType` for return-based tests (`TestDataReturns` usage with `CreateTestDataReturns`) 
-     - `Exception` for throw-based tests (`TestDataThrows` usage with `CreateTestDataThrows`)  
-  3. **Test parameters** - any type  
-     - Must include **1 to 9 parameters** per row,
-     - in **consistent order**  
----
+Each data row must follow a **consistent sequence**:  
 
-> 🛠️ Represent the expected outcome as a descriptive string when you use a general-purpose `TestData<...>` type.   
+1. **`string definition`** → Describes the test case scenario.  
+2. **`TResult expected`** → The *non‑nullable* expected outcome:  
+   - `string` for general cases (`CreateTestData`).  
+   - `ValueType` for return‑based tests (`CreateTestDataReturns`).  
+   - `Exception` for throw‑based tests (`CreateTestDataThrows`).  
+3. **Test parameters** → Any type, provided in a **consistent order**.  
+   - Each row must include **1 to 9 parameters**.  
+
+**Example:**  
+```csharp
+(string definition, TResult expected, T1? arg1, ..., T9? arg9)
+```
 
 ---
 
