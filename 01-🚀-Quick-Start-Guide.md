@@ -342,7 +342,7 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
         dateOfBirth = Today.AddDays(-1);
         yield return testDataToParams();
 
-        // Local function
+        // Local 'testDataToParams' function
         object?[] testDataToParams()
         => CreateTestData(
             definition,
@@ -381,7 +381,7 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
         other = new(name, dateOfBirth.AddDays(-1));
         yield return testDataToParams();
 
-        // Local function
+        // Local 'testDataToParams' function
         object?[] testDataToParams()
         => CreateTestDataReturns(
             definition,
@@ -428,7 +428,7 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
         expected = new ArgumentOutOfRangeException(paramName, message);
         yield return testDataToParams();
 
-        // Local function
+        // Local 'testDataToParams' function
         object?[] testDataToParams()
         => CreateTestDataThrows(
             definition,
