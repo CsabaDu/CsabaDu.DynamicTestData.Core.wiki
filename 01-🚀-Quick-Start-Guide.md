@@ -395,6 +395,7 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
     // Invalid 'DateOnly dateOfBirth' parameter should be declared and initialized within the test method.
     public IEnumerable<object?[]>? GetBirthDayConstructorInvalidArgs()
     {
+        // "name" section
         string paramName = "name";
 
         // name is null => throws ArguemntNullException
@@ -417,6 +418,7 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
         name = " ";
         yield return testDataToParams();
 
+        // "dateOfBirth" section
         paramName = "dateOfBirth";
 
         // dateOfBirth is greater than the current day => throws ArgumentOutOfRangeException
