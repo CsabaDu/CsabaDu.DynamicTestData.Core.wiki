@@ -63,6 +63,10 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
 
 ---
 
+> 🛠️ To ensure **parameter order consistency** and enhance **readability**, it is recommended to define **local methods** within your data source methods.  
+
+---
+
 * ### **Usage and Decision Flow**
   Which factory method should you use?   
 
@@ -90,8 +94,6 @@ Each data row must follow a **consistent sequence**:
 ---
 
 > 🛠️ The example below uses the **`TestDataReturns<int, string>`** type, where the first generic type parameter (`int`) represents the expected return value. The subsequent parameters define the types of the actual test inputs - in these examples, that’s a single `string` argument.  
->
-> 🛠️ To ensure **parameter order consistency** and enhance **readability**, it is recommended to define **local methods** within your data source methods.  
 
 ---
 
