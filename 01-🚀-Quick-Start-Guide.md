@@ -427,12 +427,12 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
         => CreateTestDataThrows(
             definition,
             expected,
-            name);
+            name)
+            .ToParams(argsCode, propsCode);
     }
 }
-
-
 ```
+
 ---
 
 [↑ Top](#csabadudynamictestdatacore---quick-start-guide)
