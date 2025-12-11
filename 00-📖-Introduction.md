@@ -27,7 +27,7 @@ At the core is a **layered type hierarchy** of immutable Data Transfer Objects (
 
 A defining feature is **intrinsic, self-documenting test case naming**. Each scenario generates a human-readable identifier that combines the test method with a descriptive data variant. This turns opaque parameterized test output into actionable diagnostics.
 
-Examples of Auto-generated test case name examples:  
+Examples of auto-generated test case name examples:  
 
 - **General Scenario:** `Foo does something => Bar behaves as required`  
 - **Returns Specialization:** `Foo aggregates Bar => returns 42`  
