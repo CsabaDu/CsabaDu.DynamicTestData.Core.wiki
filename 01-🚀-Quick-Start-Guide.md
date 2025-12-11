@@ -322,6 +322,8 @@ public class BirthDay : IComparable<BirthDay>
 Create a data source class which covers each `BirthDay` class members with dynamically generated test parameters:
 
 ```csharp
+using static CsabaDu.DynamicTestData.Core.TestDataTypes.TestDataFactory;
+
 public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
 {
     private static readonly DateOnly Today =
