@@ -243,7 +243,7 @@ Happy Testing and Good Luck!
 
 ## A Comprehensive Real-Word Example
 
-### Sample Testable Class
+### A Sample Testable Class
 
 The following sample code demonstrates a simple testable class that demonstrates each type of test scenario supported by the framework.
 
@@ -313,8 +313,9 @@ public class BirthDay : IComparable<BirthDay>
     #endregion
 }
 ```
+---
 
-### Data Source Class
+### The Test Data Source Class
 
 Create a data source class which covers each `BirthDay` class members with dynamically generated test parameters:
 
