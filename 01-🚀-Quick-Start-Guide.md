@@ -247,9 +247,9 @@ Happy Testing and Good Luck!
 
 ### A Sample Testable Class
 
-The following sample code demonstrates a simple testable class that demonstrates each type of test scenario supported by the framework.
+The following sample code is a simple testable class that demonstrates each type of test scenario supported by the framework.
 
-The class is a simple `BirthDay` class that has a name (`string`) and a date of birth (`DateOnly`). The class implements the `IComparable<BirthDay>` interface to allow comparison based on the date of birth. The class also has a static field for the current date, which is used to validate the date of birth.
+The class is a `BirthDay` class that has a name (`string`) and a date of birth (`DateOnly`). The class implements the `IComparable<BirthDay>` interface to allow comparison based on the date of birth. The class also has a static field for the current date, which is used to validate the date of birth.
 
 ```csharp
 public class BirthDay : IComparable<BirthDay>
@@ -326,12 +326,17 @@ using static CsabaDu.DynamicTestData.Core.TestDataTypes.TestDataFactory;
 
 public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
 {
+    // Static field for the current date.
+    // Used to validate the date of birth.
     private static readonly DateOnly Today =
         DateOnly.FromDateTime(DateTime.Now);
 
     // 'TestData<DateOnly>' type usage.
-    // Valid 'string name' parameter should be declared and initialized within the test method.
-    public IEnumerable<object?[]>? GetBirthDayConstructorValidArgs(ArgsCode argsCode, PropsCode propsCode)
+    // Valid 'string name' parameter should be declared and initialized
+    // within the test method.
+    public IEnumerable<object?[]>? GetBirthDayConstructorValidArgs(
+        ArgsCode argsCode,
+        PropsCode propsCode)
     {
         string expected = "creates BirthDay instance";
         string paramName = "dateOfBirth";
@@ -356,8 +361,11 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
     }
 
     // 'TestDataReturns<int, DateOnly, BirthDay>' type usage.
-    // Valid 'string name' parameter should be declared and initialized within the test method.
-    public IEnumerable<object?[]>? GetCompareToArgs(ArgsCode argsCode, PropsCode propsCode)
+    // Valid 'string name' parameter should be declared and initialized
+    // within the test method.
+    public IEnumerable<object?[]>? GetCompareToArgs(
+        ArgsCode argsCode,
+        PropsCode propsCode)
     {
         string name = "valid name";
         DateOnly dateOfBirth = Today.AddDays(-1);
@@ -396,8 +404,11 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
     }
     
     // 'TestDataThrows<ArgumentException, string>' type usage.
-    // Invalid 'DateOnly dateOfBirth' parameter should be declared and initialized within the test method.
-    public IEnumerable<object?[]>? GetBirthDayConstructorInvalidArgs(ArgsCode argsCode, PropsCode propsCode)
+    // Invalid 'DateOnly dateOfBirth' parameter should be declared and initialized
+    // within the test method.
+    public IEnumerable<object?[]>? GetBirthDayConstructorInvalidArgs(
+        ArgsCode argsCode,
+        PropsCode propsCode)
     {
         // "name" constructor parameter section
         string paramName = "name";
@@ -442,6 +453,68 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
     }
 }
 ```
+
+---
+
+The following sample demonstrates how to generate test display names from object array rows in **MSTest**, which supports custom display names natively when using object arrays as test data rows.
+
+
+```csharp
+using System.Reflection;
+
+namespace CsabaDu.DynamicTestData.SampleCodes.MSTest.UnitTests;
+
+[TestClass]
+public sealed class BirthDayTests_MSTest
+{
+    private static BirthDayDataSource DataSource => new();
+
+    // Constructs a custom display name by combining
+    // the test method name with the test case name,
+    // which is expected to be the first element in the object array row.
+    // The method must be public and static with the exact signature
+    // 'string? GetDisplayName(MethodInfo, object?[]?)'
+    // to be recognized by MSTest framework. 
+    public static string? GetDisplayName(MethodInfo testMethod, object?[] args)
+    => DisplayNameFactory.CreateDisplayName(testMethod.Name, args);
+
+    // Uses 'PropsCode.TestCaseName' to embed the test case name
+    // as first element into each generated object array row.
+    private static IEnumerable<object?[]>? BirthDayConstructorValidArgs
+    => DataSource.GetBirthDayConstructorValidArgs(
+        ArgsCode.Properties,
+        PropsCode.TestCaseName);
+
+    [TestMethod]
+    // Assigns the 'DynamicDataAttribute.DynamicDisplayName' property
+    // to use the 'GetDisplayName' method for generating test case names.
+    [DynamicData(nameof(BirthDayConstructorInvalidArgs),
+        DynamicDataDisplayName = nameof(GetDisplayName))]
+    public void Ctor_validArgs_createsInstance(
+        // 'testCaseName' is used  by the 'DynamicData' attribute
+        // just for display name generation purposes,
+        // not used within the test method.
+        string testCaseName,
+        DateOnly dateOfBirth)
+    {
+        // Arrange
+        string name = "valid name";
+
+        // Act
+        var actual = new BirthDay(name, dateOfBirth);
+        
+        // Assert
+        Assert.IsNotNull(actual);
+        Assert.AreEqual(name, actual.Name);
+        Assert.AreEqual(dateOfBirth, actual.DateOfBirth);
+    }
+}
+```
+
+---
+
+---
+
 
 ---
 
