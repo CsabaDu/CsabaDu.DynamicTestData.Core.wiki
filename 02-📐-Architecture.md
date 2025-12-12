@@ -72,10 +72,10 @@ The Core package is organized to separate contracts, concrete types, and support
   Strategy enums and static helpers.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Interfaces**  
-  Contracts for identity, equality, and intent signaling.  
+  The generic `ITestData` interface hierarchy, and contracts for identity, equality, and intent signaling.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes**  
-  Concrete DTO records, the hierarchical `TestData` types and conversion utilities.  
+  The concrete hierarchical `TestData` DTO record types, and the static factories.  
 
 ![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
 
