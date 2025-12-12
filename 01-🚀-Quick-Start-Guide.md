@@ -456,8 +456,9 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
 
 ---
 
-The following sample demonstrates how to generate test display names from object array rows in **MSTest**, which supports custom display names natively when using object arrays as test data rows.
+### Sample Test Classes & Methods
 
+The following sample of **`TestData<DateOnly>`** demonstrates how to generate test display names from object array rows in **MSTest**, which supports custom display names natively when using object arrays as test data rows.
 
 ```csharp
 using System.Reflection;
@@ -488,7 +489,7 @@ public sealed class BirthDayTests_MSTest
     [TestMethod]
     // Assigns the 'DynamicDataAttribute.DynamicDisplayName' property
     // to use the 'GetDisplayName' method for generating test case names.
-    [DynamicData(nameof(BirthDayConstructorInvalidArgs),
+    [DynamicData(nameof(BirthDayConstructorValidArgs),
         DynamicDataDisplayName = nameof(GetDisplayName))]
     public void Ctor_validArgs_createsInstance(
         // 'testCaseName' is used  by the 'DynamicData' attribute
@@ -513,7 +514,60 @@ public sealed class BirthDayTests_MSTest
 
 ---
 
+The following sample demonstrates how you can generate custom test display name in **xUnit** with the instances of **`TestDataThrows<ArgumentException, string>`** type as test data rows, using the override sealed `ToString()` method of the base `TestData` record.
+
+```csharp
+public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
+{
+    private static BirthDayDataSource DataSource => new();
+
+    // When 'ArgsCode.Instance' is used, ArgsCode.Properies (2nd param) is ignored.
+    public static IEnumerable<object?[]>? BirthDayConstructorInvalidArgs
+    => DataSource.GetBirthDayConstructorInvalidArgs(
+        ArgsCode.Instance
+        default);
+
+    [Theory, MemberTestData(nameof(BirthDayConstructorInvalidArgs))]
+    public void Ctor_invalidArgs_throwsArgumentException(
+        TestDataThrows<ArgumentException, string> testData)
+    {
+        // Arrange
+        DateOnly dateOfBirth = DateOnly.FromDateTime(DateTime.Now).AddDays(1);
+        string? name = testData.Arg1;
+        void attempt() => _ = new BirthDay(name!, dateOfBirth);
+        var expected = testData.Expected;
+
+        // Act
+        var actual = Record.Exception(attempt) as ArgumentException;
+
+        // Assert
+        Assert.IsType(expected.GetType(), actual);
+        Assert.Equal(expected.Message, actual?.Message);
+        Assert.Equal(expected.ParamName, actual?.ParamName);
+    }
+}
+```
+
 ---
+
+> 🛠️ ***Note for xUnit Users***  
+> 
+> To ensure that **Test Explorer displays the short method name** (rather than the full signature), add a `xunit.runner.json` configuration file to your test project with the following content:  
+ 
+>```json
+>{
+>  "$schema": "https://xunit.net/schema/current/xunit.runner.schema.json",
+>  "methodDisplay": "method"
+>}
+>```
+ 
+> 🛠️ Additionally, include the following item group in your `.csproj` file to ensure the configuration file is copied to the output directory:  
+ 
+```xml
+<ItemGroup>
+  <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+</ItemGroup>
+```
 
 
 ---
