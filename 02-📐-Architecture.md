@@ -666,20 +666,20 @@ where TException : Exception
 `ToArgs(ArgsCode)`is a **virtual template method**. It provides a **uniform conversion mechanism** for `TestData` instances into argument arrays.  
 This ensures consistent handling across framework adapters and supports both **instance-based** and **property-based** strategies.
 
-- **Conversion Modes**
+- **Conversion Modes**  
   - **`Instance` mode (`ArgsCode.Instance`)**  
     Returns the record itself as the sole argument.  
-    → The array remains unchanged since the record is already included.
+    → The array remains unchanged since the record is already included.  
   - **`Properties` mode (`ArgsCode.Properties`)**  
     Returns the property-based representation.  
-    → New argument values are appended to the base array.
+    → New argument values are appended to the base array.  
 
-- **Helper Method**
-  A protected static helper method `Extend<T>` centralizes the expansion logic:
+- **Helper Method**  
+  A protected static helper method `Extend<T>` centralizes the expansion logic:  
   - **`Instance` mode** → returns the original array unchanged.  
   - **`Properties` mode** → appends the new argument value to the array.  
 
-This guarantees consistent argument expansion across all derived `TestData` records.
+This guarantees consistent argument expansion across all derived `TestData` records.  
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
