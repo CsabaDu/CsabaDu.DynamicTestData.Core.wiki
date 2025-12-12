@@ -550,9 +550,10 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
 
 ---
 
-> 🛠️ ***Note for xUnit Users***  
-> 
-> To ensure that **Test Explorer displays the short method name** (rather than the full signature), add a `xunit.runner.json` configuration file to your test project with the following content:  
+***Note for xUnit Users***  
+---
+
+> 🛠️ To ensure that **Test Explorer displays the short method name** (rather than the full signature), add a `xunit.runner.json` configuration file to your test project with the following content:  
  
 >```json
 >{
@@ -560,15 +561,18 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
 >  "methodDisplay": "method"
 >}
 >```
- 
-> 🛠️ Additionally, include the following item group in your `.csproj` file to ensure the configuration file is copied to the output directory:  
- 
-```xml
-<ItemGroup>
-  <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
-</ItemGroup>
-```
 
+---
+
+> 🛠️ Additionally, include the following item group in your `.csproj` file to ensure the configuration file is copied to the output directory:  
+> 
+>```xml
+><ItemGroup>
+>  <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+></ItemGroup>
+>```
+
+---
 
 ---
 
