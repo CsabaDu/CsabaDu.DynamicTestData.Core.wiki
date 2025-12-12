@@ -158,7 +158,9 @@ In the test class -
     - Inputs and expected results are exposed as properties (`Expected`, `Arg1`, `Arg2`, …).
     - Display names are rich and descriptive, generated from the `TestCaseName` property`of the `TTestData` record (via `ToString()`).
     >---
+
     > 🛠️ When using `ArgsCode.Instance`, the `PropsCode` parameter is ignored (initialize with `default`).
+
     >---
   - **`ArgsCode.Properties`**
     - The test method receives multiple parameters directly, mathching the properties of the `TTestData` record.
