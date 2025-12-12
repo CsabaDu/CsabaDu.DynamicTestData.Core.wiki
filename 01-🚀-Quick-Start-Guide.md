@@ -331,7 +331,7 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
 
     // 'TestData<DateOnly>' type usage.
     // Valid 'string name' parameter should be declared and initialized within the test method.
-    public IEnumerable<object?[]>? GetBirthDayConstructorValidArgs()
+    public IEnumerable<object?[]>? GetBirthDayConstructorValidArgs(ArgsCode argsCode, PropsCode propsCode)
     {
         string expected = "creates BirthDay instance";
         string paramName = "dateOfBirth";
@@ -357,7 +357,7 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
 
     // 'TestDataReturns<int, DateOnly, BirthDay>' type usage.
     // Valid 'string name' parameter should be declared and initialized within the test method.
-    public IEnumerable<object?[]>? GetCompareToArgs()
+    public IEnumerable<object?[]>? GetCompareToArgs(ArgsCode argsCode, PropsCode propsCode)
     {
         string name = "valid name";
         DateOnly dateOfBirth = Today.AddDays(-1);
@@ -397,7 +397,7 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
     
     // 'TestDataThrows<ArgumentException, string>' type usage.
     // Invalid 'DateOnly dateOfBirth' parameter should be declared and initialized within the test method.
-    public IEnumerable<object?[]>? GetBirthDayConstructorInvalidArgs()
+    public IEnumerable<object?[]>? GetBirthDayConstructorInvalidArgs(ArgsCode argsCode, PropsCode propsCode)
     {
         // "name" constructor parameter section
         string paramName = "name";
