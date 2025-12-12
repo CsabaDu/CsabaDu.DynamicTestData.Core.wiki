@@ -160,7 +160,7 @@ This architecture enables type-safe test data composition while maintaining intu
 
 ## `TestData` Specialization
 
-The **TestData system** is organized into two conceptual layers: the **general scenario depth** and the **specialization depth**. These are **parallel hierarchies**, each inheriting from the generic `ITestData<TResult, T1..T9>` interface, but serving different purposes in test modeling.  
+The **TestData system** is organized into two conceptual layers: the **general scenario depth** and the **specialization depth**. These together form three **parallel hierarchies**, each inheriting from the generic `ITestData<TResult, T1..T9>` interface, but serving different purposes in test modeling.  
 
 ---
 
