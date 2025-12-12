@@ -9,7 +9,6 @@
 [3. Create Data Source Methods](#3-create-data-source-methods)  
 [4. Declare the Data Source in Your Test Class](#4-declare-the-data-source-in-your-test-class)  
 [5. Prepare Test Methods & Run Tests](#5-prepare-test-methods--run-tests)  
-[A Comprehensive Real-Word Example](#a-comprehensive-real-word-example)  
 
 ---
 
