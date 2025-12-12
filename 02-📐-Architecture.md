@@ -71,7 +71,7 @@ The Core package is organized to separate contracts, concrete types, and support
 - **CsabaDu.DynamicTestData.Core.Statics**  
   Strategy enums and static helpers.  
 
-- **CsabaDu.DynamicTestData.Core.Interfaces**  
+- **CsabaDu.DynamicTestData.Core.TestDataTypes.Interfaces**  
   Contracts for identity, equality, and intent signaling.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes**  
