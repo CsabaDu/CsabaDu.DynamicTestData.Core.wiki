@@ -69,13 +69,13 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
 The Core package is organized to separate contracts, concrete types, and supporting utilities:
 
 - **CsabaDu.DynamicTestData.Core.Statics**  
-  Strategy enums, static helpers, and conversion utilities.  
+  Strategy enums and static helpers.  
 
 - **CsabaDu.DynamicTestData.Core.Interfaces**  
   Contracts for identity, equality, and intent signaling.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes**  
-  Concrete DTO records and the hierarchical TestData types.  
+  Concrete DTO records, the hierarchical `TestData` types and conversion utilities.  
 
 ![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
 
