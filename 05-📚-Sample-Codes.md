@@ -1,7 +1,14 @@
+[← 🌍 Project Ecosystem](04-🌍-Project-Ecosystem)
 
-## A Comprehensive Real-Word Example
+---
 
-### A Sample Testable Class
+# CsabaDu.DynamicTestData.Core - Sample Codes
+
+- [A Sample Testable Class](#a-sample-testable-class)
+- [The Test Data Source Class](#the-test-data-source-class)
+- [Sample Test Classes & Methods](#sample-test-classes--methods)
+
+## A Sample Testable Class
 
 The following sample code is a simple testable class that demonstrates each type of test scenario supported by the framework.
 
@@ -73,7 +80,7 @@ public class BirthDay : IComparable<BirthDay>
 ```
 ---
 
-### The Test Data Source Class
+## The Test Data Source Class
 
 Create a data source class which covers each `BirthDay` class members with dynamically generated test parameters:
 
@@ -212,7 +219,7 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
 
 ---
 
-### Sample Test Classes & Methods
+## Sample Test Classes & Methods
 
 The following sample of **`TestData<DateOnly>`** demonstrates how to generate test display names from object array rows in **MSTest**, which supports custom display names natively when using object arrays as test data rows.
 
@@ -326,3 +333,7 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
 ></ItemGroup>
 >```
 ---
+
+---
+
+[↑ Top](#csabadudynamictestdatacore---sample-codes)
