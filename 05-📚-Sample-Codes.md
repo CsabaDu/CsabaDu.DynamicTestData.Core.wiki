@@ -7,6 +7,7 @@
 - [A Sample Testable Class](#a-sample-testable-class)
 - [The Test Data Source Class](#the-test-data-source-class)
 - [Sample Test Classes & Methods](#sample-test-classes--methods)
+  - [Using General-Purpose `TestData` Type with `GetDisplayName` of *MSTest*]()
 
 ## A Sample Testable Class
 
@@ -220,6 +221,8 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
 ---
 
 ## Sample Test Classes & Methods
+
+### Using General-Purpose `TestData` Type with `GetDisplayName` of *MSTest*  
 
 The following sample of **`TestData<DateOnly>`** demonstrates how to generate test display names from object array rows in **MSTest**, which supports custom display names natively when using object arrays as test data rows.
 
