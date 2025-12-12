@@ -333,7 +333,7 @@ namespace CsabaDu.DynamicTestData.Core.TestDataTypes.Factories;
 
 public static class TestDataFactory
 {
-  #region TestData<T1, ..., T9>
+    #region TestData<T1, ..., T9>
     public static TestData<T1> CreateTestData<T1>(
         string definition,
         string expected,
@@ -625,7 +625,6 @@ public abstract record TestData(string Definition) : ITestData
 
 Implementations of `TestCaseName` centralize this `Definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self-documenting test case system used by `GetDisplayName(string?, object?[])` and framework adapters.  
 
-- **`TestData<...>`**
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
@@ -638,13 +637,6 @@ public record TestData<T1>(
     public override sealed string TestCaseName
     => GetTestCaseName(Expected);
 }
-```
-
----
-
-- **`TestDataReturns<TStruct, ...>`**
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
 public abstract record TestDataReturns<TStruct>(
     string Definition,
@@ -655,13 +647,6 @@ where TStruct : struct
     public override sealed string TestCaseName
     => GetTestCaseName(Expected.ToString());
 }
-```
-
----
-
-- **`TestDataThrows<TException, ...>`**
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
 public abstract record TestDataThrows<TException>(
     string Definition,
@@ -710,10 +695,10 @@ All overrides of `ToArgs(ArgsCode)` in the derived generic `TestData` records ca
 
 ---
 
-- **`TestData<...>`**
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
+#region TestData<...>
 public record TestData<T1>(string Definition, string Expected, T1? Arg1)
 : TestData(Definition), ITestData<string, T1>
 {
@@ -727,14 +712,11 @@ public record TestData<T1, T2>(string Definition, string Expected, T1? Arg1, T2?
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Arg2, argsCode);
 }
-```
 
----
+// Continue up to T9.
+#endregion
 
-- **`TestDataReturns<TStruct, ...>`**
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
-
+#region TestDataReturns<TStruct, ...>
 public abstract record TestDataReturns<TStruct>(string Definition, TStruct Expected)
 : TestData(Definition), ITestDataReturns<TStruct>
 where TStruct : struct
@@ -759,14 +741,10 @@ where TStruct : struct
     => Extend(base.ToArgs(argsCode), Arg2, argsCode);
 }
 
-```
+// Continue up to T9.
+#endregion
 
----
-
-- **`TestDataThrows<TException, ...>`**
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
-
+#region TestDataThrows<TException, ...>
 public abstract record TestDataThrows<TException>(string Definition, TException Expected)
 : TestData(Definition), ITestDataThrows<TException>
 where TException : Exception
@@ -790,11 +768,14 @@ where TException : Exception
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Arg2, argsCode);
 }
+
+// Continue up to T9.
+#endregion
 ```
 
 ---
 
-These template methods form the stable extension points that concrete records implement to participate in display name generation and row conversion.
+These template members form the stable extension points that concrete records implement to participate in display name generation and row conversion.
 
 ---
 
