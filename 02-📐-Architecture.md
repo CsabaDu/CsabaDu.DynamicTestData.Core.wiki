@@ -675,9 +675,9 @@ This ensures consistent handling across framework adapters and supports both **i
     → New argument values are appended to the base array.
 
 - **Helper Method**
-A protected static helper method `Extend<T>` centralizes the expansion logic:
-- **`Instance` mode** → returns the original array unchanged.  
-- **`Properties` mode** → appends the new argument value to the array.  
+  A protected static helper method `Extend<T>` centralizes the expansion logic:
+  - **`Instance` mode** → returns the original array unchanged.  
+  - **`Properties` mode** → appends the new argument value to the array.  
 
 This guarantees consistent argument expansion across all derived `TestData` records.
 
