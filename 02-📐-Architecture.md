@@ -586,7 +586,7 @@ The Core package defines template members that concrete types implement to provi
 
 ### `string INamedTestCase.TestCaseName`
 
-`TestCaseName` is an **abstract template property** that defines the canonical naming contract for all test data records. It ensures that every `TestData` type produces a uniform, traceable test case name.  
+`TestCaseName` is an **abstract template property** that defines the **canonical naming contract** for all `TestData` records. It ensures that every `TestData` type produces a **uniform, traceable test case name**.  
 
 This formatting is supported by the protected `GetTestCaseName` helper method:
 
@@ -662,11 +662,24 @@ where TException : Exception
 ---
 
 ### `object?[] ITestData.ToArgs(ArgsCode)`  
-  `ToArgs` is a **virtual template method** that converts a `TestData` instance into an argument array according to the provided `ArgsCode`. This ensures consistent conversion logic for framework adapters and supports both instance-based and property-based strategies.
 
-A protected static helper method `object?[] Extend<T>` provides a uniform way to append arguments to the base array depending on the `ArgsCode`.  
-- `Instance` mode → returns the original array unchanged (record itself already included).  
-- `Properties` mode → appends the new argument value to the array.  
+`ToArgs(ArgsCode)`is a **virtual template method**. It provides a **uniform conversion mechanism** for `TestData` instances into argument arrays.  
+This ensures consistent handling across framework adapters and supports both **instance-based** and **property-based** strategies.
+
+- **Conversion Modes**
+  - **`Instance` mode (`ArgsCode.Instance`)**  
+    Returns the record itself as the sole argument.  
+    → The array remains unchanged since the record is already included.
+  - **`Properties` mode (`ArgsCode.Properties`)**  
+    Returns the property-based representation.  
+    → New argument values are appended to the base array.
+
+- **Helper Method**
+A protected static helper method `Extend<T>` centralizes the expansion logic:
+- **`Instance` mode** → returns the original array unchanged.  
+- **`Properties` mode** → appends the new argument value to the array.  
+
+This guarantees consistent argument expansion across all derived `TestData` records.
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
@@ -691,7 +704,11 @@ public abstract record TestData(string Definition) : ITestData
 }
 ```
 
-All overrides of `ToArgs(ArgsCode)` in the derived generic `TestData` records call the `Extend<T>` helper method, ensuring consistent argument expansion:
+---
+
+- **Usage in Derived Records**
+  All overrides of `ToArgs(ArgsCode)` in derived generic `TestData` records call the `Extend<T>` helper method.  
+  This enforces **consistent argument expansion** and eliminates duplication of conversion logic.
 
 ---
 
