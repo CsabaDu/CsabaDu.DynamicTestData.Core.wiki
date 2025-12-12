@@ -8,7 +8,7 @@
 - [The Test Data Source Class](#the-test-data-source-class)
 - [Sample Test Classes & Methods](#sample-test-classes--methods)
   - [Using General-Purpose TestData Type with GetDisplayName of MSTest](#using-general-purpose-testdata-type-with-getdisplayname-of-mstest)
-  - [Using General-Purpose TestData Type with GetDisplayName of MSTest](#using-general-purpose-testdata-type-with-getdisplayname-of-mstest)
+  - [xUnit Test Exposing Display Name with the ToString Method of TestDataThrows Type](#using-general-purpose-testdata-type-with-getdisplayname-of-mstest)
 
 ## A Sample Testable Class
 
@@ -280,6 +280,8 @@ public sealed class BirthDayTests_MSTest
 ```
 
 ---
+
+### *xUnit* Test Exposing Display Name with the `ToString` Method of `TestDataThrows` Type  
 
 The following sample demonstrates how you can generate custom test display name in **xUnit** with the instances of **`TestDataThrows<ArgumentException, string>`** type as test data rows, using the override sealed `ToString()` method of the base `TestData` record.
 
