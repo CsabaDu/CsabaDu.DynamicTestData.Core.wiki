@@ -259,6 +259,8 @@ where TStruct : struct
 
     public object GetExpected()
     => Expected;
+
+    // (Other members here)
 }
 
 public abstract record TestDataThrows<TException>(
@@ -272,6 +274,8 @@ where TException : Exception
 
     public object GetExpected()
     => Expected;
+
+    // (Other members here)
 }
 ```
 
@@ -508,6 +512,8 @@ public abstract record TestData(string Definition) : ITestData
         testCaseName = TestCaseName;
         return ToParams(argsCode, propsCode);
     }
+
+    // (Other members here)
 }
 ```
 
@@ -616,6 +622,8 @@ public abstract record TestData(string Definition) : ITestData
             substitute
             : value;
     }
+
+    // (Other members here)
 }
 ```
 
@@ -634,6 +642,8 @@ public record TestData<T1>(
 {
     public override sealed string TestCaseName
     => GetTestCaseName(Expected);
+
+    // (Other members here)
 }
 
 public abstract record TestDataReturns<TStruct>(
@@ -644,6 +654,8 @@ where TStruct : struct
 {
     public override sealed string TestCaseName
     => GetTestCaseName(Expected.ToString());
+
+    // (Other members here)
 }
 
 public abstract record TestDataThrows<TException>(
@@ -654,6 +666,8 @@ where TException : Exception
 {
     public override sealed string TestCaseName
     => GetTestCaseName(Expected.GetType().Name);
+
+    // (Other members here)
 }
 ```
 
@@ -698,6 +712,8 @@ public abstract record TestData(string Definition) : ITestData
         ArgsCode.Properties => [.. baseArgs, newArg],
         _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
     };
+
+    // (Other members here)
 }
 ```
 
@@ -719,6 +735,8 @@ public record TestData<T1>(string Definition, string Expected, T1? Arg1)
 {
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Arg1, argsCode);
+
+    // (Other members here)
 }
 
 public record TestData<T1, T2>(string Definition, string Expected, T1? Arg1, T2? Arg2)
@@ -738,6 +756,8 @@ where TStruct : struct
 {
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Expected, argsCode);
+
+    // (Other members here)
 }
 
 public record TestDataReturns<TStruct, T1>(string Definition, TStruct Expected, T1? Arg1)
@@ -766,6 +786,8 @@ where TException : Exception
 {
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Expected, argsCode);
+
+    // (Other members here)
 }
 
 public record TestDataThrows<TException, T1>(string Definition, TException Expected, T1? Arg1)
@@ -880,6 +902,7 @@ public static class DisplayNameFactory
         if (string.IsNullOrEmpty(testMethodName)) return null;
 
         var testCaseName = args?.FirstOrDefault();
+        
         return !string.IsNullOrEmpty(testCaseName?.ToString()) ?
             $"{testMethodName}({testCaseName})"
             : null;
