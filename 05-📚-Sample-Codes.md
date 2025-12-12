@@ -7,7 +7,7 @@
 - [A Sample Testable Class](#a-sample-testable-class)
 - [The Test Data Source Class](#the-test-data-source-class)
 - [Sample Test Classes & Methods](#sample-test-classes--methods)
-  - [Using General-Purpose `TestData` Type with `GetDisplayName` of *MSTest*]()
+  - [Using General-Purpose `TestData` Type with `GetDisplayName` of *MSTest*](#using-general-purpose-testdata-type-with-getdisplayname-of-mstest)
 
 ## A Sample Testable Class
 
