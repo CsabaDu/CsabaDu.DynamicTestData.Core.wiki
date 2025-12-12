@@ -705,10 +705,6 @@ public abstract record TestData(string Definition) : ITestData
 
 ---
 
-This design ensures derived TestData records can consistently and predictably extend argument arrays without duplicating branching logic.
-
----
-
 - **Usage in derived records**
   - **Consistent expansion:** All overrides of `ToArgs(ArgsCode)` in generic derived `TestData` records should call `Extend<T>` to add mode-dependent arguments.  
   - **Instance mode:** Return the instance array; no further extension is applied.  
