@@ -68,14 +68,20 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
 ## Namespace Hierarchy
 The Core package is organized to separate contracts, concrete types, and supporting utilities:
 
-- **CsabaDu.DynamicTestData.Core.Statics**  
-  Strategy enums and static helpers.  
+- **CsabaDu.DynamicTestData.Core.DataStrategyTypes**  
+  Strategy enums.  
+
+- **CsabaDu.DynamicTestData.Core.Extensions**  
+  Static `enum`-validator methods.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Interfaces**  
   The generic `ITestData` interface hierarchy, and contracts for identity, equality, and intent signaling.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes**  
-  The concrete hierarchical `TestData` DTO record types, and the static factories.  
+  The concrete hierarchical `TestData` DTO record types.  
+
+- **CsabaDu.DynamicTestData.Core.TestDataTypes.Factories**  
+  Static `TestData` and display name factories.  
 
 ![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
 
@@ -895,7 +901,7 @@ The Core package provides a **centralized mechanism** for display name creation 
 
 #### Display Name Generation  
 
-The `GetDisplayName` method produces a **human‑readable, traceable identifier** for each test case by:  
+The `CreateDisplayName` method produces a **human‑readable, traceable identifier** for each test case by:  
 
 - Accepting a **test method name** and an `object?[]` array.  
 - The array is typically generated via `ITestData.ToArgs()` or `ToParams(ArgsCode, PropsCode.TestCaseName)`.  
@@ -911,9 +917,9 @@ The method then **combines the test method name with the extracted test case nam
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
-public static class TestDataFactory
+public static class DisplayNameFactory
 {
-    public static string? GetDisplayName(
+    public static string? CreateDisplayName(
         string? testMethodName,
         params object?[]? args)
     {
