@@ -634,12 +634,11 @@ public abstract record TestData(string Definition) : ITestData
             $"{definition} => {expected!.ResultPrefix} {result}"
             : $"{definition} => {result}";
 
-        #region Local function
+        // Local function
         string validated(string? value)
         => string.IsNullOrEmpty(value) ?
             substitute
             : value;
-        #endregion
     }
 }
 ```
