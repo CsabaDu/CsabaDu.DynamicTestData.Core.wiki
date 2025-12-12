@@ -846,6 +846,8 @@ public abstract record TestData(string Definition)
 
     public override int GetHashCode()
     => TestCaseName.GetHashCode();
+
+    // (Other members here)
 }
 ```
 
