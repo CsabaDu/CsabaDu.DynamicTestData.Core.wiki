@@ -668,18 +668,17 @@ This ensures consistent handling across framework adapters and supports both **i
 
 - **Conversion Modes**  
   - **`Instance` mode (`ArgsCode.Instance`)**  
-    Returns the record itself as the sole argument.  
-    → The array remains unchanged since the record is already included.  
+    - Returns a new array containing the record instance itself as the only argument.  
+      **Direct answer:** The base implementation returns `[this]`.  
   - **`Properties` mode (`ArgsCode.Properties`)**  
-    Returns the property-based representation.  
-    → New argument values are appended to the base array.  
+  - Returns a new array containing the base property representation.  
+    **Direct answer:** The base implementation returns `[TestCaseName]`.  
 
-- **Helper Method**  
-  A protected static helper method `Extend<T>` centralizes the expansion logic:  
-  - **`Instance` mode** → returns the original array unchanged.  
-  - **`Properties` mode** → appends the new argument value to the array.  
+- **Helper Method** - A protected static helper method `Extend<T>` centralizes the expansion logic:  
+  - **`Instance` mode** → returns the original  `baseArgs` array unchanged (since the instance array is complete).  
+  - **`Properties` mode** → appends the `newArg` argument to `baseArgs`  to build the property-based argument list.    
 
-This guarantees consistent argument expansion across all derived `TestData` records.  
+This design ensures derived `TestData` records can consistently and predictably extend argument arrays without duplicating branching logic.  
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
@@ -706,9 +705,14 @@ public abstract record TestData(string Definition) : ITestData
 
 ---
 
-- **Usage in Derived Records**
-  All overrides of `ToArgs(ArgsCode)` in derived generic `TestData` records call the `Extend<T>` helper method.  
-  This enforces **consistent argument expansion** and eliminates duplication of conversion logic.
+This design ensures derived TestData records can consistently and predictably extend argument arrays without duplicating branching logic.
+
+--
+
+- **Usage in derived records**
+  - **Consistent expansion:** All overrides of `ToArgs(ArgsCode)` in generic derived `TestData` records should call `Extend<T>` to add mode-dependent arguments.  
+  - **Instance mode:** Return the instance array; no further extension is applied.  
+  - **Properties mode:** Accumulate property values via successive `Extend<T>` calls to form the full property-based argument array.
 
 ---
 
