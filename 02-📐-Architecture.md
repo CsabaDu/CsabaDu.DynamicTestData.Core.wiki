@@ -671,8 +671,8 @@ This ensures consistent handling across framework adapters and supports both **i
     - Returns a new array containing the record instance itself as the only argument.  
       **Direct answer:** The base implementation returns `[this]`.  
   - **`Properties` mode (`ArgsCode.Properties`)**  
-  - Returns a new array containing the base property representation.  
-    **Direct answer:** The base implementation returns `[TestCaseName]`.  
+    - Returns a new array containing the base property representation.  
+      **Direct answer:** The base implementation returns `[TestCaseName]`.  
 
 - **Helper Method** - A protected static helper method `Extend<T>` centralizes the expansion logic:  
   - **`Instance` mode** → returns the original  `baseArgs` array unchanged (since the instance array is complete).  
