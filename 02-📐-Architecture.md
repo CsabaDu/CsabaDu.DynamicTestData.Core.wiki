@@ -895,7 +895,7 @@ This intrinsic naming convention ensures that the display name itself communicat
 
 ### Display Name Creation Support
 
-The Core package provides a **centralized mechanism** for display name creation through the `TestDataFactory.GetDisplayName` method. This method unifies formatting rules by combining the test method name with the canonical test case name (from `INamedTestCase`). By centralizing this logic, the Core ensures that display names remain **consistent, stable, and predictable** across all DTOs, framework adapters, and consumers, supporting self-documenting test cases and deterministic discovery.
+The Core package provides a **centralized mechanism** for display name creation through the `DisplayNameFactory.CreateDisplayName` method. This method unifies formatting rules by combining the test method name with the canonical test case name (from `INamedTestCase`). By centralizing this logic, the Core ensures that display names remain **consistent, stable, and predictable** across all DTOs, framework adapters, and consumers, supporting self-documenting test cases and deterministic discovery.
 
 ---
 
