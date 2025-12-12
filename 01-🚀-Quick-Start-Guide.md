@@ -555,7 +555,6 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
 ---
 
 > 🛠️ To ensure that **Test Explorer displays the short method name** (rather than the full signature), add a `xunit.runner.json` configuration file to your test project with the following content:  
- 
 >```json
 >{
 >  "$schema": "https://xunit.net/schema/current/xunit.runner.schema.json",
@@ -570,7 +569,6 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
 >  <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
 ></ItemGroup>
 >```
-
 ---
 
 ---
