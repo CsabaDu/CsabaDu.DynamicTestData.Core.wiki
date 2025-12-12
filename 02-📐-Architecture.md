@@ -329,10 +329,11 @@ This uniformity guarantees consistency and reduces cognitive load when switching
 1. **General Test Data** - `CreateTestData<T1>` through `CreateTestData<T1, ..., T9>`  
 
 ```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes.Factories;
 
 public static class TestDataFactory
 {
+  #region TestData<T1, ..., T9>
     public static TestData<T1> CreateTestData<T1>(
         string definition,
         string expected,
@@ -346,18 +347,9 @@ public static class TestDataFactory
     => new(definition, expected, arg1, arg2);
 
     // Overloads continue up to T9.
-}
-```
+    #endregion
 
----
-
-2. **Return Value Specialization** - `CreateTestDataReturns<TStruct, T1, ..., T9>` (constrained to `struct`)  
-
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
-
-public static class TestDataFactory
-{
+    #region TestDataReturns<TStruct, T1, ..., T9>
     public static TestDataReturns<TStruct, T1> CreateTestDataReturns<TStruct, T1>(
         string definition,
         TStruct expected,
@@ -373,18 +365,9 @@ public static class TestDataFactory
     => new(definition, expected, arg1, arg2);
 
     // Overloads continue up to T9.
-}
-```
+    #endregion
 
----
-
-3. **Exception Expectation** - `CreateTestDataThrows<TException, T1, ..., T9>` (constrained to `Exception`)
-
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
-
-public static class TestDataFactory
-{
+    #region TestDataThrows<TException, T1, ..., T9>
     public static TestDataThrows<TException, T1> CreateTestDataThrows<TException, T1>(
         string definition,
         TException expected,
@@ -400,6 +383,7 @@ public static class TestDataFactory
     => new(definition, expected, arg1, arg2);
 
     // Overloads continue up to T9.
+    #endregion
 }
 ```
 
@@ -435,12 +419,16 @@ All factory-created records are immutable (C# record types), ensuring:
 **Purpose**: Strategy enums control how TestData is converted into framework rows or argument arrays, enabling adapters to choose representation without altering DTOs.
 
 ---
+### Types
 
-### `ArgsCode`  
+- **`ArgsCode`**  
   Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, or a flattened argument array of selected properties of the instance.
 
+- **`PropsCode`**  
+  Controls which properties are included when exposing test data (for example, payload only, expected only, or all named properties).
+
 ```csharp
-namespace CsabaDu.DynamicTestData.Core.Statics;
+namespace CsabaDu.DynamicTestData.Core.DataStrategyTypes;
 
 public enum ArgsCode
 {
@@ -454,15 +442,6 @@ public enum ArgsCode
     // Which properties are included is determined by the 'PropsCode'.
     Properties,
 }
-```
-
----
-
-### `PropsCode`  
-  Controls which properties are included when exposing test data (for example, payload only, expected only, or all named properties).
-
-```csharp
-namespace CsabaDu.DynamicTestData.Core.Statics;
 
 public enum PropsCode
 {
@@ -547,21 +526,28 @@ public abstract record TestData(string Definition) : ITestData
 ## Defensive Guard Methods for Enum Validation
 
 ### **Purpose & Context**  
-The Core package defines **defensive guard methods** in the `Extensions` static class (`CsabaDu.DynamicTestData.Core.Statics`) to enforce strict validation of enumeration values. These methods guarantee that only valid `ArgsCode` and `PropsCode` values are accepted at runtime, preventing undefined behavior and ensuring predictable, traceable error handling across all test data conversions.
+The Core package defines **defensive guard methods** in the `EnumExtensions` static class (`CsabaDu.DynamicTestData.Core.Extensions`) to enforce strict validation of enumeration values. These methods guarantee that only valid `ArgsCode` and `PropsCode` values are accepted at runtime, preventing undefined behavior and ensuring predictable, traceable error handling across all test data conversions.
 
 ---
 
 ### **Method Specifications**
 
-#### **`Defined<TEnum>` - Runtime Enum Validation**  
-- **Purpose:** Ensures that an enum value is defined within its type.  
-- **Behavior:** Returns the original value if valid; otherwise throws a descriptive `InvalidEnumArgumentException`.  
-- **Usage:** Applied to `ArgsCode` and `PropsCode` in conversion methods (`ToArgs`, `ToParams`) to enforce correctness before processing.  
+- **`Defined<TEnum>` - Runtime Enum Validation**  
+  - **Purpose:** Ensures that an enum value is defined within its type.  
+  - **Behavior:** Returns the original value if valid; otherwise throws a descriptive `InvalidEnumArgumentException`.  
+  - **Usage:** Applied to `ArgsCode` and `PropsCode` in conversion methods (`ToArgs`, `ToParams`) to enforce correctness before processing.  
+
+- **`GetInvalidEnumArgumentException<TEnum>` - Standardized Exception Factory**  
+  - **Purpose:** Provides a uniform mechanism for constructing `InvalidEnumArgumentException` instances with full diagnostic context.  
+  - **Behavior:** Creates an exception containing the parameter name, invalid numeric value, and expected enum type.  
+  - **Usage:** Called internally by `Defined<TEnum>` and other validation logic to ensure consistent exception formatting.  
+
+---
 
 ```csharp
-namespace CsabaDu.DynamicTestData.Core.Statics;
+namespace CsabaDu.DynamicTestData.Core.Extensions;
 
-public static class Extensions
+public static class EnumExtensions
 {
     public static TEnum Defined<TEnum>(
         this TEnum enumValue,
@@ -570,21 +556,7 @@ public static class Extensions
     => Enum.IsDefined(enumValue) ?
         enumValue 
         : throw enumValue.GetInvalidEnumArgumentException(paramName);
-}
-```
 
----
-
-#### **`GetInvalidEnumArgumentException<TEnum>` - Standardized Exception Factory**  
-- **Purpose:** Provides a uniform mechanism for constructing `InvalidEnumArgumentException` instances with full diagnostic context.  
-- **Behavior:** Creates an exception containing the parameter name, invalid numeric value, and expected enum type.  
-- **Usage:** Called internally by `Defined<TEnum>` and other validation logic to ensure consistent exception formatting.  
-
-```csharp
-namespace CsabaDu.DynamicTestData.Core.Statics;
-
-public static class Extensions
-{
     public static InvalidEnumArgumentException GetInvalidEnumArgumentException<TEnum>(
         this TEnum enumValue,
         string? paramName)
@@ -707,6 +679,10 @@ where TException : Exception
 ### `object?[] ITestData.ToArgs(ArgsCode)`  
   `ToArgs` is a **virtual template method** that converts a `TestData` instance into an argument array according to the provided `ArgsCode`. This ensures consistent conversion logic for framework adapters and supports both instance-based and property-based strategies.
 
+A protected static helper method `object?[] Extend<T>` provides a uniform way to append arguments to the base array depending on the `ArgsCode`.  
+- `Instance` mode → returns the original array unchanged (record itself already included).  
+- `Properties` mode → appends the new argument value to the array.  
+
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
@@ -719,35 +695,18 @@ public abstract record TestData(string Definition) : ITestData
         ArgsCode.Properties => [TestCaseName],
         _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
     };
-}
-```
 
-**Extension Method:** `object?[] Add<T>(this object?[], ArgsCode, T?)`  
-
-**Purpose:**  
-Provides a uniform way to append arguments to the base array depending on the `ArgsCode`.  
-- `Instance` mode → returns the original array unchanged (record itself already included).  
-- `Properties` mode → appends the new argument value to the array.  
-
-```csharp
-namespace CsabaDu.DynamicTestData.Core.Statics;
-
-public static class Extensions
-{
-    public static object?[] Add<T>(
-        this object?[] args,
-        ArgsCode argsCode,
-        T? newArg)
+    protected static object?[] Extend<T>(object?[] baseArgs, T? newArg, ArgsCode argsCode)
     => argsCode switch
     {
-        ArgsCode.Instance => args,
-        ArgsCode.Properties => [.. args, newArg],
+        ArgsCode.Instance => baseArgs,
+        ArgsCode.Properties => [.. baseArgs, newArg],
         _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
     };
 }
 ```
 
-All overrides of `ToArgs(ArgsCode)` in the derived generic `TestData` records call the `Add<T>` extension method, ensuring consistent argument expansion:
+All overrides of `ToArgs(ArgsCode)` in the derived generic `TestData` records call the `Extend<T>` helper method, ensuring consistent argument expansion:
 
 ---
 
@@ -759,14 +718,14 @@ public record TestData<T1>(string Definition, string Expected, T1? Arg1)
 : TestData(Definition), ITestData<string, T1>
 {
     public override object?[] ToArgs(ArgsCode argsCode)
-    => base.ToArgs(argsCode).Add(argsCode, Arg1);
+    => Extend(base.ToArgs(argsCode), Arg1, argsCode);
 }
 
 public record TestData<T1, T2>(string Definition, string Expected, T1? Arg1, T2? Arg2)
 : TestData<T1>(Definition, Expected, Arg1), ITestData<string, T1, T2>
 {
     public override object?[] ToArgs(ArgsCode argsCode)
-    => base.ToArgs(argsCode).Add(argsCode, Arg2);
+    => Extend(base.ToArgs(argsCode), Arg2, argsCode);
 }
 ```
 
@@ -781,7 +740,7 @@ public abstract record TestDataReturns<TStruct>(string Definition, TStruct Expec
 where TStruct : struct
 {
     public override object?[] ToArgs(ArgsCode argsCode)
-    => base.ToArgs(argsCode).Add(argsCode, Expected);
+    => Extend(base.ToArgs(argsCode), Expected, argsCode);
 }
 
 public record TestDataReturns<TStruct, T1>(string Definition, TStruct Expected, T1? Arg1)
@@ -789,7 +748,7 @@ public record TestDataReturns<TStruct, T1>(string Definition, TStruct Expected, 
 where TStruct : struct
 {
     public override object?[] ToArgs(ArgsCode argsCode)
-    => base.ToArgs(argsCode).Add(argsCode, Arg1);
+    => Extend(base.ToArgs(argsCode), Arg1, argsCode);
 }
 
 public record TestDataReturns<TStruct, T1>(string Definition, TStruct Expected, T1? Arg1, T2? Arg2)
@@ -797,7 +756,7 @@ public record TestDataReturns<TStruct, T1>(string Definition, TStruct Expected, 
 where TStruct : struct
 {
     public override object?[] ToArgs(ArgsCode argsCode)
-    => base.ToArgs(argsCode).Add(argsCode, Arg2);
+    => Extend(base.ToArgs(argsCode), Arg2, argsCode);
 }
 
 ```
@@ -813,7 +772,7 @@ public abstract record TestDataThrows<TException>(string Definition, TException 
 where TException : Exception
 {
     public override object?[] ToArgs(ArgsCode argsCode)
-    => base.ToArgs(argsCode).Add(argsCode, Expected);
+    => Extend(base.ToArgs(argsCode), Expected, argsCode);
 }
 
 public record TestDataThrows<TException, T1>(string Definition, TException Expected, T1? Arg1)
@@ -821,7 +780,7 @@ public record TestDataThrows<TException, T1>(string Definition, TException Expec
 where TException : Exception
 {
     public override object?[] ToArgs(ArgsCode argsCode)
-    => base.ToArgs(argsCode).Add(argsCode, Arg1);
+    => Extend(base.ToArgs(argsCode), Arg1, argsCode);
 }
 
 public record TestDataThrows<TException, T1>(string Definition, TException Expected, T1? Arg1, T2? Arg2)
@@ -829,12 +788,11 @@ public record TestDataThrows<TException, T1>(string Definition, TException Expec
 where TException : Exception
 {
     public override object?[] ToArgs(ArgsCode argsCode)
-    => base.ToArgs(argsCode).Add(argsCode, Arg2);
+    => Extend(base.ToArgs(argsCode), Arg2, argsCode);
 }
 ```
 
 ---
-
 
 These template methods form the stable extension points that concrete records implement to participate in display name generation and row conversion.
 
@@ -915,7 +873,7 @@ The `CreateDisplayName` method produces a **human‑readable, traceable identifi
 The method then **combines the test method name with the extracted test case name**, yielding a descriptive identifier that makes parameterized test output immediately actionable.  
 
 ```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes.Factories;
 
 public static class DisplayNameFactory
 {
