@@ -60,11 +60,9 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
   - **Convert each** `ITestData` instance into a row with `ToParams` method  
   - **Add rows** with `yield return`  
 
----
-
+>---
 > 🛠️ To ensure **parameter order consistency** and enhance **readability**, it is recommended to define **local methods** within your data source methods.  
-
----
+>---
 
 * ### **Usage and Decision Flow**
   Which factory method should you use?   
@@ -90,11 +88,9 @@ Each data row must follow a **consistent sequence**:
 (string definition, TResult expected, T1? arg1, ..., T9? arg9)
 ```
 
----
-
+>---
 > 🛠️ The example below uses the **`TestDataReturns<int, string>`** type, where the first generic type parameter (`int`) represents the expected return value. The subsequent parameters define the types of the actual test inputs - in these examples, that’s a single `string` argument.  
-
----
+>---
 
 ```csharp
 public IEnumerable<object?[]> MyTestDataSourceMethod(ArgsCode argsCode, PropsCode propsCode)
@@ -158,17 +154,13 @@ In the test class -
     - Inputs and expected results are exposed as properties (`Expected`, `Arg1`, `Arg2`, …).
     - Display names are rich and descriptive, generated from the `TestCaseName` property`of the `TTestData` record (via `ToString()`).
     >---
-
     > 🛠️ When using `ArgsCode.Instance`, the `PropsCode` parameter is ignored (initialize with `default`).
-
     >---
   - **`ArgsCode.Properties`**
     - The test method receives multiple parameters directly, mathching the properties of the `TTestData` record.
     - Display names use default formatting based on parameter values.
     >---
-
     > 🛠️ Use `PropsCode.Expected` for second parameter to exclude the `TestCaseName` property from the row.
-
     >---
 
 ---
