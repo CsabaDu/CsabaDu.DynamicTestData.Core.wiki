@@ -370,7 +370,7 @@ public static class TestCaseDataConverter
                 argsCode,
                 PropsCode.Returns);
             var testCaseName = testData.TestCaseName;
-            var displayName = CreateDisplayName(
+            var displayName = DisplayNameFactory.CreateDisplayName(
                 testMethodName,
                 testCaseName);
             var testCaseData =
