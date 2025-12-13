@@ -223,6 +223,18 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
 
 ## Sample Test Classes & Methods
 
+The `IEnumerable<object?[]>`‑returning methods of the data source class can be used directly with any test framework. They support two parameterization strategies:
+
+- **`ArgsCode.Instance`**  
+  Produces arrays containing the `ITestData` record instance.  
+  → This use case results in the **custom display name**.
+
+- **`ArgsCode.Properties, PropsCode.Expected`**  
+  Produces arrays based on property values excluding `TestCaseName`.  
+  → This use case results in the **default display name**.
+
+---
+
 ### Using General-Purpose `TestData` Type with `GetDisplayName` of *MSTest*  
 
 The following sample of **`TestData<DateOnly>`** demonstrates how to generate test display names from object array rows in **MSTest**, which supports custom display names natively when using object arrays as test data rows.
@@ -290,11 +302,12 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
 {
     private static BirthDayDataSource DataSource => new();
 
+    // Test data collection is converted into 'TheoryData<onject?[]>' type of xUnit.
     // When 'ArgsCode.Instance' is used, ArgsCode.Properies (2nd param) is ignored.
-    public static IEnumerable<object?[]>? BirthDayConstructorInvalidArgs
-    => DataSource.GetBirthDayConstructorInvalidArgs(
+    public static TheoryData<object?[]>? BirthDayConstructorInvalidArgs
+    => new(DataSource.GetBirthDayConstructorInvalidArgs(
         ArgsCode.Instance
-        default);
+        default));
 
     [Theory, MemberTestData(nameof(BirthDayConstructorInvalidArgs))]
     public void Ctor_invalidArgs_throwsArgumentException(
