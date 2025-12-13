@@ -1,4 +1,4 @@
-[← 🔍 Types](03-🔍-Types) | [📚 Sample Codes](05-📚-Sample-Codes)
+[← 🔍 Types](03-🔍-Types) | [📚 Sample Codes →](05-📚-Sample-Codes)
 
 ---
 
