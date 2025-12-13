@@ -861,7 +861,7 @@ Test case names are generated to be concise and expressive. Each name combines t
 ### Traceable Intrinsic Naming Logic
 Naming follows a consistent pattern that appends an expectation clause to the scenario description. Typical expectation clauses include:
 - `['Definition' property value] => [descriptive expectation text]` for general positive result expectations  
-  **Example:** `Foo does something => Bar behaves as required`  
+  **Example:** `Foo does something => Bar behaves as expected`  
 - `['Definition' property value] => returns [string representation of a non-nullable value]` for return-value assertions  
   **Example:** `Foo aggregates Bar => returns 42`  
 - `['Definition' property value] => throws [exception runtime type name]` for exception expectations  
