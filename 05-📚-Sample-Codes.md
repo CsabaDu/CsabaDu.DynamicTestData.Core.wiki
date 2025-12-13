@@ -439,7 +439,7 @@ public sealed class BirthDayTests_MSTest_GetDisplayName
 
 ---
 
-### *Using `TestDataThrown` Type with `TheoryData<TheoryDataRow>` of *xUnit.v3*  
+### Using `TestDataThrown` Type with `TheoryData<TheoryDataRow>` of *xUnit.v3*  
 
 The following sample demonstrates how you can generate custom test display name in **xUnit** with the instances of **`TestDataThrows<ArgumentException, string>`** type as test data row, using the override sealed `ToString()` method of the base `TestData` record.
 
