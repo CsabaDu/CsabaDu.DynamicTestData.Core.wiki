@@ -29,7 +29,7 @@ A defining feature is **intrinsic, self-documenting test case naming**. Each sce
 
 Examples of auto-generated test case names:  
 
-- **General Scenario:** `Foo does something => Bar behaves as required`  
+- **General Scenario:** `Foo does something => Bar behaves as expected`  
 - **Returns Specialization:** `Foo aggregates Bar => returns 42`  
 - **Throws Specialization:** `Invalid Foo and valid Bar => throws RuntimeTypeException`  
 
