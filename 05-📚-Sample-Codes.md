@@ -440,6 +440,47 @@ public sealed class BirthDayTests_MSTest_GetDisplayName
 The following sample demonstrates how you can generate custom test display name in **xUnit** with the instances of **`TestDataThrows<ArgumentException, string>`** type as test data row, using the override sealed `ToString()` method of the base `TestData` record.
 
 ```csharp
+public static class TheoryDataConverter
+{
+    public static TheoryData<TheoryDataRow> Convert(
+        Func<ArgsCode, PropsCode, IEnumerable<object?[]>> getArgsCollection,
+        string? testMethodName,
+        ArgsCode argsCode)
+    {
+        var paramName = nameof(getArgsCollection);
+        var argsCollection = getArgsCollection(
+            ArgsCode.Instance,
+            default)
+            ?? throw new ArgumentNullException(paramName);
+
+        TheoryData<TheoryDataRow> theoryData = [];
+
+        foreach (var args in argsCollection)
+        {
+            var testData = args[0] as ITestData
+                ?? throw new ArgumentException(
+                    "Invalid result: expected 'IEnumerable<object?[]>' with arrays " +
+                    "whose first element is an 'ITestData' instance.",
+                    paramName);
+            var row = testData.ToParams(
+                argsCode,
+                PropsCode.Expected);
+            var displayName = DisplayNameFactory.CreateDisplayName(
+                testMethodName,
+                testData.TestCaseName);
+
+            theoryData.Add(new TheoryDataRow(row)
+            {
+                TestDisplayName = displayName,
+            });
+        }
+
+        return theoryData;
+    }
+}
+```
+
+```csharp
 public class BirthDayTests_xUnit_ExpectedObjectArrayRows
 {
     private static BirthDayDataSource DataSource => new();
