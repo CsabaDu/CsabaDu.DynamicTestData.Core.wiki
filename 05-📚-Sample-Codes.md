@@ -240,10 +240,6 @@ The `IEnumerable<object?[]>`‑returning methods of the data source class can be
 The following sample of **`TestData<DateOnly>`** demonstrates how to generate test display names from object array rows in **MSTest**, which supports custom display names natively when using object arrays as test data rows.
 
 ```csharp
-using System.Reflection;
-
-namespace CsabaDu.DynamicTestData.SampleCodes.MSTest.UnitTests;
-
 [TestClass]
 public sealed class BirthDayTests_MSTest
 {
@@ -298,7 +294,7 @@ public sealed class BirthDayTests_MSTest
 The following sample demonstrates how you can generate custom test display name in **xUnit** with the instances of **`TestDataThrows<ArgumentException, string>`** type as test data row, using the override sealed `ToString()` method of the base `TestData` record.
 
 ```csharp
-public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
+public class BirthDayTests_xUnit_ExpectedObjectArrayRows
 {
     private static BirthDayDataSource DataSource => new();
 
