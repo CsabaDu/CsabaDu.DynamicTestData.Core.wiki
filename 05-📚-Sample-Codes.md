@@ -345,5 +345,66 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
 
 ---
 
+```csharp
+[TestFixture]
+public class BirthdayTests_NUnit_TestCaseData
+{
+    private static IEnumerable<TestCaseData>GetTestCaseDataCollection(
+        Func<ArgsCode, PropsCode, IEnumerable<object?[]>> getRowCollection,
+        string? testMethodName,
+        ArgsCode argsCode)
+    {
+        var rowCollection = getRowCollection(
+            ArgsCode.Instance,
+            default);
+
+        foreach (var row in rowCollection)
+        {
+            var testData = row[0] as ITestData;
+            var testCaseName = testData!.TestCaseName;
+            var displayName = CreateDisplayName(
+                testMethodName,
+                testCaseName);
+            var args = testData.ToParams(
+                argsCode,
+                PropsCode.Returns);
+            var testCaseData =
+                new TestCaseData(args)
+                .SetDescription(testCaseName)
+                .SetName(displayName);
+
+            yield return testData is IReturns returns ?
+                testCaseData.Returns(returns.GetExpected())
+                : testCaseData;
+        }
+    }
+
+    private static BirthDayDataSource DataSource => new();
+
+    private static IEnumerable<TestCaseData>? CompareToArgs
+    => GetTestCaseDataCollection(
+        DataSource.GetCompareToArgs,
+        nameof(CompareTo_validArgs_returnsExpected)
+        ArgsCode.Properties);
+
+    [TestCaseSource(nameof(CompareToArgs))]
+    public int CompareTo_validArgs_returnsExpected(
+        DateOnly dateOfBirth,
+        BirthDay? other)
+    {
+        // Arrange
+        string name = "valid name";
+        BirthDay sut = new(name, dateOfBirth);
+
+        // Act & Assert
+        return sut.CompareTo(other);
+
+    }
+}
+
+```
+
+---
+
 [↑ Top](#csabadudynamictestdatacore---sample-codes)
 
