@@ -231,7 +231,10 @@ The `IEnumerable<object?[]>`‑returning methods of the data source class can be
 
 - **`ArgsCode.Properties, PropsCode.Expected`**  
   Produces arrays based on property values excluding `TestCaseName`.  
-  → This use case results in the **default display name**.
+  → This use case results in the **default display name**.  
+
+
+The following code samples illustrate one example method for each test framework.  
 
 ---
 
