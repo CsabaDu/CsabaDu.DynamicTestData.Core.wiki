@@ -276,6 +276,53 @@ public sealed class BirthdayTests_NUnit
 
 ---
 
+###  Using `TestDataThrows` Type with `ArgsCode.Properties` in *MSTest*  
+
+```csharp
+[TestClass]
+public sealed class BirthDayTests_MSTest
+{
+    private static BirthDayDataSource DataSource => new()
+
+    private static IEnumerable<object?[]>? BirthDayConstructorInvalidArgs
+    => DataSource.GetBirthDayConstructorInvalidArgs(
+        ArgsCode.Properies,
+        PropsCode.Expected);
+
+    [TestMethod, DynamicData(nameof(BirthDayConstructorInvalidArgs))]
+    public void Ctor_invalidArgs_throwsArgumentException_Props(
+        ArgumentException expected,
+        string? name)
+    {
+        // Arrange
+        DateOnly dateOfBirth = DateOnly.FromDateTime(DateTime.Now).AddDays(1);
+        void attempt() => _ = new BirthDay(name!, dateOfBirth);
+
+        try
+        {
+            // Act
+            attempt();
+            Assert.Fail(
+                $"Expected {expected.GetType().Name} was not thrown.");
+        }
+        catch (ArgumentException actual)
+        {
+            // Assert
+            Assert.IsInstanceOfType(actual, expected.GetType());
+            Assert.AreEqual(expected.ParamName, actual.ParamName);
+            Assert.AreEqual(expected.Message, actual.Message);
+        }
+        catch (Exception ex)
+        {
+            Assert.Fail(
+                $"Unexpected exception type: {ex.GetType().Name}");
+        }
+    }
+}
+```
+
+---
+
 ### Using General-Purpose `TestData` Type with `GetDisplayName` of *MSTest*  
 
 The following sample of **`TestData<DateOnly>`** demonstrates how to generate test display names from object array rows in **MSTest**, which supports custom display names natively when using object arrays as test data rows.
