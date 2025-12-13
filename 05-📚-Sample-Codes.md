@@ -309,8 +309,8 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
         var expected = testData.Expected;
 
         // Act
-        // Records the thrown exception as compile-time-defined type
-        // of the 'TestDataThrows' type
+        // Records the thrown exception as compile-time-defined type of the
+        // generic argument of the 'TestDataThrows<TException>' base type
         var actual = Record.Exception(attempt) as ArgumentException;
 
         // Assert
