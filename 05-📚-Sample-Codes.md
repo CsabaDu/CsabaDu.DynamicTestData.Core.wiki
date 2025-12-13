@@ -385,7 +385,7 @@ Data strategy enums enable seamless integration of data source methods with test
 
 ---
 
-### Using General-Purpose `TestData` Type with `GetDisplayName` of *MSTest*  
+### Using General-Purpose `TestData` Type with `GetDisplayName` Method of *MSTest*  
 
 The following sample of **`TestData<DateOnly>`** demonstrates how to generate test display names from object array rows in **MSTest**, which supports custom display names natively when using object arrays as test data rows.
 
@@ -439,7 +439,7 @@ public sealed class BirthDayTests_MSTest_GetDisplayName
 
 ---
 
-### Using `TestDataThrown` Type with `TheoryDataRow` of *xUnit.v3*  
+### Using `TestDataThrows` Type with `TheoryDataRow` Type of *xUnit.v3*  
 
 The following sample demonstrates how you can generate custom test display name in **xUnit** with the instances of **`TestDataThrows<ArgumentException, string>`** type as test data row, using the override sealed `ToString()` method of the base `TestData` record.
 
@@ -484,6 +484,8 @@ public static class TheoryDataConverter
 }
 ```
 
+---
+
 ```csharp
 public class BirthDayTests_xUnit_v3_TheoryData
 {
@@ -520,6 +522,8 @@ public class BirthDayTests_xUnit_v3_TheoryData
 ```
 
 ---
+
+### Using `TestDataReturns` Type with `TestCaseData` Type of *NUnit*  
 
 ```csharp
 public static class TestCaseDataConverter
