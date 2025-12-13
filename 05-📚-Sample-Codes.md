@@ -283,7 +283,7 @@ public sealed class BirthDayTests_MSTest
 
 ### *xUnit* Test Exposing Display Name with the `ToString` Method of a `TestDataThrows` Type  
 
-The following sample demonstrates how you can generate custom test display name in **xUnit** with the instances of **`TestDataThrows<ArgumentException, string>`** type as test data rows, using the override sealed `ToString()` method of the base `TestData` record.
+The following sample demonstrates how you can generate custom test display name in **xUnit** with the instances of **`TestDataThrows<ArgumentException, string>`** type as test data row, using the override sealed `ToString()` method of the base `TestData` record.
 
 ```csharp
 public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
