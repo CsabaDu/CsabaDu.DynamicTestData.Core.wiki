@@ -7,7 +7,7 @@
 - [A Sample Testable Class](#a-sample-testable-class)
 - [The Test Data Source Class](#the-test-data-source-class)
 - [Sample Test Classes & Methods](#sample-test-classes--methods)
-  - [Using General-Purpose TestData Type with GetDisplayName of MSTest](#using-general-purpose-testdata-type-with-getdisplayname-of-mstest)
+  - [Using General-Purpose TestData Type with ArgsCode.Instance in NUnit](#using-general-purpose-testdata-type-with-argsCodeinstance-in-nunit)
   - [xUnit Test Exposing Display Name with the ToString Method of a TestDataThrows Type](#xunit-test-exposing-display-name-with-the-tostring-method-of-a-testdatathrows-type)
 
 ## A Sample Testable Class
