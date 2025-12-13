@@ -290,7 +290,7 @@ public sealed class BirthDayTests_MSTest
         PropsCode.Expected);
 
     [TestMethod, DynamicData(nameof(BirthDayConstructorInvalidArgs))]
-    public void Ctor_invalidArgs_throwsArgumentException_Props(
+    public void Ctor_invalidArgs_throwsArgumentException(
         ArgumentException expected,
         string? name)
     {
@@ -323,7 +323,7 @@ public sealed class BirthDayTests_MSTest
 
 ---
 
-###  Using `TestDataReturns` Type with `ArgsCode.Properties` in *xUnit*  
+###  Using `TestDataReturns` Type with `ArgsCode.Instance` in *xUnit*  
 
 ```csharp
 public class BirthDayTests_xUnit
@@ -331,23 +331,25 @@ public class BirthDayTests_xUnit
     private static BirthDayDataSource DataSource => new()
 
     public static IEnumerable<object?[]>? CompareToArgs
-    => DataSource.GetCompareToArgs();
+    => DataSource.GetCompareToArgs(
+        ArgsCode.Instance,
+        default);
 
     [Theory, MemberTestData(nameof(CompareToArgs))]
-    public void CompareTo_validArgs_returnsExpected_Props(
-        int expected,
-        DateOnly dateOfBirth,
-        BirthDay? other)
+    public void CompareTo_validArgs_returnsExpected(
+        TestDataReturns<int, DateOnly, BirthDay> testData)
     {
         // Arrange
         string name = "valid name";
+        var dateOfBirth = testData.Arg1;
         BirthDay sut = new(name, dateOfBirth);
+        var other = testData.Args2;
 
         // Act
         var actual = sut.CompareTo(other);
 
         // Assert
-        Assert.Equal(expected, actual);
+        Assert.Equal(testData.Expected, actual);
     }
 }
 ```
@@ -486,10 +488,11 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows
     private static BirthDayDataSource DataSource => new();
 
     // Test data collection is converted into 'TheoryData<onject?[]>' type of xUnit.
-    public static TheoryData<object?[]>? BirthDayConstructorInvalidArgs
-    => new(DataSource.GetBirthDayConstructorInvalidArgs(
-        ArgsCode.Instance
-        default));
+    public static TheoryData<TheoryDataRow> BirthDayConstructorInvalidArgs
+    => TheoryDataConverter.Convert(
+        DataSource.GetBirthDayConstructorInvalidArgs,
+        nameof(Ctor_invalidArgs_throwsArgumentException)
+        ArgsCode.Properties);
 
     [Theory, MemberTestData(nameof(BirthDayConstructorInvalidArgs))]
     public void Ctor_invalidArgs_throwsArgumentException(
