@@ -295,6 +295,8 @@ public sealed class BirthDayTests_MSTest
         string? name)
     {
         // Arrange
+        // Second parameter is set with invalid value
+        // because it will be validated just if first one is valid.
         DateOnly dateOfBirth = DateOnly.FromDateTime(DateTime.Now).AddDays(1);
         void attempt() => _ = new BirthDay(name!, dateOfBirth);
 
@@ -437,7 +439,7 @@ public sealed class BirthDayTests_MSTest_GetDisplayName
 
 ---
 
-### *xUnit* Test Exposing Display Name with the `ToString` Method of a `TestDataThrows` Type  
+### *Using `TestDataThrown` Type with `TheoryData<TheoryDataRow>` of *xUnit.v3*  
 
 The following sample demonstrates how you can generate custom test display name in **xUnit** with the instances of **`TestDataThrows<ArgumentException, string>`** type as test data row, using the override sealed `ToString()` method of the base `TestData` record.
 
@@ -500,8 +502,6 @@ public class BirthDayTests_xUnit_v3_TheoryData
         string name)
     {
         // Arrange
-        // Second parameter is set with invalid value
-        // because it will be validated just if first one is valid.
         var dateOfBirth = DateOnly.FromDateTime(DateTime.Now).AddDays(1);
         void attempt() => _ = new BirthDay(name!, dateOfBirth);
 
