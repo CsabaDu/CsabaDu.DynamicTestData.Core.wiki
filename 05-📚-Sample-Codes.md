@@ -353,10 +353,33 @@ public class BirthDayTests_xUnit
 ```
 
 ---
+>***Note for xUnit Users***  
+>
+>---
+> 🛠️ To ensure that **Test Explorer displays the short method name** (rather than the full signature), add a `xunit.runner.json` configuration file to your test project with the following content:  
+>```json
+>{
+>   "$schema": "https://xunit.net/schema/current/xunit.runner.schema.json",
+>   "methodDisplay": "method"
+>}
+>```
+>---
+> 🛠️ Additionally, include the following item group in your `.csproj` file to ensure the configuration file is copied to the output directory:  
+> 
+>```xml
+><ItemGroup>
+>   <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+></ItemGroup>
+>```
+---
+
+---
 
 ## Support for Test Framework-Specific Features
 
 Data strategy enums enable seamless integration of data source methods with test-framework-specific features, supported by helper utilities. The examples below demonstrate several distinct integrations.
+
+---
 
 ### Using General-Purpose `TestData` Type with `GetDisplayName` of *MSTest*  
 
@@ -452,27 +475,6 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows
     }
 }
 ```
-
----
->***Note for xUnit Users***  
->
->---
-> 🛠️ To ensure that **Test Explorer displays the short method name** (rather than the full signature), add a `xunit.runner.json` configuration file to your test project with the following content:  
->```json
->{
->   "$schema": "https://xunit.net/schema/current/xunit.runner.schema.json",
->   "methodDisplay": "method"
->}
->```
->---
-> 🛠️ Additionally, include the following item group in your `.csproj` file to ensure the configuration file is copied to the output directory:  
-> 
->```xml
-><ItemGroup>
->   <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
-></ItemGroup>
->```
----
 
 ---
 
