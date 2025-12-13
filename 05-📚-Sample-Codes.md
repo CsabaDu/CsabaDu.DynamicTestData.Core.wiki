@@ -346,10 +346,9 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
 ---
 
 ```csharp
-[TestFixture]
-public class BirthdayTests_NUnit_TestCaseData
+public static class TestCaseDataConverter
 {
-    private static IEnumerable<TestCaseData>GetTestCaseDataCollection(
+    public static IEnumerable<TestCaseData>Convert(
         Func<ArgsCode, PropsCode, IEnumerable<object?[]>> getRowCollection,
         string? testMethodName,
         ArgsCode argsCode)
@@ -378,11 +377,15 @@ public class BirthdayTests_NUnit_TestCaseData
                 : testCaseData;
         }
     }
+}
 
+[TestFixture]
+public class BirthdayTests_NUnit_TestCaseData
+{
     private static BirthDayDataSource DataSource => new();
 
     private static IEnumerable<TestCaseData>? CompareToArgs
-    => GetTestCaseDataCollection(
+    => TestCaseDataConverter.Convert(
         DataSource.GetCompareToArgs,
         nameof(CompareTo_validArgs_returnsExpected)
         ArgsCode.Properties);
