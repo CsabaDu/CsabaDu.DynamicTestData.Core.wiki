@@ -348,7 +348,7 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
 ```csharp
 public static class TestCaseDataConverter
 {
-    public static IEnumerable<TestCaseData>GetTestCaseDataCollection(
+    public static IEnumerable<TestCaseData>Convert(
         Func<ArgsCode, PropsCode, IEnumerable<object?[]>> getArgsCollection,
         string? testMethodName,
         ArgsCode argsCode)
