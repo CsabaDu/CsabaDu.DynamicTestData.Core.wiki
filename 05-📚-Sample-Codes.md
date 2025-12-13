@@ -337,7 +337,7 @@ public class BirthDayTests_xUnit
         ArgsCode.Instance,
         default);
 
-    [Theory, MemberTestData(nameof(CompareToArgs))]
+    [Theory, MemberData(nameof(CompareToArgs))]
     public void CompareTo_validArgs_returnsExpected(
         TestDataReturns<int, DateOnly, BirthDay> testData)
     {
@@ -498,7 +498,7 @@ public class BirthDayTests_xUnit_v3_TheoryData
         nameof(Ctor_invalidArgs_throwsArgumentException)
         ArgsCode.Properties);
 
-    [Theory, MemberTestData(nameof(BirthDayConstructorInvalidArgs))]
+    [Theory, MemberData(nameof(BirthDayConstructorInvalidArgs))]
     public void Ctor_invalidArgs_throwsArgumentException(
         ArgumentException expected,
         string name)
