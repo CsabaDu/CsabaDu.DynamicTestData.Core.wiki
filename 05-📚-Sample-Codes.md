@@ -373,7 +373,7 @@ public class BirthDayTests_xUnit
 >   <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
 ></ItemGroup>
 >```
----
+>---
 
 ---
 
@@ -595,4 +595,3 @@ public class BirthdayTests_NUnit_TestCaseData
 ---
 
 [↑ Top](#csabadudynamictestdatacore---sample-codes)
-
