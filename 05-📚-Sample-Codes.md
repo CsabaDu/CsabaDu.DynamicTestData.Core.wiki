@@ -301,15 +301,20 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
         TestDataThrows<ArgumentException, string> testData)
     {
         // Arrange
+        // Second parameter is set with invalid value
+        // because it will be validated just if first one is valid.
         DateOnly dateOfBirth = DateOnly.FromDateTime(DateTime.Now).AddDays(1);
         string? name = testData.Arg1;
         void attempt() => _ = new BirthDay(name!, dateOfBirth);
         var expected = testData.Expected;
 
         // Act
+        // Records the thrown exception as compile-time-defined type
+        // of the 'TestDataThrows' type
         var actual = Record.Exception(attempt) as ArgumentException;
 
         // Assert
+        // Asserts the runtime type of the thrown exception
         Assert.IsType(expected.GetType(), actual);
         Assert.Equal(expected.Message, actual?.Message);
         Assert.Equal(expected.ParamName, actual?.ParamName);
@@ -341,3 +346,4 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
 ---
 
 [↑ Top](#csabadudynamictestdatacore---sample-codes)
+
