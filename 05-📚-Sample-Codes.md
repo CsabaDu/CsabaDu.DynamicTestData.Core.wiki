@@ -348,27 +348,33 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows : IDisposable
 ```csharp
 public static class TestCaseDataConverter
 {
-    public static IEnumerable<TestCaseData>Convert(
-        Func<ArgsCode, PropsCode, IEnumerable<object?[]>> getRowCollection,
+    public static IEnumerable<TestCaseData>GetTestCaseDataCollection(
+        Func<ArgsCode, PropsCode, IEnumerable<object?[]>> getArgsCollection,
         string? testMethodName,
         ArgsCode argsCode)
     {
-        var rowCollection = getRowCollection(
+        var paramName = nameof(getArgsCollection);
+        var argsCollection = getArgsCollection(
             ArgsCode.Instance,
-            default);
+            default)
+            ?? throw new ArgumentNullException(paramName);
 
-        foreach (var row in rowCollection)
+        foreach (var args in argsCollection)
         {
-            var testData = row[0] as ITestData;
-            var testCaseName = testData!.TestCaseName;
+            var testData = args[0] as ITestData
+                ?? throw new ArgumentException(
+                    "Invalid result: expected 'IEnumerable<object?[]>' with arrays " +
+                    "whose first element is an 'ITestData' instance.",
+                    paramName);
+            var row = testData.ToParams(
+                argsCode,
+                PropsCode.Returns);
+            var testCaseName = testData.TestCaseName;
             var displayName = CreateDisplayName(
                 testMethodName,
                 testCaseName);
-            var args = testData.ToParams(
-                argsCode,
-                PropsCode.Returns);
             var testCaseData =
-                new TestCaseData(args)
+                new TestCaseData(row)
                 .SetDescription(testCaseName)
                 .SetName(displayName);
 
