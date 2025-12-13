@@ -124,49 +124,6 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
             dateOfBirth))
             .ToParams(argsCode, propsCode);
     }
-
-    // 'TestDataReturns<int, DateOnly, BirthDay>' type usage.
-    // Valid 'string name' parameter should be declared and initialized
-    // within the test method.
-    public IEnumerable<object?[]>? GetCompareToArgs(
-        ArgsCode argsCode,
-        PropsCode propsCode)
-    {
-        string name = "valid name";
-        DateOnly dateOfBirth = Today.AddDays(-1);
-
-        // other is null => returns 1
-        string definition = "other is null";
-        int expected = -1;
-        BirthDay? other = null;
-        yield return testDataToParams();
-
-        // this.DateOfBirth is greater than other.DateOfBirth => returns -1
-        definition = "this.DateOfBirth is greater than other.DateOfBirth";
-        other = new(name, dateOfBirth.AddDays(1));
-        yield return testDataToParams();
-
-        // this.DateOfBirth is equal with other.DateOfBirth => return 0
-        definition = "this.DateOfBirth is equal with other.DateOfBirth";
-        expected = 0;
-        other = new(name, dateOfBirth);
-        yield return testDataToParams();
-
-        // this.DateOfBirth is less than other.DateOfBirth => returns 1
-        definition = "this.DateOfBirth is less than other.DateOfBirth";
-        expected = 1;
-        other = new(name, dateOfBirth.AddDays(-1));
-        yield return testDataToParams();
-
-        // Local 'testDataToParams' function
-        object?[] testDataToParams()
-        => CreateTestDataReturns(
-            definition,
-            expected,
-            dateOfBirth,
-            other)
-            .ToParams(argsCode, propsCode);
-    }
     
     // 'TestDataThrows<ArgumentException, string>' type usage.
     // Invalid 'DateOnly dateOfBirth' parameter should be declared and initialized
@@ -216,6 +173,49 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
             name)
             .ToParams(argsCode, propsCode);
     }
+
+    // 'TestDataReturns<int, DateOnly, BirthDay>' type usage.
+    // Valid 'string name' parameter should be declared and initialized
+    // within the test method.
+    public IEnumerable<object?[]>? GetCompareToArgs(
+        ArgsCode argsCode,
+        PropsCode propsCode)
+    {
+        string name = "valid name";
+        DateOnly dateOfBirth = Today.AddDays(-1);
+
+        // other is null => returns 1
+        string definition = "other is null";
+        int expected = -1;
+        BirthDay? other = null;
+        yield return testDataToParams();
+
+        // this.DateOfBirth is greater than other.DateOfBirth => returns -1
+        definition = "this.DateOfBirth is greater than other.DateOfBirth";
+        other = new(name, dateOfBirth.AddDays(1));
+        yield return testDataToParams();
+
+        // this.DateOfBirth is equal with other.DateOfBirth => return 0
+        definition = "this.DateOfBirth is equal with other.DateOfBirth";
+        expected = 0;
+        other = new(name, dateOfBirth);
+        yield return testDataToParams();
+
+        // this.DateOfBirth is less than other.DateOfBirth => returns 1
+        definition = "this.DateOfBirth is less than other.DateOfBirth";
+        expected = 1;
+        other = new(name, dateOfBirth.AddDays(-1));
+        yield return testDataToParams();
+
+        // Local 'testDataToParams' function
+        object?[] testDataToParams()
+        => CreateTestDataReturns(
+            definition,
+            expected,
+            dateOfBirth,
+            other)
+            .ToParams(argsCode, propsCode);
+    }
 }
 ```
 
@@ -223,7 +223,7 @@ public class BirthDayDataSource(ArgsCode argsCode, PropsCode propsCode)
 
 ## Sample Test Classes & Methods
 
-The `IEnumerable<object?[]>`‑returning methods of the data source class can be used directly with any test framework. They support two parameterization strategies:
+The `IEnumerable<object?[]>`-returning methods of the data source class can be used directly with any test framework. They support two parameterization strategies:
 
 - **`ArgsCode.Instance`**  
   Produces arrays containing the `ITestData` record instance.  
@@ -322,6 +322,41 @@ public sealed class BirthDayTests_MSTest
 ```
 
 ---
+
+###  Using `TestDataReturns` Type with `ArgsCode.Properties` in *xUnit*  
+
+```csharp
+public class BirthDayTests_xUnit
+{
+    private static BirthDayDataSource DataSource => new()
+
+    public static IEnumerable<object?[]>? CompareToArgs
+    => DataSource.GetCompareToArgs();
+
+    [Theory, MemberTestData(nameof(CompareToArgs))]
+    public void CompareTo_validArgs_returnsExpected_Props(
+        int expected,
+        DateOnly dateOfBirth,
+        BirthDay? other)
+    {
+        // Arrange
+        string name = "valid name";
+        BirthDay sut = new(name, dateOfBirth);
+
+        // Act
+        var actual = sut.CompareTo(other);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+}
+```
+
+---
+
+## Support for Test Framework-Specific Features
+
+Data strategy enums enable seamless integration of data source methods with test-framework-specific features, supported by helper utilities. The examples below demonstrate several distinct integrations.
 
 ### Using General-Purpose `TestData` Type with `GetDisplayName` of *MSTest*  
 
