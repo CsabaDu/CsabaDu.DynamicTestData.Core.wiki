@@ -483,7 +483,7 @@ public static class TheoryDataConverter
 ```
 
 ```csharp
-public class BirthDayTests_xUnit_ExpectedObjectArrayRows
+public class BirthDayTests_xUnit_v3_TheoryData
 {
     private static BirthDayDataSource DataSource => new();
 
@@ -496,15 +496,14 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows
 
     [Theory, MemberTestData(nameof(BirthDayConstructorInvalidArgs))]
     public void Ctor_invalidArgs_throwsArgumentException(
-        TestDataThrows<ArgumentException, string> testData)
+        ArgumentException expected,
+        string name)
     {
         // Arrange
         // Second parameter is set with invalid value
         // because it will be validated just if first one is valid.
-        DateOnly dateOfBirth = DateOnly.FromDateTime(DateTime.Now).AddDays(1);
-        string? name = testData.Arg1;
+        var dateOfBirth = DateOnly.FromDateTime(DateTime.Now).AddDays(1);
         void attempt() => _ = new BirthDay(name!, dateOfBirth);
-        var expected = testData.Expected;
 
         // Act
         // Records the thrown exception as compile-time-defined type of the
