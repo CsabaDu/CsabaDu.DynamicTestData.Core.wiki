@@ -238,13 +238,51 @@ The following code samples illustrate one example method for each test framework
 
 ---
 
+### Using General-Purpose `TestData` Type with `ArgsCode.Instance` in *NUnit*  
+
+```csharp
+[TestFixture]
+public sealed class BirthdayTests_NUnit
+{
+    // Test data source instance.
+    private static BirthDayDataSource DataSource => new();
+
+    // When 'ArgsCode.Instance' is used, ArgsCode.Properies (2nd param) is ignored.
+    public static IEnumerable<object?[]>? BirthDayConstructorValidArgs
+    => DataSource.GetBirthDayConstructorValidArgs(
+        ArgsCode.Instance,
+        default);
+
+    [TestCaseSource(nameof(BirthDayConstructorValidArgs))]
+    public void Ctor_validArgs_createsInstance(TestData<DateOnly> testData)
+    {
+        // Arrange
+        string name = "valid name";
+        DateOnly dateOfBirth = testData.Arg1;
+
+        // Act
+        var actual = new BirthDay(name, dateOfBirth);
+
+        // Assert
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(actual, Is.Not.Null);
+            Assert.That(actual.Name, Is.EqualTo(name));
+            Assert.That(actual.DateOfBirth, Is.EqualTo(dateOfBirth));
+        }
+    }
+}
+```
+
+---
+
 ### Using General-Purpose `TestData` Type with `GetDisplayName` of *MSTest*  
 
 The following sample of **`TestData<DateOnly>`** demonstrates how to generate test display names from object array rows in **MSTest**, which supports custom display names natively when using object arrays as test data rows.
 
 ```csharp
 [TestClass]
-public sealed class BirthDayTests_MSTest
+public sealed class BirthDayTests_MSTest_GetDisplayName
 {
     private static BirthDayDataSource DataSource => new();
 
@@ -302,7 +340,6 @@ public class BirthDayTests_xUnit_ExpectedObjectArrayRows
     private static BirthDayDataSource DataSource => new();
 
     // Test data collection is converted into 'TheoryData<onject?[]>' type of xUnit.
-    // When 'ArgsCode.Instance' is used, ArgsCode.Properies (2nd param) is ignored.
     public static TheoryData<object?[]>? BirthDayConstructorInvalidArgs
     => new(DataSource.GetBirthDayConstructorInvalidArgs(
         ArgsCode.Instance
