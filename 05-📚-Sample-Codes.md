@@ -401,7 +401,6 @@ public class BirthdayTests_NUnit_TestCaseData
 
         // Act & Assert
         return sut.CompareTo(other);
-
     }
 }
 
