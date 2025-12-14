@@ -300,20 +300,22 @@ public sealed class BirthDayTests_MSTest
         DateOnly dateOfBirth = DateOnly.FromDateTime(DateTime.Now).AddDays(1);
         void attempt() => _ = new BirthDay(name!, dateOfBirth);
 
+        // Act
         try
         {
-            // Act
             attempt();
             Assert.Fail(
                 $"Expected {expected.GetType().Name} was not thrown.");
         }
+        // Assert
         catch (ArgumentException actual)
         {
-            // Assert
+            // Asserts the runtime type of the thrown exception
             Assert.IsInstanceOfType(actual, expected.GetType());
             Assert.AreEqual(expected.ParamName, actual.ParamName);
             Assert.AreEqual(expected.Message, actual.Message);
         }
+        // Guard
         catch (Exception ex)
         {
             Assert.Fail(
