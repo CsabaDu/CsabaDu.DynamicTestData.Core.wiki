@@ -531,23 +531,23 @@ public class BirthDayTests_xUnit_v3_TheoryData
 public static class TestCaseDataConverter
 {
     public static IEnumerable<TestCaseData>Convert(
-        Func<ArgsCode, PropsCode, IEnumerable<object?[]>> getArgsCollection,
+        Func<ArgsCode, PropsCode, IEnumerable<object?[]>> getDataCollection,
+        string dataSourceMethodName,
         string? testMethodName,
         ArgsCode argsCode)
     {
-        var paramName = nameof(getArgsCollection);
-        var argsCollection = getArgsCollection(
+        var dataCollection = getDataCollection(
             ArgsCode.Instance,
             default)
-            ?? throw new ArgumentNullException(paramName);
+            ?? throw new ArgumentNullException(dataSourceMethodName);
 
-        foreach (var args in argsCollection)
+        foreach (var data in dataCollection)
         {
-            var testData = args[0] as ITestData
+            var testData = data?[0] as ITestData
                 ?? throw new ArgumentException(
                     "Invalid result: expected 'IEnumerable<object?[]>' with arrays " +
                     "whose first element is an 'ITestData' instance.",
-                    paramName);
+                    dataSourceMethodName);
             var row = testData.ToParams(
                 argsCode,
                 PropsCode.Returns);
@@ -579,6 +579,7 @@ public class BirthdayTests_NUnit_TestCaseData
     private static IEnumerable<TestCaseData>? CompareToArgs
     => TestCaseDataConverter.Convert(
         DataSource.GetCompareToArgs,
+        nameof(DataSource.GetCompareToArgs),
         nameof(CompareTo_validArgs_returnsExpected)
         ArgsCode.Properties);
 
