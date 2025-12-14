@@ -444,28 +444,29 @@ public sealed class BirthDayTests_MSTest_GetDisplayName
 The following sample demonstrates how you can generate custom test display name in **xUnit** with the instances of **`TestDataThrows<ArgumentException, string>`** type as test data row, using the override sealed `ToString()` method of the base `TestData` record.
 
 ```csharp
+
 public static class TheoryDataConverter
 {
     public static TheoryData<TheoryDataRow> Convert(
-        Func<ArgsCode, PropsCode, IEnumerable<object?[]>> getArgsCollection,
+        Func<ArgsCode, PropsCode, IEnumerable<object?[]>> getDataCollection,
+        string dataSourceMethodName,
         string? testMethodName,
         ArgsCode argsCode)
     {
-        var paramName = nameof(getArgsCollection);
-        var argsCollection = getArgsCollection(
+        var dataCollection = getDataCollection(
             ArgsCode.Instance,
             default)
-            ?? throw new ArgumentNullException(paramName);
+            ?? throw new ArgumentNullException(dataSourceMethodName);
 
         TheoryData<TheoryDataRow> theoryData = [];
 
-        foreach (var args in argsCollection)
+        foreach (var data in dataCollection)
         {
-            var testData = args[0] as ITestData
+            var testData = data?[0] as ITestData
                 ?? throw new ArgumentException(
                     "Invalid result: expected 'IEnumerable<object?[]>' with arrays " +
                     "whose first element is an 'ITestData' instance.",
-                    paramName);
+                    dataSourceMethodName);
             var row = testData.ToParams(
                 argsCode,
                 PropsCode.Expected);
@@ -495,6 +496,7 @@ public class BirthDayTests_xUnit_v3_TheoryData
     public static TheoryData<TheoryDataRow> BirthDayConstructorInvalidArgs
     => TheoryDataConverter.Convert(
         DataSource.GetBirthDayConstructorInvalidArgs,
+        nameof(DataSource.GetBirthDayConstructorInvalidArgs)
         nameof(Ctor_invalidArgs_throwsArgumentException)
         ArgsCode.Properties);
 
