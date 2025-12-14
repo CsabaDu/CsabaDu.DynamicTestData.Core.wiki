@@ -227,7 +227,7 @@ The `IEnumerable<object?[]>`-returning methods of the data source class can be u
 
 - **`ArgsCode.Instance`**  
   Produces arrays containing the `ITestData` record instance.  
-  → This use case results in the **custom display name**.
+  → This use case results in the **descriptive display name**.
 
 - **`ArgsCode.Properties, PropsCode.Expected`**  
   Produces arrays based on property values excluding `TestCaseName`.  
