@@ -460,7 +460,7 @@ public static class TheoryDataConverter
             default)
             ?? throw new ArgumentNullException(dataSourceMethodName);
 
-        TheoryData<TheoryDataRow> theoryData = [];
+        var theoryData = new TheoryData<TheoryDataRow>();
 
         foreach (var data in dataCollection)
         {
