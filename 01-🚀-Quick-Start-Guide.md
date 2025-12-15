@@ -1,4 +1,4 @@
-[← 📖 Introduction](00-📖-Introduction) | [📐 Architecture →](02-📐-Architecture)
+[← 📖 Introduction](00-📖-Introduction) | [↑ 📌 **Home**](Home) | [📐 Architecture →](02-📐-Architecture)
 
 ---
 
@@ -250,4 +250,4 @@ Happy Testing and Good Luck!
 
 ---
 
-[↑ Top](#csabadudynamictestdatacore---quick-start-guide)
+[← 📖 Introduction](00-📖-Introduction) | [↑ Top](#csabadudynamictestdatacore---quick-start-guide) | [📐 Architecture →](02-📐-Architecture)
