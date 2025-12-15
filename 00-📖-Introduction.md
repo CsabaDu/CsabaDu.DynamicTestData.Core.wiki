@@ -1,4 +1,4 @@
-[↑ 📌 **Home**](Home) | [🚀 Quick Start Guide →](01-🚀-Quick-Start-Guide) 
+[↑ 📌 Home](Home) | [🚀 Quick Start Guide →](01-🚀-Quick-Start-Guide) 
 
 ---
 
