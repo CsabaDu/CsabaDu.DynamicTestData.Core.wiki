@@ -1,4 +1,4 @@
-[← 📐 Architecture](02-📐-Architecture) | [🌍 Project Ecosystem →](04-🌍-Project-Ecosystem)
+[← 📐 Architecture](02-📐-Architecture) | [↑ 📌 **Home**](Home) | [🌍 Project Ecosystem →](04-🌍-Project-Ecosystem)
 
 ---
 
@@ -9,3 +9,5 @@
 [TestDataTypes](#TestDataTypes)  
 
 ---
+
+[← 📐 Architecture](02-📐-Architecture) | [↑ top](#csabadudynamictestdatacore---types) | [🌍 Project Ecosystem →](04-🌍-Project-Ecosystem)
