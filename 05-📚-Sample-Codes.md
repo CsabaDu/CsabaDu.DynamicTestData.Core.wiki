@@ -308,6 +308,8 @@ public sealed class BirthDayTests_MSTest
                 $"Expected {expected.GetType().Name} was not thrown.");
         }
         // Assert
+        // Catches the thrown exception as compile-time-defined type of the
+        // generic argument of the 'TestDataThrows<TException>' base type
         catch (ArgumentException actual)
         {
             // Asserts the runtime type of the thrown exception
