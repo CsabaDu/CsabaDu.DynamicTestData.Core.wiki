@@ -468,7 +468,7 @@ public static class TheoryDataConverter
 
         foreach (var data in dataCollection)
         {
-            var testData = data?[0] as ITestData
+            var testData = data?.FirstOrDefault() as ITestData
                 ?? throw new ArgumentException(
                     "Invalid result: expected 'IEnumerable<object?[]>' with arrays " +
                     "whose first element is an 'ITestData' instance.",
@@ -550,7 +550,7 @@ public static class TestCaseDataConverter
 
         foreach (var data in dataCollection)
         {
-            var testData = data?[0] as ITestData
+            var testData = data?.FirstOrDefault() as ITestData
                 ?? throw new ArgumentException(
                     "Invalid result: expected 'IEnumerable<object?[]>' with arrays " +
                     "whose first element is an 'ITestData' instance.",
