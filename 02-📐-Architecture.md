@@ -605,11 +605,11 @@ public abstract record TestData(string Definition) : ITestData
 
     protected string GetTestCaseName(string? result)
     {
-        string substitute = nameof(Definition);
-        string definition = validated(Definition);
+        var substitute = nameof(Definition);
+        var definition = validated(Definition);
 
         var expected = this as IExpected;
-        bool isExpected = expected is not null;
+        var isExpected = expected is not null;
 
         substitute = isExpected ? nameof(expected) : nameof(result);
         result = validated(result);
