@@ -1,4 +1,4 @@
-[🚀 Quick Start Guide →](01-🚀-Quick-Start-Guide) 
+[↑ 📌 **Home**](Home) | [🚀 Quick Start Guide →](01-🚀-Quick-Start-Guide) 
 
 ---
 
@@ -98,4 +98,4 @@ The result is a cohesive, expressive, and robust foundation for building maintai
 
 ---
 
-[↑ Top](#CsabaDuDynamicTestDataCore---Introduction)
+[↑ Top](#CsabaDuDynamicTestDataCore---Introduction) | [🚀 Quick Start Guide →](01-🚀-Quick-Start-Guide) 
