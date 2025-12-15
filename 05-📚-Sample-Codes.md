@@ -559,13 +559,16 @@ public static class TestCaseDataConverter
                 argsCode,
                 PropsCode.Returns);
             var testCaseName = testData.TestCaseName;
-            var displayName = DisplayNameFactory.CreateDisplayName(
-                testMethodName,
-                testCaseName);
-            var testCaseData =
-                new TestCaseData(row)
+            var testCaseData = new TestCaseData(row)
                 .SetDescription(testCaseName)
-                .SetName(displayName);
+
+            if (testMethodName is not null)
+            {
+                var displayName = DisplayNameFactory.CreateDisplayName(
+                    testMethodName,
+                    testCaseName);
+                testCaseData.SetName(displayName);
+            }
 
             yield return testData is IReturns returns ?
                 testCaseData.Returns(returns.GetExpected())
