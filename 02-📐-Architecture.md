@@ -247,6 +247,10 @@ where TException : Exception;
 
 ### Abstract Specialized Records
 
+- **`TestDataReturns<TStruct>`** → Immutable record for success scenarios, always `"returns"`.  
+- **`TestDataThrows<TException>`** → Immutable record for failure scenarios, always `"throws"`.  
+- Both provide `Definition` + `ResultPrefix` + `Expected` and implement `GetExpected()` for polymorphic handling.  
+
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
@@ -280,10 +284,6 @@ where TException : Exception
     // (Other members here)
 }
 ```
-
-- **`TestDataReturns<TStruct>`** → Immutable record for success scenarios, always `"returns"`.  
-- **`TestDataThrows<TException>`** → Immutable record for failure scenarios, always `"throws"`.  
-- Both provide `Definition` + `ResultPrefix` + `Expected` and implement `GetExpected()` for polymorphic handling.  
 
 ---
 
