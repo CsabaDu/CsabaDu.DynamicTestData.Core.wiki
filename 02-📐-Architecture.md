@@ -141,7 +141,7 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 - `IReturns` and `IThrows` to distinguish return vs exception intent  
 **Behavior**: Consumers perform pattern matching against these markers to route test cases to the appropriate assertion or execution path.  
 
-![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
+![v2_TestDataTypes_Markers](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
 
 The specialized test data types can be accessed through the `IExpected` interface, and through the inherited corresponding `IReturns` and `IThrows` marker interfaces. This enables pattern matching.  
 
@@ -235,6 +235,9 @@ public interface ITestDataThrows<out TException>
 : IThrows, ITestData<TException>
 where TException : Exception;
 ```
+
+
+![CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization.svg)  
 
 - **`IExpected`** → Base contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
 - **`ITestData<TResult>`** → Common generic contract exposing strongly‑typed `Expected`.
