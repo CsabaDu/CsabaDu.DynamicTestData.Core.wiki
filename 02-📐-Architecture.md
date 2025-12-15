@@ -1,4 +1,4 @@
-[← 🚀 Quick Start Guide](01-🚀-Quick-Start-Guide) | [🔍 Types →](03-🔍-Types)
+[← 🚀 Quick Start Guide](01-🚀-Quick-Start-Guide) | [↑ 📌 **Home**](Home) | [🔍 Types →](03-🔍-Types)
 
 ---
 
@@ -925,4 +925,4 @@ This mechanism ensures display names are consistent, deterministic, and aligned 
 
 ---
 
-[↑ Top](#csabadudynamictestdatacore---architecture)
+[← 🚀 Quick Start Guide](01-🚀-Quick-Start-Guide) | [↑ Top](#csabadudynamictestdatacore---architecture) | [🔍 Types →](03-🔍-Types)
