@@ -1,4 +1,4 @@
-[← 🚀 Quick Start Guide](01-🚀-Quick-Start-Guide) | [↑ 📌 **Home**](Home) | [🔍 Types →](03-🔍-Types)
+[← 🚀 Quick Start Guide](01-🚀-Quick-Start-Guide) | [↑ 📌 Home](Home) | [🔍 Types →](03-🔍-Types)
 
 ---
 
