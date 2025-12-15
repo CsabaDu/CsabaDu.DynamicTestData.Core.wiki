@@ -1,4 +1,4 @@
-[← 📖 Introduction](00-📖-Introduction) | [↑ 📌 **Home**](Home) | [📐 Architecture →](02-📐-Architecture)
+[← 📖 Introduction](00-📖-Introduction) | [↑ 📌 Home](Home) | [📐 Architecture →](02-📐-Architecture)
 
 ---
 
