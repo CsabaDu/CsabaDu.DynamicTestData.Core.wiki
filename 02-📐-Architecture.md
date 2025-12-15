@@ -202,6 +202,8 @@ The **General**, **Returns**, and **Throws** hierarchies are **parallel depths**
 
 ### Core Interfaces
 
+![CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization.svg)  
+
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes.Intefaces;
 
@@ -235,9 +237,6 @@ public interface ITestDataThrows<out TException>
 : IThrows, ITestData<TException>
 where TException : Exception;
 ```
-
-
-![CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization.svg)  
 
 - **`IExpected`** → Base contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
 - **`ITestData<TResult>`** → Common generic contract exposing strongly‑typed `Expected`.
