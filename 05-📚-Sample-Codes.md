@@ -566,7 +566,6 @@ public static class TestCaseDataConverter
         {
             testCaseData = testCaseData.SetName(
                 testData.GetDisplayName(testMethodName))
-
         }
 
         return isReturns ?
