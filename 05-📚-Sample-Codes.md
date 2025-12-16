@@ -539,42 +539,48 @@ public class BirthDayTests_xUnit_v3_TheoryData
 ```csharp
 public static class TestCaseDataConverter
 {
-    public static IEnumerable<TestCaseData>Convert(
-        Func<ArgsCode, PropsCode, IEnumerable<object?[]>> getDataCollection,
-        string dataSourceMethodName,
-        string? testMethodName,
-        ArgsCode argsCode)
+    public static Convert(
+        TTestData testData,
+        ArgsCode argsCode,
+        string? testMethodName)
+    where TTestData : notnull, ITestData
     {
-        var dataCollection = getDataCollection(
-            ArgsCode.Instance,
-            default)
-            ?? throw new ArgumentNullException(dataSourceMethodName);
-
-        foreach (var data in dataCollection)
+        var row = testData.ToParams(
+            argsCode,
+            PropsCode.Returns);
+        var returns = testData is IReturns;
+        var isReturns = returns is not null;
+        var testDataType = typeof(TTestData);
+        var testCaseData = new TestCaseData(row)
         {
-            var testData = data?.FirstOrDefault() as ITestData
-                ?? throw new ArgumentException(
-                    "Invalid result: expected 'IEnumerable<object?[]>' with arrays " +
-                    "whose first element is an 'ITestData' instance.",
-                    dataSourceMethodName);
-            var row = testData.ToParams(
-                argsCode,
-                PropsCode.Returns);
-            var testCaseName = testData.TestCaseName;
-            var testCaseData = new TestCaseData(row)
-                .SetDescription(testCaseName)
-
-            if (testMethodName is not null)
+            TypeArgs = argsCode switch
             {
-                var displayName = DisplayNameFactory.CreateDisplayName(
-                    testMethodName,
-                    testCaseName);
-                testCaseData.SetName(displayName);
-            }
+                ArgsCode.Instance => [testDataType],
+                ArgsCode.Properties => getGenericArgs(),
+                _ => null,
+            };
+        }
+        .SetDescription(testData.TestCaseName)
 
-            yield return testData is IReturns returns ?
-                testCaseData.Returns(returns.GetExpected())
-                : testCaseData;
+        if (!string.IsNullOrEmpty(testCaseName))
+        {
+            testCaseData = testCaseData.SetName(
+                testData.GetDisplayName(testMethodName))
+
+        }
+
+        return isReturns ?
+            testCaseData.Returns(returns!.GetExpected())
+            : testCaseData;
+
+        // Local function
+        Type[] getGenericArgs()
+        {
+            genericArgs = testDataType.GetGenericArguments();
+
+            return isReturns ?
+                genericArgs[1..]
+                : genericArgs;
         }
     }
 }
@@ -589,11 +595,11 @@ public class BirthdayTests_NUnit_TestCaseData
     private static BirthDayDataSource DataSource => new();
 
     private static IEnumerable<TestCaseData>? CompareToArgs
-    => TestCaseDataConverter.Convert(
-        DataSource.GetCompareToArgs,
-        nameof(DataSource.GetCompareToArgs),
-        nameof(CompareTo_validArgs_returnsExpected)
-        ArgsCode.Properties);
+    => DataSource.GetCompareToArgs.Convert(
+        TestCaseDataConverter.Convert,
+        nameof(TestCaseDataConverter.Convert),
+        ArgsCode.Properties,
+        nameof(CompareTo_validArgs_returnsExpected));
 
     [TestCaseSource(nameof(CompareToArgs))]
     public int CompareTo_validArgs_returnsExpected(
