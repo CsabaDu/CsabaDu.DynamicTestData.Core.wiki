@@ -107,6 +107,11 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 
 ---
 
+### Base
+**Role**: Equality & Identity provider. 
+
+---
+
 ### Core
 **Role**: The non-generic base contract for all test data.  
 **Key concept**: `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and test case name semantics.
@@ -123,14 +128,6 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 - `TestDataThrows<TException, T1, ..., T9>` - exception-focused records
 
 ![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
-
----
-
-### Breadth
-**Role**: Horizontal specialization via generic interfaces that expose typed contracts across parameter counts.  
-**Key concept**: `ITestData<TResult, T1, ..., T9>` family provides consistent, polymorphic contracts so different concrete records implement the same typed interface surface.
-
-![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Breadth.svg)  
 
 ---
 
@@ -151,8 +148,8 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 ---
 This architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test record can be accessed either through**:  
+  - The  
   - The non-generic `ITestData` base interface for **reflection or dynamic handling**, or  
-  - The strongly-typed `ITestData<TExpected, T1, ..., T9>` interface for **compile-time-safe** operations without purpose specialization, or  
   - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
   - The actual concrete generic type for **type-safe** operations.  
 
