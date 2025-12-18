@@ -219,7 +219,7 @@ The **General**, **Returns**, and **Throws** hierarchies are **parallel depths**
 - **`IExpected`** → Base contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
 - **`ITestData<TResult>`** → Common generic contract exposing strongly‑typed `Expected`.  
   - `TestData<...>` - general purpose test data records: constrained to `string`.  
-  - `TestDataReturns<TStruct, ...>` - return-value focused records: constrained to non-nullable value types (`struct`).  
+  - `TestDataReturns<TStruct, ...>` - return-value focused records: constrained to value types (`struct`).  
   - `TestDataThrows<TException, ...>` - exception-focused records: constrained to `Exception` types.  
 - **`IReturns`** → Success scenario contract.  
 - **`IThrows`** → Failure scenario contract.  
