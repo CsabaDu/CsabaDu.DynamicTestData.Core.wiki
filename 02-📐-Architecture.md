@@ -53,7 +53,7 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
 | **`TStruct`** | `where TStruct : struct` | Methods and types ending with `Returns` | Represents a non-nullable `ValueType` (primitive, enum, or custom struct) expected as the test return value  |
 | **`TException`** | `where TException : Exception` | Methods and types ending with `Throws` | Represents the compile type of the expected `Exception` to be thrown |
 | **`T1`-`T9`** | *(none)* | `ITestData` concrete implementations and test data generation | General purpose test parameters of any type |
-| **`TTestData`** | `where TTestData : notnull, ITestData` | 'TestData' Converters | Type-safe handling of `ITestData` concrete implementations |
+| **`TTestData`** | `where TTestData : notnull, ITestData` | Static `TestData` converters | Type-safe handling of `ITestData` concrete implementations |
 
 **Key characteristics**:  
 - **`TResult`** - used by all generic `ITestData` extensions for describing expected outcomes  
