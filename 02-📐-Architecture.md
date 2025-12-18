@@ -112,8 +112,12 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 ---
 
 ### Base
-**Role**: Equality & Identity provider. 
+**Role**:  
+- Provide a stable, human-readable display name for each test case.  
+- Define equality semantics so semantically identical test cases are comparable and deduplicable.  
+- Establish the foundational contract for test data objects and their wrappers, guaranteeing uniform naming and comparability across test frameworks.  
 
+**Key concept**: `INamedTestCase` is the cornerstone interface that binds identity and presentation together. 
 
 ![CsabaDu_DynamicTestData_TestData_Base](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Base.svg)  
 
@@ -210,8 +214,8 @@ The **General**, **Returns**, and **Throws** hierarchies are **parallel depths**
 
 - **`IExpected`** → Base contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
 - **`ITestData<TResult>`** → Common generic contract exposing strongly‑typed `Expected`.
-- **`IReturns` / `ITestDataReturns<TStruct>`** → Success scenario contracts, constrained to value types.  
-- **`IThrows` / `ITestDataThrows<TException>`** → Failure scenario contracts, constrained to exception types.  
+- **`IReturns`** → Success scenario contract.  
+- **`IThrows`** → Failure scenario contract.  
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes.Intefaces;
@@ -251,8 +255,8 @@ where TException : Exception;
 
 ### Abstract Specialized Records
 
-- **`TestDataReturns<TStruct>`** → Immutable record for success scenarios, always `"returns"`.  
-- **`TestDataThrows<TException>`** → Immutable record for failure scenarios, always `"throws"`.  
+- **`TestDataReturns<TStruct>`** → Immutable record for success scenarios, constrained to value types, always `"returns"`.  
+- **`TestDataThrows<TException>`** → Immutable record for failure scenarios, constrained to exception types, always `"throws"`.  
 - Both provide `Definition` + `ResultPrefix` + `Expected` and implement `GetExpected()` for polymorphic handling.  
 
 ```csharp
