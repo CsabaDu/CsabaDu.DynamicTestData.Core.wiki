@@ -72,7 +72,7 @@ The Core package is organized to separate contracts, concrete types, and support
 - **CsabaDu.DynamicTestData.Core.DataStrategyTypes**  
   Strategy enums.  
 
-- **CsabaDu.DynamicTestData.Core.Extensions**  
+- **CsabaDu.DynamicTestData.Core.Validators**  
   Static `enum`-validator methods.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Interfaces**  
