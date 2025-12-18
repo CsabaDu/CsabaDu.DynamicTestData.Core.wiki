@@ -83,6 +83,9 @@ The Core package is organized to separate contracts, concrete types, and support
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Factories**  
   Static `TestData` and display name factories.  
 
+- **CsabaDu.DynamicTestData.Core.TestDataTypes.Converters**  
+  Static converters of `TestData` and its collections.  
+
 ![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
 
 This namespace layout promotes discoverability and clear responsibilities for adapter authors and consumers.
@@ -110,13 +113,16 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 ### Base
 **Role**: Equality & Identity provider. 
 
+
+![CsabaDu_DynamicTestData_TestData_Base](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Base.svg)  
+
 ---
 
 ### Core
 **Role**: The non-generic base contract for all test data.  
 **Key concept**: `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and test case name semantics.
 
-![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Core.svg)  
+![CsabaDu_DynamicTestData_TestData_Core](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Core.svg)  
 
 ---
 
@@ -127,7 +133,7 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 - `TestDataReturns<TStruct, T1, ..., T9>` - return-value focused records  
 - `TestDataThrows<TException, T1, ..., T9>` - exception-focused records
 
-![v2_TestDataTypes](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
+![CsabaDu_DynamicTestData_TestData_Depth](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
 
 ---
 
