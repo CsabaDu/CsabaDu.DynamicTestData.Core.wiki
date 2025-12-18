@@ -506,15 +506,10 @@ public abstract record TestData(string Definition) : ITestData
         // 'object?[] argsWithoutExpectedIf(bool typeMatches)'
     }
 
-    // Overload of the conversion contract that exposes the canonical test case name.
-    public object?[] ToParams(
-        ArgsCode argsCode,
-        PropsCode propsCode,
-        out string testCaseName)
-    {
-        testCaseName = TestCaseName;
-        return ToParams(argsCode, propsCode);
-    }
+    // Overload of the conversion contract that defaults to the
+    // standard PropsCode.Expected parameterization for convenience.
+    public object?[] ToParams(ArgsCode argsCode)
+    => ToParams(argsCode, PropsCode.Expected);
 
     // (Other members here)
 }
