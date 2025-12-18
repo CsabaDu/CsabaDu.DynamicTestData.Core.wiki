@@ -764,7 +764,7 @@ where TStruct : struct
 }
 
 public record TestDataReturns<TStruct, T1>(string Definition, TStruct Expected, T1? Arg1)
-: TestDataReturns<TStruct>(Definition, Expected), ITestData<TStruct, T1>
+: TestDataReturns<TStruct>(Definition, Expected), ITestData<TStruct>
 where TStruct : struct
 {
     public override object?[] ToArgs(ArgsCode argsCode)
@@ -772,7 +772,7 @@ where TStruct : struct
 }
 
 public record TestDataReturns<TStruct, T1>(string Definition, TStruct Expected, T1? Arg1, T2? Arg2)
-: TestDataReturns<TStruct>(Definition, Expected, T1), ITestData<TStruct, T1, T2>
+: TestDataReturns<TStruct>(Definition, Expected, T1), ITestData<TStruct>
 where TStruct : struct
 {
     public override object?[] ToArgs(ArgsCode argsCode)
@@ -794,7 +794,7 @@ where TException : Exception
 }
 
 public record TestDataThrows<TException, T1>(string Definition, TException Expected, T1? Arg1)
-: TestDataThrows<TException>(Definition, Expected), ITestData<TException, T1>
+: TestDataThrows<TException>(Definition, Expected), ITestData<TException>
 where TException : Exception
 {
     public override object?[] ToArgs(ArgsCode argsCode)
@@ -802,7 +802,7 @@ where TException : Exception
 }
 
 public record TestDataThrows<TException, T1>(string Definition, TException Expected, T1? Arg1, T2? Arg2)
-: TestDataThrows<TException>(Definition, Expected, T1), ITestData<TException, T1, T2>
+: TestDataThrows<TException>(Definition, Expected, T1), ITestData<TException>
 where TException : Exception
 {
     public override object?[] ToArgs(ArgsCode argsCode)
