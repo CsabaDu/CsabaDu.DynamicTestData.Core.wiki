@@ -159,8 +159,8 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 ---
 This architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test record can be accessed either through**:  
-  - The  
-  - The non-generic `ITestData` base interface for **reflection or dynamic handling**, or  
+  - The `INamedTestCase` for identity and equality handling, or  
+  - The non-generic `ITestData` core interface for **reflection or dynamic handling**, or  
   - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
   - The actual concrete generic type for **type-safe** operations.  
 
