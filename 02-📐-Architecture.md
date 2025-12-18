@@ -208,9 +208,13 @@ The **General**, **Returns**, and **Throws** hierarchies are **parallel depths**
 
 ---
 
-### Core Interfaces
+### Types
 
 ![CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization.svg)  
+
+---
+
+#### Core Interfaces
 
 - **`IExpected`** → Base contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
 - **`ITestData<TResult>`** → Common generic contract exposing strongly‑typed `Expected`.
@@ -253,7 +257,7 @@ where TException : Exception;
 
 ---
 
-### Abstract Specialized Records
+#### Abstract Specialized Records
 
 - **`TestDataReturns<TStruct>`** → Immutable record for success scenarios, constrained to value types, always `"returns"`.  
 - **`TestDataThrows<TException>`** → Immutable record for failure scenarios, constrained to exception types, always `"throws"`.  
