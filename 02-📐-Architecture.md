@@ -169,7 +169,7 @@ The **TestData system** is organized into two conceptual layers: the **general s
 ---
 
 ### General Scenario  
-The **general scenario hierarchy** defines test data records for general-purpose cases. Here, `TResult` is fixed as `string`, representing a **literal expectation of positive behavior** (e.g., descriptive labels or identifiers). Contracts (`ITestData<string, T1..T9>`) and concrete records (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string. This design ensures **type safety**, **immutability**, and **extensibility**, while keeping test cases explicit and human-readable.  
+The **general scenario hierarchy** defines test data records for general-purpose cases. Here, `TResult` is fixed as `string`, representing a **literal expectation of positive behavior** (e.g., descriptive labels or identifiers). Contract (`ITestData<string>`) and concrete records (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string. This design ensures **type safety**, **immutability**, and **extensibility**, while keeping test cases explicit and human-readable.  
 
 ![CsabaDu_DynamicTestData_TestData_GeneralScenario](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_GeneralScenario.svg)  
 
@@ -641,7 +641,7 @@ public record TestData<T1>(
     string Definition,
     string Expected,
     T1? Arg1)
-: TestData(Definition), ITestData<string, T1>
+: TestData(Definition), ITestData<string>
 {
     public override sealed string TestCaseName
     => GetTestCaseName(Expected);
@@ -734,7 +734,7 @@ namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
 #region TestData<...>
 public record TestData<T1>(string Definition, string Expected, T1? Arg1)
-: TestData(Definition), ITestData<string, T1>
+: TestData(Definition), ITestData<string>
 {
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Arg1, argsCode);
@@ -743,7 +743,7 @@ public record TestData<T1>(string Definition, string Expected, T1? Arg1)
 }
 
 public record TestData<T1, T2>(string Definition, string Expected, T1? Arg1, T2? Arg2)
-: TestData<T1>(Definition, Expected, Arg1), ITestData<string, T1, T2>
+: TestData<T1>(Definition, Expected, Arg1), ITestData<string>
 {
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Arg2, argsCode);
@@ -821,7 +821,7 @@ These template members form the stable extension points that concrete records im
 
 ## Self-Documenting Test Case Names
 
-### Foundational Layer: Identity and Equality
+### Interface Structure
 
 ![CsabaDu_DynamicTestData_TestData_Foundation](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Foundation.svg)  
 
