@@ -112,11 +112,7 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 ---
 
 ### Base
-**Role**:  
-- Provide a stable, human-readable display name for each test case.  
-- Define equality semantics so semantically identical test cases are comparable and deduplicable.  
-- Establish the foundational contract for test data objects and their wrappers, guaranteeing uniform naming and comparability across test frameworks.  
-
+**Role**: Establish the foundational contract for test data objects and their wrappers, guaranteeing uniform naming and comparability across test frameworks.  
 **Key concept**: `INamedTestCase` is the cornerstone interface that binds identity and presentation together. 
 
 ![CsabaDu_DynamicTestData_TestData_Base](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Base.svg)  
