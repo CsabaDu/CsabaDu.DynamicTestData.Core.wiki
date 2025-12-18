@@ -176,7 +176,7 @@ The **general scenario hierarchy** defines test data records for general-purpose
 ---
 
 ### Specialization  
-The **specialization hierarchy** runs in parallel to the general scenario, explicitly distinguishing between **success** (`Returns`) and **failure** (`Throws`). Success scenarios are constrained to value types (`struct`), while failure scenarios are constrained to exception types (`Exception`). Contracts (`ITestDataReturns<TStruct>`, `ITestDataThrows<TException>`) extend `IExpected`, and abstract records (`TestDataReturns<TStruct>`, `TestDataThrows<TException>`) enforce fixed outcome prefixes (`"returns"` / `"throws"`) with immutable implementations. Concrete records (`TestDataReturns<TStruct, T1..T9>`, `TestDataThrows<TException, T1..T9>`) scale these abstractions to support up to nine arguments, ensuring **type safety**, **structural symmetry**, and **self-documenting specifications**.  
+The **specialization hierarchy** runs in parallel to the general scenario, explicitly distinguishing between **success** (`Returns`) and **failure** (`Throws`). Success scenarios are constrained to value types (`struct`), while failure scenarios are constrained to exception types (`Exception`). Contracts (`ITestData<TStruct>`, `ITestData<TException>`) extend `IExpected`, and abstract records (`TestDataReturns<TStruct>`, `TestDataThrows<TException>`) enforce fixed outcome prefixes (`"returns"` / `"throws"`) with immutable implementations. Concrete records (`TestDataReturns<TStruct, T1..T9>`, `TestDataThrows<TException, T1..T9>`) scale these abstractions to support up to nine arguments, ensuring **type safety**, **structural symmetry**, and **self-documenting specifications**.  
 
 ![CsabaDu_DynamicTestData_TestData_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Specialization.svg)  
 
@@ -186,9 +186,9 @@ The **specialization hierarchy** runs in parallel to the general scenario, expli
 
 | Depth            | Purpose                                    | `TResult` Type | Contracts / Records                                | Outcome Prefix | Notes                                                                 |
 |------------------|--------------------------------------------|----------------|---------------------------------------------------|----------------|----------------------------------------------------------------------|
-| **General**      | Literal expectation of positive behavior   | `string`       | `ITestData<string, T1..T9>` → `TestData<T1..T9>`  | *(none)*       | Used for descriptive labels or identifiers; human-readable outcomes. |
-| **Returns**      | Success scenarios (value outcomes)         | `struct`       | `ITestDataReturns<TStruct>` → `TestDataReturns<TStruct, T1..T9>` | `"returns"`    | Constrained to value types; immutable records; type-safe success.    |
-| **Throws**       | Failure scenarios (exception outcomes)     | `Exception`    | `ITestDataThrows<TException>` → `TestDataThrows<TException, T1..T9>` | `"throws"`     | Constrained to exception types; immutable records; type-safe failure.|
+| **General**      | Literal expectation of positive behavior   | `string`       | `ITestData<string>` → `TestData<T1..T9>`  | *(none)*       | Used for descriptive labels or identifiers; human-readable outcomes. |
+| **Returns**      | Success scenarios (value outcomes)         | `struct`       | `ITestData<TStruct>` → `TestDataReturns<TStruct, T1..T9>` | `"returns"`    | Constrained to value types; immutable records; type-safe success.    |
+| **Throws**       | Failure scenarios (exception outcomes)     | `Exception`    | `ITestData<TException>` → `TestDataThrows<TException, T1..T9>` | `"throws"`     | Constrained to exception types; immutable records; type-safe failure.|
 
 ---
 
@@ -242,16 +242,6 @@ where TResult : notnull
 {
     TResult Expected { get; }
 }
-
-// Generic 'ITestDataReturns'
-public interface ITestDataReturns<out TStruct> 
-: IReturns, ITestData<TStruct>
-where TStruct : struct;
-
-// Generic 'ITestDataThrows'
-public interface ITestDataThrows<out TException> 
-: IThrows, ITestData<TException>
-where TException : Exception;
 ```
 
 ---
@@ -268,7 +258,7 @@ namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 public abstract record TestDataReturns<TStruct>(
     string Definition,
     TStruct Expected)
-: TestData(Definition), ITestDataReturns<TStruct>
+: TestData(Definition), ITestData<TStruct>
 where TStruct : struct
 {
     public string ResultPrefix
@@ -283,7 +273,7 @@ where TStruct : struct
 public abstract record TestDataThrows<TException>(
     string Definition,
     TException Expected)
-: TestData(Definition), ITestDataThrows<TException>
+: TestData(Definition), ITestData<TException>
 where TException : Exception
 {
     public string ResultPrefix
@@ -662,7 +652,7 @@ public record TestData<T1>(
 public abstract record TestDataReturns<TStruct>(
     string Definition,
     TStruct Expected)
-: TestData(Definition), ITestDataReturns<TStruct>
+: TestData(Definition), ITestData<TStruct>
 where TStruct : struct
 {
     public override sealed string TestCaseName
@@ -674,7 +664,7 @@ where TStruct : struct
 public abstract record TestDataThrows<TException>(
     string Definition,
     TException Expected)
-: TestData(Definition), ITestDataThrows<TException>
+: TestData(Definition), ITestData<TException>
 where TException : Exception
 {
     public override sealed string TestCaseName
@@ -764,7 +754,7 @@ public record TestData<T1, T2>(string Definition, string Expected, T1? Arg1, T2?
 
 #region TestDataReturns<TStruct, ...>
 public abstract record TestDataReturns<TStruct>(string Definition, TStruct Expected)
-: TestData(Definition), ITestDataReturns<TStruct>
+: TestData(Definition), ITestData<TStruct>
 where TStruct : struct
 {
     public override object?[] ToArgs(ArgsCode argsCode)
@@ -794,7 +784,7 @@ where TStruct : struct
 
 #region TestDataThrows<TException, ...>
 public abstract record TestDataThrows<TException>(string Definition, TException Expected)
-: TestData(Definition), ITestDataThrows<TException>
+: TestData(Definition), ITestData<TException>
 where TException : Exception
 {
     public override object?[] ToArgs(ArgsCode argsCode)
