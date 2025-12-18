@@ -53,6 +53,7 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
 | **`TStruct`** | `where TStruct : struct` | Methods and types ending with `Returns` | Represents a non-nullable `ValueType` (primitive, enum, or custom struct) expected as the test return value  |
 | **`TException`** | `where TException : Exception` | Methods and types ending with `Throws` | Represents the compile type of the expected `Exception` to be thrown |
 | **`T1`-`T9`** | *(none)* | `ITestData` concrete implementations and test data generation | General purpose test parameters of any type |
+| **`TTestData`** | `where TTestData : notnull, ITestData` | 'TestData' Converters | Type-safe handling of `ITestData` concrete implementations |
 
 **Key characteristics**:  
 - **`TResult`** - used by all generic `ITestData` extensions for describing expected outcomes  
@@ -80,11 +81,11 @@ The Core package is organized to separate contracts, concrete types, and support
 - **CsabaDu.DynamicTestData.Core.TestDataTypes**  
   The concrete hierarchical `TestData` DTO record types.  
 
-- **CsabaDu.DynamicTestData.Core.TestDataTypes.Factories**  
-  Static `TestData` and display name factories.  
-
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Converters**  
   Static converters of `TestData` and its collections.  
+
+- **CsabaDu.DynamicTestData.Core.TestDataTypes.Factories**  
+  Static `TestData` and display name factories.  
 
 ![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
 
@@ -94,10 +95,10 @@ This namespace layout promotes discoverability and clear responsibilities for ad
 
 
 ## Interface Segregation
-The architecture follows the Interface Segregation Principle: small, focused interfaces expose only the members required by a consumer. This minimizes coupling and enables multiple access patterns:
+The architecture follows the **Interface Segregation Principle**: small, focused interfaces that expose only the members required by their consumer. This reduces coupling and supports multiple access patterns:
 
 - **Universal contract** via a non-generic base interface for dynamic scenarios.  
-- **Specialized contracts** for return and exception expectations that do not pollute the base interface.  
+- **Specialized generic contract** for enforcing `Expected` property constraint.  
 - **Marker interfaces** to enable intent discovery without adding members.
 
 ![CsabaDu_DynamicTestData_TestDataTypes_Interfaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces.svg)  
