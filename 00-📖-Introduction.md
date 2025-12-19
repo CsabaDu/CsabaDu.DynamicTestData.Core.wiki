@@ -39,7 +39,7 @@ All of this rests on a deliberate **four-layer architectural model**:
 - **Base layer** → Foundational contract for for identity and equality handling   
 - **Core layer** → Universal, non-generic contract for dynamic handling  
 - **Depth layer** → Parallel generic specialization (general, returns, throws)   
-- **Pattern layer** → Marker and generic interfaces for intent discovery and routing  
+- **Pattern layer** → Marker interfaces and generic constraint for intent discovery and routing  
 
 The result is a cohesive, expressive, and robust foundation for building maintainable, large-scale test suites.  
 
