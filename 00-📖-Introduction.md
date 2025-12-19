@@ -37,9 +37,9 @@ The module also introduces a **strategy-based conversion system** via enums (`Ar
 
 All of this rests on a deliberate **four-layer architectural model**:  
 - **Base layer** → Foundational contract for for identity and equality handling   
-- **Core layer** → Universal, non-generic contracts for dynamic handling  
+- **Core layer** → Universal, non-generic contract for dynamic handling  
 - **Depth layer** → Parallel generic specialization (general, returns, throws)   
-- **Pattern layer** → Marker interfaces for intent discovery and routing  
+- **Pattern layer** → Marker and generic interfaces for intent discovery and routing  
 
 The result is a cohesive, expressive, and robust foundation for building maintainable, large-scale test suites.  
 
