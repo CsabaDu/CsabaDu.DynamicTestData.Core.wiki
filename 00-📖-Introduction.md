@@ -36,7 +36,7 @@ Examples of auto-generated test case names:
 The module also introduces a **strategy-based conversion system** via enums (`ArgsCode`, `PropsCode`). These strategies give adapters fine-grained control over how test data is materialized into framework-compatible rows - either as full DTO instances or flattened property sets - without altering the underlying model.  
 
 All of this rests on a deliberate **four-layer architectural model**:  
-- **Base layer** → Foundational contract for for identity and equality handling   
+- **Base layer** → Foundational contract for identity and equality handling   
 - **Core layer** → Universal, non-generic contract for dynamic handling  
 - **Depth layer** → Parallel generic specialization (general, returns, throws)   
 - **Pattern layer** → Marker interfaces and generic constraint for intent discovery and routing  
