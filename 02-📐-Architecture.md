@@ -898,14 +898,11 @@ public static class DisplayNameFactory
         if (string.IsNullOrEmpty(testMethodName)) return null;
 
         var testCaseName = args?.FirstOrDefault();
+        var argToString = testCaseName?.ToString();
 
-        if (string.IsNullOrEmpty(testCaseName?.ToString()))
-        {
-            return null;
-        }
+        if (string.IsNullOrEmpty(argToString)) return null;
 
         return $"{testMethodName}(testData: {testCaseName})";
-    }
 }
 ```
 
