@@ -56,12 +56,6 @@ A key component of the Core is the **`CollectionConverter`**, a dual‑strategy 
 - **parameter arrays** (`object?[]`) for direct consumption by test frameworks  
 - **custom row objects** for reporting, visualization, or framework‑specific adapters  
 
-It supports:
-
-- **lazy evaluation** via `yield return`  
-- **null‑safe validation**  
-- **generic type constraints** ensuring only valid `ITestData` flows through the pipeline  
-
 This converter is the architectural bridge between the Core’s type‑safe DTOs and the outer framework integrations (MSTest, NUnit, xUnit). It ensures that test data is always transformed consistently, regardless of the target environment.
 
 ---
