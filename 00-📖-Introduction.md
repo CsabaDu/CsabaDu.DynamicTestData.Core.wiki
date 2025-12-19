@@ -4,9 +4,9 @@
 
 # **CsabaDu.DynamicTestData.Core – Introduction**
 
-- [[Overview](https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core/wiki/00-%F0%9F%93%96-Introduction/_edit#overview)](#overview)  
-- [[Benefits & Strengths](https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core/wiki/00-%F0%9F%93%96-Introduction/_edit#benefits--strengths)](#benefits--strengths)  
-- [[Considerations & Trade-offs](https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core/wiki/00-%F0%9F%93%96-Introduction/_edit#considerations--trade-offs)](#considerations--trade-offs)  
+- [Overview](#overview)  
+- [Benefits & Strengths](#benefits--strengths)  
+- [Considerations & Trade-offs](#considerations--trade-offs)  
 - [Decision Flow: Should You Use *CsabaDu.DynamicTestData*?](#decision-flow-should-you-use-csabadudynamictestdata)
 
 ---
@@ -14,6 +14,8 @@
 ## **Overview**
 
 **CsabaDu.DynamicTestData.Core** is the foundational module of the *CsabaDu.DynamicTestData* ecosystem. It brings **type safety, explicit intent, and structural clarity** to data‑driven testing in .NET. Its purpose is to solve a long‑standing challenge in automated testing: keeping test specifications **consistent, discoverable, and compiler‑verified** across diverse frameworks and test suites.
+
+---
 
 At its center is the **`TestData` type system**, which defines three **parallel specializations**, all built on the same contracts:
 
@@ -23,6 +25,8 @@ At its center is the **`TestData` type system**, which defines three **parallel 
 
 These parallel hierarchies form a **symmetrical, type‑safe, self‑documenting model**. They make test intent explicit, separate literal expectations from typed outcomes, and provide a consistent structure that scales across simple and complex scenarios alike.
 
+---
+
 At the core is a **layered hierarchy of immutable DTOs**. This hierarchy cleanly separates:
 
 - test data  
@@ -30,6 +34,8 @@ At the core is a **layered hierarchy of immutable DTOs**. This hierarchy cleanly
 - metadata  
 
 The result is a system that enforces compile‑time correctness while remaining flexible for runtime adaptation. Developers can express test intent—return values, thrown exceptions, or behavioral assertions—directly in the type system.
+
+---
 
 A standout feature is **intrinsic, self‑documenting test case naming**. Each test case automatically generates a human‑readable identifier that combines the scenario definition with its data variant, turning opaque parameterized test output into meaningful diagnostics.
 
@@ -39,7 +45,11 @@ Examples:
 - **Returns Specialization:** `Foo aggregates Bar => returns 42`  
 - **Throws Specialization:** `Invalid Foo and valid Bar => throws RuntimeTypeException`  
 
+---
+
 The module also introduces a **strategy‑based conversion system** using `ArgsCode` and `PropsCode`. These strategies give adapters precise control over how test data is materialized—either as full DTO instances or flattened property arrays—without altering the underlying model.
+
+---
 
 A key component of the Core is the **`CollectionConverter`**, a dual‑strategy transformation engine that converts collections of `ITestData` into:
 
@@ -53,6 +63,8 @@ It supports:
 - **generic type constraints** ensuring only valid `ITestData` flows through the pipeline  
 
 This converter is the architectural bridge between the Core’s type‑safe DTOs and the outer framework integrations (MSTest, NUnit, xUnit). It ensures that test data is always transformed consistently, regardless of the target environment.
+
+---
 
 All of this is built on a deliberate **four‑layer architectural model**:
 
