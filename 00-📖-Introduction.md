@@ -41,8 +41,6 @@ Examples:
 
 The module also introduces a **strategy‑based conversion system** using `ArgsCode` and `PropsCode`. These strategies give adapters precise control over how test data is materialized—either as full DTO instances or flattened property arrays—without altering the underlying model.
 
-### **CollectionConverter – The Core Transformation Pipeline**
-
 A key component of the Core is the **`CollectionConverter`**, a dual‑strategy transformation engine that converts collections of `ITestData` into:
 
 - **parameter arrays** (`object?[]`) for direct consumption by test frameworks  
