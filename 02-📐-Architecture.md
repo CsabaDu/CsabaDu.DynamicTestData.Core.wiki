@@ -895,17 +895,16 @@ namespace CsabaDu.DynamicTestData.Core.TestDataTypes.Factories;
 
 public static class DisplayNameFactory
 {
-    public static string? CreateDisplayName(
-        string? testMethodName,
-        params object?[]? args)
-    {
         if (string.IsNullOrEmpty(testMethodName)) return null;
 
         var testCaseName = args?.FirstOrDefault();
-        
-        return !string.IsNullOrEmpty(testCaseName?.ToString()) ?
-            $"{testMethodName}(testData: {testCaseName})"
-            : null;
+
+        if (string.IsNullOrEmpty(testCaseName?.ToString()))
+        {
+            return null;
+        }
+
+        return $"{testMethodName}(testData: {testCaseName})";
     }
 }
 ```
