@@ -53,12 +53,13 @@ The module also introduces a **strategy‑based conversion system** using `ArgsC
 
 ---
 
-A key component of the Core is the **`CollectionConverter`**, a dual‑strategy transformation engine. This is the Core’s lightweight transformation layer. It takes any collection of `ITestData` and - depending on the consumer’s needs - turns it  into:
+A key component of the Core is the **CollectionConverter**, a dual‑strategy transformation engine. It serves as the Core’s lightweight conversion layer, taking any `ITestData` collection and—depending on the consumer’s needs—turning it into either:
 
-- **parameter arrays** (`object?[]`) for direct consumption by test frameworks,  
-- **custom row objects** (`TRow`) for reporting, visualization, or framework‑specific adapters,  
+- **parameter arrays** (`object?[]`) for direct consumption by test frameworks, or  
+- **custom row objects** (`TRow`) for reporting, visualization, or framework‑specific adapters.
 
-The converter performs **semantic deduplication** using `INamedTestCase` identity rules and streams results lazily with `yield return`, making it efficient even for large datasets. Because it is implemented as extension methods on `IEnumerable<TTestData>`, it remains fully **framework‑agnostic**, easy to use, and naturally integrates with MSTest, NUnit, xUnit, and external systems.
+The converter applies **semantic deduplication** using `INamedTestCase` identity rules and streams results lazily via `yield return`, ensuring efficient processing even for large datasets. Implemented as extension methods on `IEnumerable<TTestData>`, it remains fully **framework‑agnostic**, easy to use, and naturally integrates with MSTest, NUnit, xUnit, and external systems.
+
 
 ---
 
