@@ -58,7 +58,7 @@ A key component of the Core is the **`CollectionConverter`**, a dual‑strategy 
 - **parameter arrays** (`object?[]`) for direct consumption by test frameworks,  
 - **custom row objects** (`TRow`) for reporting, visualization, or framework‑specific adapters,  
 
-The converter performs **semantic deduplication** using intrinsic identity rules and streams results lazily with `yield return`, making it efficient even for large datasets. Because it is implemented as extension methods on `IEnumerable<TTestData>`, it remains fully **framework‑agnostic**, easy to use, and naturally integrates with MSTest, NUnit, xUnit, and external systems.
+The converter performs **semantic deduplication** using `INamedTestCase` identity rules and streams results lazily with `yield return`, making it efficient even for large datasets. Because it is implemented as extension methods on `IEnumerable<TTestData>`, it remains fully **framework‑agnostic**, easy to use, and naturally integrates with MSTest, NUnit, xUnit, and external systems.
 
 ---
 
