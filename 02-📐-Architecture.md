@@ -946,8 +946,8 @@ public static class CollectionConverter
 
     // Converts a collection of 'ITestData' into a sequence of custom row objects 
     // using a caller-provided transformation function. This enables integration 
-    // with external systems such as reporting tools, visualizers, or databases.
-
+    // with external systems such as test farmework specific data types, 
+    // reporting tools, visualizers, or databases.
     public static IEnumerable<TRow> Convert<TTestData, TRow>(
         this IEnumerable<TTestData> testDataCollection,
         Func<TTestData, ArgsCode, string?, TRow> testDataConverter,
