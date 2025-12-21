@@ -43,7 +43,9 @@ Examples:
 
 - **General Scenario:** `Foo does something => Bar behaves as expected`  
 - **Returns Specialization:** `Foo aggregates Bar => returns 42`  
-- **Throws Specialization:** `Invalid Foo and valid Bar => throws RuntimeTypeException`  
+- **Throws Specialization:** `Invalid Foo and valid Bar => throws RuntimeTypeException`
+
+This naming system is powered by the framework’s **identity and equality semantics**. Every `ITestData` instance implements `INamedTestCase`, giving it a stable identity and a deterministic equality definition. Two test cases are considered the same not by reference, but by their **semantic meaning**—their scenario, inputs, and expected outcome. This enables meaningful deduplication, consistent display names across frameworks, and predictable behavior when large or composite test suites are generated.
 
 ---
 
