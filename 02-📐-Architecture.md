@@ -920,6 +920,8 @@ The **CollectionConverter** is the Core's lightweight transformation engine. Its
 
 
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes.Converters;
+
 public static class CollectionConverter
 {
     // Converts a collection of 'ITestData' into an enumeration of 
@@ -965,12 +967,8 @@ public static class CollectionConverter
         Func<TTestData, TRow> testDataConverter)
     where TTestData : notnull, ITestData
     {
-        ArgumentNullException.ThrowIfNull(
-            testDataCollection,
-            nameof(testDataCollection));
-        ArgumentNullException.ThrowIfNull(
-            testDataConverter,
-            nameof(testDataConverter));
+        ArgumentNullException.ThrowIfNull(testDataCollection, nameof(testDataCollection));
+        ArgumentNullException.ThrowIfNull(testDataConverter, nameof(testDataConverter));
 
         HashSet<INamedTestCase> testCases = [];
 
