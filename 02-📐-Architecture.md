@@ -213,7 +213,7 @@ The **General**, **Returns**, and **Throws** hierarchies are **parallel depths**
 #### Core Interfaces
 
 - **`IExpected`** → Base contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
-- **`ITestData<TResult>`** → Common generic contract exposing strongly‑typed `Expected`.  
+- **`ITestData<TResult>`** → Common generic contract exposing strongly-typed `Expected`.  
   - `TestData<...>` - general purpose test data records: constrained to `string`.  
   - `TestDataReturns<TStruct, ...>` - return-value focused records: constrained to value types (`struct`).  
   - `TestDataThrows<TException, ...>` - exception-focused records: constrained to `Exception` types.  
@@ -453,7 +453,7 @@ public enum PropsCode
     // Includes all properties of the 'ITestData' instance in the test data object array,
     // including the 'TestCaseName'. This is the most comprehensive inclusion option.
     // For MSTest: 'DynamicDataAttribute.DynamicDataDisplayName' can use
-    // 'TestDataFactory.GetDisplayName' to construct the display name.
+    // 'DisplayNameFactory.CreateDisplayName' to construct the display name.
     TestCaseName,
 
     // Includes all properties of the 'ITestData' instance except 'TestCaseName'.
@@ -627,7 +627,7 @@ public abstract record TestData(string Definition) : ITestData
 
 ---
 
-Implementations of `TestCaseName` centralize this `Definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self-documenting test case system used by `GetDisplayName(string?, object?[])` and framework adapters.  
+Implementations of `TestCaseName` centralize this `Definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self-documenting test case system used by `CreateDisplayNameDisplayName(string?, object?[])` and framework adapters.  
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
@@ -877,7 +877,7 @@ The Core package provides a **centralized mechanism** for display name creation 
 
 #### Display Name Generation  
 
-The `CreateDisplayName` method produces a **human‑readable, traceable identifier** for each test case by:  
+The `CreateDisplayName` method produces a **human-readable, traceable identifier** for each test case by:  
 
 - Accepting a **test method name** and an `object?[]` array.  
 - The array is typically generated via `ITestData.ToArgs()` or `ToParams(ArgsCode, PropsCode.TestCaseName)`.  
@@ -911,6 +911,109 @@ public static class DisplayNameFactory
 This mechanism ensures display names are consistent, deterministic, and aligned with the identity/equality foundation (`INamedTestCase`).
 
 ![DisplayName_Architect](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/Support/DisplayName_Architect.png)   
+
+---
+
+## **CollectionConverter**
+
+The **CollectionConverter** is the Core's lightweight transformation engine. Its role is to turn collections of `ITestData` into **framework-ready rows** or **custom output formats**, while remaining completely independent of any test framework.
+
+
+```csharp
+public static class CollectionConverter
+{
+    // Converts a collection of 'ITestData' into an enumeration of 
+    // parameter arrays (<c>object?[]</c>) suitable for direct consumption by 
+    // parameterized test runners (e.g., NUnit, xUnit, MSTest).
+    public static IEnumerable<object?[]> Convert<TTestData>(
+        this IEnumerable<TTestData> testDataCollection,
+        ArgsCode argsCode,
+        PropsCode propsCode)
+    where TTestData : notnull, ITestData
+    => testDataCollection.Convert(
+        testData => testData.ToParams(argsCode, propsCode));
+
+    /// Converts a collection of 'ITestData' into an enumeration of
+    /// parameter arrays using the default 'PropsCode.Expected' semantics.
+    public static IEnumerable<object?[]> Convert<TTestData>(
+        this IEnumerable<TTestData> testDataCollection,
+        ArgsCode argsCode)
+    where TTestData : notnull, ITestData
+    => testDataCollection.Convert(
+        testData => testData.ToParams(argsCode));
+
+    // Converts a collection of 'ITestData' into a sequence of custom row objects 
+    // using a caller-provided transformation function. This enables integration 
+    // with external systems such as reporting tools, visualizers, or databases.
+
+    public static IEnumerable<TRow> Convert<TTestData, TRow>(
+        this IEnumerable<TTestData> testDataCollection,
+        Func<TTestData, ArgsCode, string?, TRow> testDataConverter,
+        ArgsCode argsCode,
+        string? testMethodName)
+    where TTestData : notnull, ITestData
+    => testDataCollection.Convert(
+        testData => testDataConverter(
+            testData,
+            argsCode.Defined(nameof(argsCode)),
+            testMethodName));
+
+    // Core transformation routine used by all public 'CollectionConverter' methods. 
+    // This method performs semantic deduplication using identity and equality rules.
+    private static IEnumerable<TRow> Convert<TTestData, TRow>(
+        this IEnumerable<TTestData> testDataCollection,
+        Func<TTestData, TRow> testDataConverter)
+    where TTestData : notnull, ITestData
+    {
+        ArgumentNullException.ThrowIfNull(
+            testDataCollection,
+            nameof(testDataCollection));
+        ArgumentNullException.ThrowIfNull(
+            testDataConverter,
+            nameof(testDataConverter));
+
+        HashSet<INamedTestCase> testCases = [];
+
+        foreach (var testData in testDataCollection)
+        {
+            // Deduplicate based on INamedTestCase identity/equality semantics
+            if (testCases.Add(testData))
+            {
+                yield return testDataConverter(testData);
+            }
+        }
+    }
+}
+```
+
+---
+
+### **Key Architectural Responsibilities**
+
+- **Dual-Strategy Conversion**  
+  Supports two output pipelines:  
+  - **Param-array** (`object?[]`) for MSTest, NUnit, xUnit  
+  - **Custom row types** (`TRow`) for adapters, reporting, or external systems  
+  This allows the same TestData model to serve multiple consumers without modification.
+
+- **Semantic Deduplication**  
+  Uses a `HashSet<INamedTestCase>` to ensure each logical test case is emitted only once.  
+  Deduplication is based on **identity and equality semantics**, not object reference, ensuring predictable and meaningful test enumeration.
+
+- **Lazy Streaming**  
+  Rows are produced via `yield return`, enabling:  
+  - Minimal memory usage  
+  - Efficient handling of large datasets  
+  - Deferred execution until the framework enumerates the data source  
+
+- **Extension-Method Design**  
+  Implemented as extension methods on `IEnumerable<TTestData>`, providing a fluent, discoverable API without imposing inheritance or framework dependencies.
+
+### **Architectural Role**
+
+The CollectionConverter acts as the **narrow waist** of the DynamicTestData architecture:  
+a small, stable component that connects the rich TestData type system to a wide variety of consumers.  
+It enforces consistency, ensures uniqueness, and provides a flexible transformation layer while keeping the Core clean, predictable, and framework-agnostic.
 
 ---
 
