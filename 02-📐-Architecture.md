@@ -815,7 +815,7 @@ These template members form the stable extension points that concrete records im
 
 ---
 
-## **Self-Documenting Test Case Names**
+## Self-Documenting Test Case Names
 
 A central capability of *CsabaDu.DynamicTestData.Core* is its support for **self-documenting test case names**. Every test case carries a stable, human-readable identifier that expresses both the scenario definition and the specific data variant being executed. This transforms parameterized tests from opaque, index-based rows into clear, meaningful diagnostics that directly communicate test intent.
 
@@ -840,28 +840,6 @@ This name is the basis for:
 - reporting  
 
 The `NamedTestCase` base class seals `Equals`, `GetHashCode`, and `ToString` to ensure that all derived TestData types share the same identity semantics. Two test cases are considered equal if their `TestCaseName` values match, regardless of reference identity. This creates a predictable, stable identity model that works consistently across all specialization families and generic depths.
-
----
-
-### **Display Name Generation**
-
-Test frameworks often require a display name that combines the test method with the specific data instance.  
-The Core provides a dedicated formatting helper:
-
-- `GetDisplayName(string? testMethodName)`  
-- `CreateDisplayName(string? testMethodName, params object?[]? args)`
-
-These methods produce a display name in the form:
-
-```
-{TestMethodName}(testData: {TestCaseName})
-```
-
-This ensures that every test case appears in the test runner with a clear, descriptive label that reflects its semantic meaning.
-
-![DisplayName_Architect](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/Support/DisplayName_Architect.png)   
-
-The formatting logic is intentionally simple and deterministic. If either the method name or the test case name is missing or empty, the display name is not produced, preventing misleading or incomplete output.
 
 ---
 
@@ -915,6 +893,28 @@ Deduplication is predictable and stable because it is based solely on the semant
 
 ---
 
+### **Display Name Generation**
+
+Test frameworks often require a display name that combines the test method with the specific data instance.  
+The Core provides a dedicated formatting helper:
+
+- `GetDisplayName(string? testMethodName)`  
+- `CreateDisplayName(string? testMethodName, params object?[]? args)`
+
+These methods produce a display name in the form:
+
+```
+{TestMethodName}(testData: {TestCaseName})
+```
+
+This ensures that every test case appears in the test runner with a clear, descriptive label that reflects its semantic meaning.
+
+![DisplayName_Architect](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/Support/DisplayName_Architect.png)   
+
+The formatting logic is intentionally simple and deterministic. If either the method name or the test case name is missing or empty, the display name is not produced, preventing misleading or incomplete output.
+
+---
+
 ### **Benefits of the Naming Model**
 
 The self-documenting naming system provides several practical advantages:
@@ -932,7 +932,7 @@ They provide a stable identity model, expressive diagnostics, and a uniform nami
 
 ---
 
-## **`CollectionConverter` Static Class**
+## `CollectionConverter` Static Class
 
 The **CollectionConverter** is the Core's lightweight transformation engine. Its role is to turn collections of `ITestData` into **framework-ready rows** or **custom output formats**, while remaining completely independent of any test framework.
 
