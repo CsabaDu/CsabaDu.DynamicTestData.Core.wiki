@@ -950,7 +950,7 @@ public static class CollectionConverter
         ArgsCode argsCode,
         PropsCode propsCode)
     where TTestData : notnull, ITestData
-    => testDataCollection.Convert(
+    => testDataCollection.ConvertDistinct(
         testData => testData.ToParams(argsCode, propsCode));
 
     /// Converts a collection of 'ITestData' into an enumeration of
@@ -959,7 +959,7 @@ public static class CollectionConverter
         this IEnumerable<TTestData> testDataCollection,
         ArgsCode argsCode)
     where TTestData : notnull, ITestData
-    => testDataCollection.Convert(
+    => testDataCollection.ConvertDistinct(
         testData => testData.ToParams(argsCode));
 
     // Converts a collection of 'ITestData' into a sequence of custom row objects 
@@ -972,7 +972,7 @@ public static class CollectionConverter
         ArgsCode argsCode,
         string? testMethodName)
     where TTestData : notnull, ITestData
-    => testDataCollection.Convert(
+    => testDataCollection.ConvertDistinct(
         testData => testDataConverter(
             testData,
             argsCode.Defined(nameof(argsCode)),
@@ -980,7 +980,7 @@ public static class CollectionConverter
 
     // Core transformation routine used by all public 'CollectionConverter' methods. 
     // This method performs semantic deduplication using identity and equality rules.
-    private static IEnumerable<TRow> Convert<TTestData, TRow>(
+    private static IEnumerable<TRow> ConvertDistinct<TTestData, TRow>(
         this IEnumerable<TTestData> testDataCollection,
         Func<TTestData, TRow> testDataConverter)
     where TTestData : notnull, ITestData
