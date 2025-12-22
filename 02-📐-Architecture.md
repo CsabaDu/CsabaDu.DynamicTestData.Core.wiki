@@ -890,6 +890,66 @@ public abstract class NamedTestCase : INamedTestCase
 
 ### **Naming Across Specialization Families**
 
+Test case names are produced by the non‑generic `TestData` base class through its internal helper method `GetTestCaseName`. This method constructs the final `TestCaseName` by combining the scenario `Definition` with either a literal result or a typed expected value, depending on whether the instance implements `IExpected`.
+
+The naming logic follows a consistent pattern:
+
+- The scenario definition is always placed on the left side.  
+- The outcome (literal or typed) is placed on the right side.  
+- If the TestData instance implements `IExpected`, the specialization's `ResultPrefix` (such as *returns* or *throws*) is inserted automatically.  
+- If either the definition or the result is missing or empty, a meaningful substitute name is used to avoid producing incomplete or ambiguous identifiers.
+
+```csharp
+
+``
+
+---
+
+This produces names of the form:
+
+#### **General Scenario**  
+
+Uses a literal expectation (`string`) to describe the outcome.  
+- Example:  
+  `Foo does something => Bar behaves as expected`  
+
+```csharp
+
+``
+
+---
+
+#### **Returns Specialization**  
+
+Represents a successful outcome with a typed expected value.
+- Example:  
+  `Foo aggregates Bar => returns 42`
+
+```csharp
+
+``
+
+---
+
+#### **Throws Specialization**  
+
+Represents a failure outcome with a typed exception.
+- Example:  
+  `Invalid Foo and valid Bar => throws RuntimeTypeException`
+
+```csharp
+
+``
+
+---
+
+The concrete TestData types in the Specialization Layer supply the appropriate `ResultPrefix` and the typed `Expected` value, but the **construction of the final name is performed centrally** by the non‑generic `TestData` base class. This ensures that all TestData families—general, returns, and throws—share the same naming rules, formatting conventions, and fallback behavior.
+
+The result is a uniform, predictable naming model that scales across all generic depths and specialization types while maintaining a single, authoritative implementation for name generation.
+
+
+### **Naming Across Specialization Families**
+
 Each specialization family contributes its own naming conventions while still adhering to the same identity model.
 
 #### **General Scenario**
