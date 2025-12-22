@@ -15,7 +15,7 @@
 - [Strategy Enums](#Strategy-Enums)  
 - [Defensive Guard Methods for Enum Validation](#Defensive-Guard-Methods-for-Enum-Validation)
 - [Template Members](#Template-Members)  
-- [Self-Documenting Test Case Name](#Self-Documenting-Test-Case-Name)  
+- [Self-Documenting Test Case Names](#selfdocumenting-test-case-names)  
 - [Conclusion](#Conclusion)  
 
 ---
@@ -814,7 +814,7 @@ These template members form the stable extension points that concrete records im
 
 ---
 
-## **Self‑Documenting Test Case Name**
+## **Self‑Documenting Test Case Names**
 
 A central capability of *CsabaDu.DynamicTestData.Core* is its support for **self‑documenting test case names**. Every test case carries a stable, human‑readable identifier that expresses both the scenario definition and the specific data variant being executed. This transforms parameterized tests from opaque, index‑based rows into clear, meaningful diagnostics that directly communicate test intent.
 
