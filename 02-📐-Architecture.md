@@ -859,8 +859,6 @@ public abstract class NamedTestCase : INamedTestCase
     public bool Equals(INamedTestCase? other)
     => other?.TestCaseName == TestCaseName;
 
-    #endregion
-
     // 'Object' overrides
 
     public override sealed bool Equals(object? obj)
@@ -872,10 +870,8 @@ public abstract class NamedTestCase : INamedTestCase
     public override sealed string ToString()
     => TestCaseName;
 
-    #endregion
-
     // Static DisplayName creator method
-    
+
     public static string? CreateDisplayName(string? testMethodName, params object?[]? args)
     {
         if (string.IsNullOrEmpty(testMethodName)) return null;
