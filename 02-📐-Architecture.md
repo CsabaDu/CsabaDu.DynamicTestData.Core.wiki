@@ -846,6 +846,8 @@ namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
 public abstract class NamedTestCase : INamedTestCase
 {
+    // 'INamedTestCase' members
+
     public abstract string TestCaseName { get; }
 
     public bool ContainedBy(IEnumerable<INamedTestCase>? namedTestCases)
@@ -857,6 +859,10 @@ public abstract class NamedTestCase : INamedTestCase
     public bool Equals(INamedTestCase? other)
     => other?.TestCaseName == TestCaseName;
 
+    #endregion
+
+    // 'Object' overrides
+
     public override sealed bool Equals(object? obj)
     => Equals(obj as INamedTestCase);
 
@@ -866,6 +872,10 @@ public abstract class NamedTestCase : INamedTestCase
     public override sealed string ToString()
     => TestCaseName;
 
+    #endregion
+
+    // Static DisplayName creator method
+    
     public static string? CreateDisplayName(string? testMethodName, params object?[]? args)
     {
         if (string.IsNullOrEmpty(testMethodName)) return null;
