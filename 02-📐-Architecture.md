@@ -901,7 +901,7 @@ The naming logic follows a consistent pattern:
 
 ```csharp
 
-``
+```
 
 ---
 
@@ -915,7 +915,7 @@ Uses a literal expectation (`string`) to describe the outcome.
 
 ```csharp
 
-``
+```
 
 ---
 
@@ -927,7 +927,7 @@ Represents a successful outcome with a typed expected value.
 
 ```csharp
 
-``
+```
 
 ---
 
@@ -939,7 +939,7 @@ Represents a failure outcome with a typed exception.
 
 ```csharp
 
-``
+```
 
 ---
 
