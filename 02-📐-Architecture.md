@@ -16,6 +16,7 @@
 - [Defensive Guard Methods for Enum Validation](#Defensive-Guard-Methods-for-Enum-Validation)
 - [Template Members](#Template-Members)  
 - [Self-Documenting Test Case Names](#selfdocumenting-test-case-names)  
+- [CollectionConverter Static Class](#collectionconverter-static-class)  
 - [Conclusion](#Conclusion)  
 
 ---
@@ -931,7 +932,7 @@ They provide a stable identity model, expressive diagnostics, and a uniform nami
 
 ---
 
-## **CollectionConverter**
+## **`CollectionConverter` Static Class**
 
 The **CollectionConverter** is the Core's lightweight transformation engine. Its role is to turn collections of `ITestData` into **framework-ready rows** or **custom output formats**, while remaining completely independent of any test framework.
 
