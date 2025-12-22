@@ -940,6 +940,8 @@ Uses a literal expectation (`string`) to describe the outcome.
   `Foo does something => Bar behaves as expected`  
 
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
 public class TestData<T1>
 : TestData, ITestData<string>
 {
@@ -960,6 +962,8 @@ Represents a successful outcome with a typed expected value.
   `Foo aggregates Bar => returns 42`
 
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
 public abstract class TestDataReturns<TStruct>,
 : TestData, ITestData<TStruct>, IReturns
 where TStruct : struct
@@ -983,6 +987,8 @@ Represents a failure outcome with a typed exception.
   `Invalid Foo and valid Bar => throws RuntimeTypeException`
 
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
 public abstract class TestDataThrows<TException>,
 : TestData, ITestData<TException>, IThrows
 where TException : Exception
