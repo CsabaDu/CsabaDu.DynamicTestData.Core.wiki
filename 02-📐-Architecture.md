@@ -814,103 +814,114 @@ These template members form the stable extension points that concrete records im
 
 ---
 
-## Self-Documenting Test Case Names
+# **Self‑Documenting Test Case Name**
 
-### Interface Structure
+A central capability of *CsabaDu.DynamicTestData.Core* is its support for **self‑documenting test case names**. Every test case carries a stable, human‑readable identifier that expresses both the scenario definition and the specific data variant being executed. This transforms parameterized tests from opaque, index‑based rows into clear, meaningful diagnostics that directly communicate test intent.
+
+This naming system is not an optional feature layered on top of the model. It is a foundational property of the TestData architecture, implemented at the lowest level through the `INamedTestCase` contract and the `NamedTestCase` base class.
 
 ![CsabaDu_DynamicTestData_TestData_Foundational](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Foundational.svg)  
 
-**Core contract**: `INamedTestCase` extends `IEquatable<INamedTestCase>` and is extended by `ITestData`.  
-**Responsibilities**:
-- Provide a stable, human-readable display name for each test case.  
-- Define equality semantics so semantically identical test cases are comparable and deduplicable.  
-**Architectural role**: This identity foundation underpins traceability, deterministic discovery, and meaningful diagnostics across frameworks.
+---
 
-```csharp
-public abstract record TestData(string Definition)
-: ITestData
-{
-    // Initialized in the derived specialized records.
-    public abstract string TestCaseName { get; }
+## **Identity Through Naming**
 
-    // Determines whether the current instance is contained 
-    // within the specified collection of named test cases.
-    public bool ContainedBy(IEnumerable<INamedTestCase>? namedTestCases)
-    => namedTestCases?.Any(Equals) == true;
+Each TestData instance exposes a single authoritative identifier:
 
-    // IEquatable<INamedTestCase>.Equals
-    public bool Equals(INamedTestCase? other)
-    => other?.TestCaseName == TestCaseName;
+- `TestCaseName` — an immutable, semantically meaningful name describing the test case.
 
-    public override int GetHashCode()
-    => TestCaseName.GetHashCode();
+This name is the basis for:
 
-    // (Other members here)
-}
+- equality  
+- hashing  
+- display formatting  
+- deduplication  
+- reporting  
+
+The `NamedTestCase` base class seals `Equals`, `GetHashCode`, and `ToString` to ensure that all derived TestData types share the same identity semantics. Two test cases are considered equal if their `TestCaseName` values match, regardless of reference identity. This creates a predictable, stable identity model that works consistently across all specialization families and generic depths.
+
+---
+
+## **Display Name Generation**
+
+Test frameworks often require a display name that combines the test method with the specific data instance.  
+The Core provides a dedicated formatting helper:
+
+- `GetDisplayName(string? testMethodName)`  
+- `CreateDisplayName(string? testMethodName, params object?[]? args)`
+
+These methods produce a display name in the form:
+
+```
+{TestMethodName}(testData: {TestCaseName})
 ```
 
----
-
-### Human-Readable Descriptive TestCase Names
-Test case names are generated to be concise and expressive. Each name combines the test method with a scenario description and an expectation clause, making failures immediately understandable without inspecting payloads or test code.
-
----
-
-### Traceable Intrinsic Naming Logic
-Naming follows a consistent pattern that appends an expectation clause to the scenario description. Typical expectation clauses include:
-- `['Definition' property value] => [descriptive expectation text]` for general positive result expectations  
-  **Example:** `Foo does something => Bar behaves as expected`  
-- `['Definition' property value] => returns [string representation of a non-nullable value]` for return-value assertions  
-  **Example:** `Foo aggregates Bar => returns 42`  
-- `['Definition' property value] => throws [exception runtime type name]` for exception expectations  
-  **Example:** `Invalid Foo and valid Bar => throws RuntimeTypeException`  
-
-This intrinsic naming convention ensures that the display name itself communicates the test's intent and expected outcome.
-
----
-
-### Display Name Creation Support
-
-The Core package provides a **centralized mechanism** for display name creation through the `DisplayNameFactory.CreateDisplayName` method. This method unifies formatting rules by combining the test method name with the canonical test case name (from `INamedTestCase`). By centralizing this logic, the Core ensures that display names remain **consistent, stable, and predictable** across all DTOs, framework adapters, and consumers, supporting self-documenting test cases and deterministic discovery.
-
----
-
-#### Display Name Generation  
-
-The `CreateDisplayName` method produces a **human-readable, traceable identifier** for each test case by:  
-
-- Accepting a **test method name** and an `object?[]` array.  
-- The array is typically generated via `ITestData.ToArgs()` or `ToParams(ArgsCode, PropsCode.TestCaseName)`.  
-- Behavior depends on `ArgsCode`:  
-  - **Instance** → The array contains the `ITestData` record itself.  
-    - `ToString()` returns the `TestCaseName`, which is used in the display name.  
-  - **Properties** → The array contains property values.  
-    - With `PropsCode.TestCaseName` (default), the first item is the `TestCaseName`.  
-    - The test case name can also be added separately as a `string`.  
-
-The method then **combines the test method name with the extracted test case name**, yielding a descriptive identifier that makes parameterized test output immediately actionable.  
-
-```csharp
-namespace CsabaDu.DynamicTestData.Core.TestDataTypes.Factories;
-
-public static class DisplayNameFactory
-{
-        if (string.IsNullOrEmpty(testMethodName)) return null;
-
-        var testCaseName = args?.FirstOrDefault();
-        var argToString = testCaseName?.ToString();
-
-        if (string.IsNullOrEmpty(argToString)) return null;
-
-        return $"{testMethodName}(testData: {testCaseName})";
-}
-```
-
----
-
-This mechanism ensures display names are consistent, deterministic, and aligned with the identity/equality foundation (`INamedTestCase`).
+This ensures that every test case appears in the test runner with a clear, descriptive label that reflects its semantic meaning.
 
 ![DisplayName_Architect](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/Support/DisplayName_Architect.png)   
+
+The formatting logic is intentionally simple and deterministic. If either the method name or the test case name is missing or empty, the display name is not produced, preventing misleading or incomplete output.
+
+---
+
+## **Naming Across Specialization Families**
+
+Each specialization family contributes its own naming conventions while still adhering to the same identity model.
+
+### **General Scenario**
+Uses a literal expectation (`string`) to describe the outcome.
+
+Example:  
+`Foo does something => Bar behaves as expected`
+
+### **Returns Specialization**
+Represents a successful outcome with a typed expected value.
+
+Example:  
+`Foo aggregates Bar => returns 42`
+
+### **Throws Specialization**
+Represents a failure outcome with a typed exception.
+
+Example:  
+`Invalid Foo and valid Bar => throws RuntimeTypeException`
+
+These names are generated by the concrete TestData types in the Specialization Layer, but they all flow through the same identity and display‑name infrastructure provided by `NamedTestCase`.
+
+---
+
+## **Semantic Deduplication**
+
+Because equality is defined by `TestCaseName`, the Core can perform **semantic deduplication**.  
+The `CollectionConverter` uses this to ensure that only unique test cases are emitted, even if the input collection contains duplicates.
+
+This is particularly valuable when:
+
+- generating large combinatorial datasets  
+- merging multiple TestData sources  
+- layering adapters or decorators  
+- constructing dynamic test suites  
+
+Deduplication is predictable and stable because it is based solely on the semantic meaning of the test case, not on object identity or runtime state.
+
+---
+
+## **Benefits of the Naming Model**
+
+The self‑documenting naming system provides several practical advantages:
+
+- **Clarity during test execution** — failures immediately reveal which scenario and data variant were involved.  
+- **Traceability** — names map directly to the TestData definitions in code.  
+- **Consistency** — all TestData types, regardless of specialization or depth, follow the same naming rules.  
+- **Framework neutrality** — display names integrate cleanly with xUnit, NUnit, MSTest, and custom adapters.  
+- **Predictable identity** — equality and hashing behave consistently across the entire TestData ecosystem.
+
+---
+
+## **Summary**
+
+Self‑documenting test case names are a core architectural feature of *CsabaDu.DynamicTestData.Core*.  
+They provide a stable identity model, expressive diagnostics, and a uniform naming strategy across all TestData families. By embedding naming and identity directly into the foundational layer, the framework ensures that every test case is both uniquely identifiable and immediately understandable.
 
 ---
 
