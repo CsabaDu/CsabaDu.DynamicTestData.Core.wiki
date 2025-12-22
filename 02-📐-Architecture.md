@@ -902,6 +902,14 @@ This is particularly valuable when:
 - layering adapters or decorators  
 - constructing dynamic test suites  
 
+Semantic deduplication is also important in asynchronous test discovery and execution environments, such as xUnit v3, where test cases may be enumerated, transformed, or materialized concurrently. In these scenarios, relying on object identity or reference equality is unreliable. By basing equality solely on the semantic meaning of the test case, the framework guarantees that duplicates are eliminated deterministically, regardless of how or when the underlying objects were created.  
+
+This ensures:  
+- stable test discovery  
+- consistent reporting  
+- predictable behavior under concurrency  
+- correct grouping and aggregation of test results  
+
 Deduplication is predictable and stable because it is based solely on the semantic meaning of the test case, not on object identity or runtime state.
 
 ---
