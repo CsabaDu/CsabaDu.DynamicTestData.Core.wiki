@@ -1169,9 +1169,7 @@ public static class CollectionConverter
 
 ### **Architectural Role**
 
-The CollectionConverter acts as the **narrow waist** of the DynamicTestData architecture:  
-a small, stable component that connects the rich TestData type system to a wide variety of consumers.  
-It enforces consistency, ensures uniqueness, and provides a flexible transformation layer while keeping the Core clean, predictable, and framework-agnostic.
+The CollectionConverter acts as the **narrow waist** of the DynamicTestData architecture: a small, stable component that connects the rich TestData type system to a wide variety of consumers. It enforces consistency, ensures uniqueness, and provides a flexible transformation layer while keeping the Core clean, predictable, and framework-agnostic.
 
 ---
 
