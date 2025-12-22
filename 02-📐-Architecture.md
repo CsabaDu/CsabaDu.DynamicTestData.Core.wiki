@@ -15,7 +15,7 @@
 - [Strategy Enums](#Strategy-Enums)  
 - [Defensive Guard Methods for Enum Validation](#Defensive-Guard-Methods-for-Enum-Validation)
 - [Template Members](#Template-Members)  
-- [Self-Documenting Test Case Names](#Self-Documenting-Test-Case-Names)  
+- [Self-Documenting Test Case Name](#Self-Documenting-Test-Case-Name)  
 - [Conclusion](#Conclusion)  
 
 ---
