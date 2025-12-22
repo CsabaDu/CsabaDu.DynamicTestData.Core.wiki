@@ -841,6 +841,45 @@ This name is the basis for:
 
 The `NamedTestCase` base class seals `Equals`, `GetHashCode`, and `ToString` to ensure that all derived TestData types share the same identity semantics. Two test cases are considered equal if their `TestCaseName` values match, regardless of reference identity. This creates a predictable, stable identity model that works consistently across all specialization families and generic depths.
 
+```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
+
+public abstract class NamedTestCase : INamedTestCase
+{
+    public abstract string TestCaseName { get; }
+
+    public bool ContainedBy(IEnumerable<INamedTestCase>? namedTestCases)
+    => namedTestCases?.Any(Equals) == true;
+
+    public string? GetDisplayName(string? testMethodName)
+    => CreateDisplayName(testMethodName, TestCaseName);
+
+    public bool Equals(INamedTestCase? other)
+    => other?.TestCaseName == TestCaseName;
+
+    public override sealed bool Equals(object? obj)
+    => Equals(obj as INamedTestCase);
+
+    public override sealed int GetHashCode()
+    => TestCaseName.GetHashCode();
+
+    public override sealed string ToString()
+    => TestCaseName;
+
+    public static string? CreateDisplayName(string? testMethodName, params object?[]? args)
+    {
+        if (string.IsNullOrEmpty(testMethodName)) return null;
+
+        var testCaseName = args?.FirstOrDefault();
+        var argToString = testCaseName?.ToString();
+
+        if (string.IsNullOrEmpty(argToString)) return null;
+
+        return $"{testMethodName}(testData: {testCaseName})";
+    }
+}
+```
+
 ---
 
 ### **Naming Across Specialization Families**
