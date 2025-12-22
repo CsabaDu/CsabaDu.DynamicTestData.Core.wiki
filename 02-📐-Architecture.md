@@ -893,14 +893,41 @@ public abstract class NamedTestCase : INamedTestCase
 Test case names are produced by the non‑generic `TestData` base class through its internal helper method `GetTestCaseName`. This method constructs the final `TestCaseName` by combining the scenario `Definition` with either a literal result or a typed expected value, depending on whether the instance implements `IExpected`.
 
 The naming logic follows a consistent pattern:
-
 - The scenario definition is always placed on the left side.  
 - The outcome (literal or typed) is placed on the right side.  
 - If the TestData instance implements `IExpected`, the specialization's `ResultPrefix` (such as *returns* or *throws*) is inserted automatically.  
 - If either the definition or the result is missing or empty, a meaningful substitute name is used to avoid producing incomplete or ambiguous identifiers.
 
 ```csharp
+namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
+public abstract class TestData(string definition)
+: NamedTestCase, ITestData
+{
+    protected string GetTestCaseName(string? result)
+    {
+        string substitute = nameof(Definition);
+        string definition = validated(Definition);
+
+        var expected = this as IExpected;
+        bool isExpected = expected is not null;
+
+        substitute = isExpected ? nameof(expected) : nameof(result);
+        result = validated(result);
+
+        return isExpected ?
+            $"{definition} => {expected!.ResultPrefix} {result}"
+            : $"{definition} => {result}";
+
+        // Local function
+        string validated(string? value)
+        => string.IsNullOrEmpty(value) ?
+            substitute
+            : value;
+    }
+
+    // Other members here
+}
 ```
 
 ---
@@ -908,36 +935,63 @@ The naming logic follows a consistent pattern:
 This produces names of the form:
 
 #### **General Scenario**  
-
 Uses a literal expectation (`string`) to describe the outcome.  
 - Example:  
   `Foo does something => Bar behaves as expected`  
 
 ```csharp
+public class TestData<T1>
+: TestData, ITestData<string>
+{
+    public string Expected { get; init; }
 
+    public override sealed string TestCaseName
+    => GetTestCaseName(Expected);
+
+    // Other members here
+}
 ```
 
 ---
 
 #### **Returns Specialization**  
-
 Represents a successful outcome with a typed expected value.
 - Example:  
   `Foo aggregates Bar => returns 42`
 
 ```csharp
+public abstract class TestDataReturns<TStruct>,
+: TestData, ITestData<TStruct>, IReturns
+where TStruct : struct
+{
+    public string ResultPrefix => "returns";
 
+    public TStruct Expected { get; init; }
+
+    public override sealed string TestCaseName
+    => GetTestCaseName(Expected.ToString())
+}
 ```
 
 ---
 
 #### **Throws Specialization**  
-
 Represents a failure outcome with a typed exception.
 - Example:  
   `Invalid Foo and valid Bar => throws RuntimeTypeException`
 
 ```csharp
+public abstract class TestDataThrows<TException>,
+: TestData, ITestData<TException>, IThrows
+where TException : Exception
+{
+    public string ResultPrefix => "throws";
+
+    public TException Expected { get; init; }
+
+    public override sealed string TestCaseName
+    => GetTestCaseName(Expected.GetType().Name);
+}
 
 ```
 
