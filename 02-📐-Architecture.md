@@ -964,12 +964,14 @@ public abstract class TestDataReturns<TStruct>,
 : TestData, ITestData<TStruct>, IReturns
 where TStruct : struct
 {
-    public string ResultPrefix => "returns";
-
     public TStruct Expected { get; init; }
 
     public override sealed string TestCaseName
     => GetTestCaseName(Expected.ToString())
+
+    public string ResultPrefix => "returns";
+
+    // Other members here
 }
 ```
 
@@ -985,12 +987,14 @@ public abstract class TestDataThrows<TException>,
 : TestData, ITestData<TException>, IThrows
 where TException : Exception
 {
-    public string ResultPrefix => "throws";
-
     public TException Expected { get; init; }
 
     public override sealed string TestCaseName
     => GetTestCaseName(Expected.GetType().Name);
+
+    public string ResultPrefix => "throws";
+
+    // Other members here
 }
 
 ```
