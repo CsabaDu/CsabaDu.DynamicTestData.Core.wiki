@@ -34,7 +34,7 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
 
 - **Intent Signaling** - Interfaces explicitly indicate whether a test expects a return value, an exception, or a standard assertion, enabling adapters and runners to route handling appropriately.
 
-- **Type Safety** - Generic interfaces and concrete records enforce compile-time validation of payloads and expected outcomes.
+- **Type Safety** - Generic interfaces and concrete immutable classes enforce compile-time validation of payloads and expected outcomes.
 
 - **Traceability** - Built-in display name generation ties a test method and its data variant to a descriptive label that appears in test output.
 
@@ -80,7 +80,7 @@ The Core package is organized to separate contracts, concrete types, and support
   The `ITestData` interfaces, and contracts for identity, equality, and intent signaling.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes**  
-  The concrete hierarchical `TestData` DTO record types.  
+  The concrete hierarchical `TestData` DTO types.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Converters**  
   Static converters of `TestData` and its collections.  
@@ -130,10 +130,10 @@ The TestData DTOs are organized into four conceptual layers that separate respon
 
 ### Depth
 **Role**: Progressive vertical specialization through generic type parameters.  
-**Structure**: A family of concrete records that scale from single-parameter to nine-parameter variants, including specialized branches for return-value and exception expectations:   
-- `TestData<T1, ..., T9>` - general purpose test data records  
-- `TestDataReturns<TStruct, T1, ..., T9>` - return-value focused records  
-- `TestDataThrows<TException, T1, ..., T9>` - exception-focused records
+**Structure**: A family of concrete immutable classes that scale from single-parameter to nine-parameter variants, including specialized branches for return-value and exception expectations:   
+- `TestData<T1, ..., T9>` - general purpose test data types  
+- `TestDataReturns<TStruct, T1, ..., T9>` - return-value focused types  
+- `TestDataThrows<TException, T1, ..., T9>` - exception-focused types
 
 ![CsabaDu_DynamicTestData_TestData_Depth](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
 
@@ -155,7 +155,7 @@ The specialized test data types can be accessed through the `IExpected` interfac
 ![CsabaDu_DynamicTestData_TestData_Choice](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Choice.svg)  
 
 ---
-This architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test record can be accessed either through**:  
+This architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test data object can be accessed either through**:  
   - The `INamedTestCase` base interface for **identity or equality handling**, or  
   - The non-generic `ITestData` core interface for **reflection or dynamic handling**, or  
   - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
@@ -170,14 +170,14 @@ The **TestData system** is organized into two conceptual layers: the **general s
 ---
 
 ### General Scenario  
-The **general scenario hierarchy** defines test data records for general-purpose cases. Here, `TResult` is fixed as `string`, representing a **literal expectation of positive behavior** (e.g., descriptive labels or identifiers). Contract (`ITestData<string>`) and concrete records (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string. This design ensures **type safety**, **immutability**, and **extensibility**, while keeping test cases explicit and human-readable.  
+The **general scenario hierarchy** defines test data types for general-purpose cases. Here, `TResult` is fixed as `string`, representing a **literal expectation of positive behavior** (e.g., descriptive labels or identifiers). Contract (`ITestData<string>`) and concrete types (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string. This design ensures **type safety**, **immutability**, and **extensibility**, while keeping test cases explicit and human-readable.  
 
 ![CsabaDu_DynamicTestData_TestData_GeneralScenario](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_GeneralScenario.svg)  
 
 ---
 
 ### Specialization  
-The **specialization hierarchy** runs in parallel to the general scenario, explicitly distinguishing between **success** (`Returns`) and **failure** (`Throws`). Success scenarios are constrained to value types (`struct`), while failure scenarios are constrained to exception types (`Exception`). Contracts (`ITestData<TStruct>`, `ITestData<TException>`) extend `IExpected`, and abstract records (`TestDataReturns<TStruct>`, `TestDataThrows<TException>`) enforce fixed outcome prefixes (`"returns"` / `"throws"`) with immutable implementations. Concrete records (`TestDataReturns<TStruct, T1..T9>`, `TestDataThrows<TException, T1..T9>`) scale these abstractions to support up to nine arguments, ensuring **type safety**, **structural symmetry**, and **self-documenting specifications**.  
+The **specialization hierarchy** runs in parallel to the general scenario, explicitly distinguishing between **success** (`Returns`) and **failure** (`Throws`). Success scenarios are constrained to value types (`struct`), while failure scenarios are constrained to exception types (`Exception`). Contracts (`ITestData<TStruct>`, `ITestData<TException>`) extend `IExpected`, and abstract classes (`TestDataReturns<TStruct>`, `TestDataThrows<TException>`) enforce fixed outcome prefixes (`"returns"` / `"throws"`) with immutable implementations. Concrete immutable classes (`TestDataReturns<TStruct, T1..T9>`, `TestDataThrows<TException, T1..T9>`) scale these abstractions to support up to nine arguments, ensuring **type safety**, **structural symmetry**, and **self-documenting specifications**.  
 
 ![CsabaDu_DynamicTestData_TestData_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Specialization.svg)  
 
@@ -185,11 +185,11 @@ The **specialization hierarchy** runs in parallel to the general scenario, expli
 
 ### TestData Depths Comparison  
 
-| Depth            | Purpose                                    | `TResult` Type | Contracts / Records                                | Outcome Prefix | Notes                                                                 |
+| Depth            | Purpose                                    | `TResult` Type | Contracts / Concrete Types                                | Outcome Prefix | Notes                                                                 |
 |------------------|--------------------------------------------|----------------|---------------------------------------------------|----------------|----------------------------------------------------------------------|
 | **General**      | Literal expectation of positive behavior   | `string`       | `ITestData<string>` → `TestData<T1..T9>`  | *(none)*       | Used for descriptive labels or identifiers; human-readable outcomes. |
-| **Returns**      | Success scenarios (value outcomes)         | `struct`       | `ITestData<TStruct>` → `TestDataReturns<TStruct, T1..T9>` | `"returns"`    | Constrained to value types; immutable records; type-safe success.    |
-| **Throws**       | Failure scenarios (exception outcomes)     | `Exception`    | `ITestData<TException>` → `TestDataThrows<TException, T1..T9>` | `"throws"`     | Constrained to exception types; immutable records; type-safe failure.|
+| **Returns**      | Success scenarios (value outcomes)         | `struct`       | `ITestData<TStruct>` → `TestDataReturns<TStruct, T1..T9>` | `"returns"`    | Constrained to value types; immutable classes; type-safe success.    |
+| **Throws**       | Failure scenarios (exception outcomes)     | `Exception`    | `ITestData<TException>` → `TestDataThrows<TException, T1..T9>` | `"throws"`     | Constrained to exception types; immutable classes; type-safe failure.|
 
 ---
 
@@ -200,7 +200,7 @@ The **General**, **Returns**, and **Throws** hierarchies are **parallel depths**
 ### Constraints
 - Success scenarios must use **structs** (non-nullable value types).  
 - Failure scenarios must use **exceptions**.  
-- Abstract records require **concrete implementations**.  
+- Abstract classes require **concrete implementations**.  
 - Immutability **prevents runtime modification** of expectations.  
 
 ---
@@ -215,9 +215,9 @@ The **General**, **Returns**, and **Throws** hierarchies are **parallel depths**
 
 - **`IExpected`** → Base contract with `ResultPrefix` ("returns"/"throws") and `GetExpected()`.  
 - **`ITestData<TResult>`** → Common generic contract exposing strongly-typed `Expected`.  
-  - `TestData<...>` - general purpose test data records: constrained to `string`.  
-  - `TestDataReturns<TStruct, ...>` - return-value focused records: constrained to value types (`struct`).  
-  - `TestDataThrows<TException, ...>` - exception-focused records: constrained to `Exception` types.  
+  - `TestData<...>` - general purpose test data types: constrained to `string`.  
+  - `TestDataReturns<TStruct, ...>` - return-value focused types: constrained to value types (`struct`).  
+  - `TestDataThrows<TException, ...>` - exception-focused types: constrained to `Exception` types.  
 - **`IReturns`** → Success scenario contract.  
 - **`IThrows`** → Failure scenario contract.  
 
@@ -247,19 +247,19 @@ where TResult : notnull
 
 ---
 
-#### Abstract Specialized Records
+#### Abstract Specialized Classes
 
-- **`TestDataReturns<TStruct>`** → Immutable record for success scenarios, constrained to value types, always `"returns"`.  
-- **`TestDataThrows<TException>`** → Immutable record for failure scenarios, constrained to exception types, always `"throws"`.  
-- Both provide `Definition` + `ResultPrefix` + `Expected` and implement `GetExpected()` for polymorphic handling.  
+- **`TestDataReturns<TStruct>`** → Immutable class for success scenarios, constrained to value types, always `"returns"`.  
+- **`TestDataThrows<TException>`** → Immutable class for failure scenarios, constrained to exception types, always `"throws"`.  
+- Both provide `definition` + `ResultPrefix` + `Expected` and implement `GetExpected()` for polymorphic handling.  
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
-public abstract record TestDataReturns<TStruct>(
-    string Definition,
+public abstract class TestDataReturns<TStruct>(
+    string definition,
     TStruct Expected)
-: TestData(Definition), ITestData<TStruct>
+: TestData(definition), ITestData<TStruct>
 where TStruct : struct
 {
     public string ResultPrefix
@@ -271,10 +271,10 @@ where TStruct : struct
     // (Other members here)
 }
 
-public abstract record TestDataThrows<TException>(
-    string Definition,
+public abstract class TestDataThrows<TException>(
+    string definition,
     TException Expected)
-: TestData(Definition), ITestData<TException>
+: TestData(definition), ITestData<TException>
 where TException : Exception
 {
     public string ResultPrefix
@@ -290,10 +290,10 @@ where TException : Exception
 ---
 
 ### Design Patterns
-- **Parallel Hierarchy** → Symmetry between `Returns` and `Throws` contracts and records (including general scenario types).  
+- **Parallel Hierarchy** → Symmetry between `Returns` and `Throws` contracts and classes (including general scenario types).  
 - **Marker Interfaces** → Enable runtime discrimination of scenario categories.  
 - **Covariance** → `out` parameters allow flexible assignment across hierarchies.  
-- **Immutable Records** → Guarantee value-based equality, immutability, and safe reuse.  
+- **Immutable Classes** → Guarantee value-based equality, immutability, and safe reuse.  
 
 ---
 
@@ -301,18 +301,18 @@ where TException : Exception
 - **Clarity** → Explicit success vs. failure intent.  
 - **Type Safety** → Compile-time enforcement of return/exception types.  
 - **Consistency** → Uniform structure across all test data.  
-- **Extensibility** → Easy to add new specialized records.  
+- **Extensibility** → Easy to add new specialized classes.  
 - **Readable Tests** → Reports automatically generate different human readable test names for each test scenario.  
 
 ---
 
-The specialization system creates a **robust, symmetrical hierarchy** for success and failure scenarios. By combining marker interfaces, covariance, and immutable records, it ensures test data is **type-safe, self-documenting, and framework-agnostic**.
+The specialization system creates a **robust, symmetrical hierarchy** for success and failure scenarios. By combining marker interfaces, covariance, and immutable types, it ensures test data is **type-safe, self-documenting, and framework-agnostic**.
 
 ---
 
 ## `TestDataFactory` Static Class  
 
-**TestDataFactory** is the centralized creation point for all test data records within the Core module. This static utility class provides a unified, type-safe API for constructing the hierarchical DTOs defined in the four-layered architecture, ensuring consistent instantiation patterns, immutability, and architectural compliance.  
+**TestDataFactory** is the centralized creation point for all test data types within the Core module. This static utility class provides a unified, type-safe API for constructing the hierarchical DTOs defined in the four-layered architecture, ensuring consistent instantiation patterns, immutability, and architectural compliance.  
 
 ---
 
@@ -396,7 +396,7 @@ public static class TestDataFactory
 ---
 
 #### Thread Safety Through Immutability  
-All factory-created records are immutable (C# record types), ensuring:  
+All factory-created types are immutable objects, ensuring:  
 - Safe reuse across test runs  
 - No race conditions in concurrent execution  
 - Stateless, thread-safe creation without synchronization overhead  
@@ -405,11 +405,11 @@ All factory-created records are immutable (C# record types), ensuring:
 
 ### Architectural Benefits  
 - **Uniform Parameter Sequence** - `(definition, expected, arg1..arg9)` across all depths  
-- **Consistency Enforcement** - All records conform to interface layering and marker contracts  
+- **Consistency Enforcement** - All types conform to interface layering and marker contracts  
 - **Type Safety** - Compile-time constraints for return and exception types  
 - **Framework Readiness** - Predictable structure for adapter consumption  
 - **Single Evolution Point** - Centralized logic for future extensions  
-- **Thread Safety** - Immutable records and stateless methods support safe concurrency  
+- **Thread Safety** - Immutable classes and stateless methods support safe concurrency  
 
 ---
 
@@ -481,7 +481,7 @@ public enum PropsCode
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
-public abstract record TestData(string Definition) : ITestData
+public abstract class TestData(string definition) : ITestData
 {
     public object?[] ToParams(
         ArgsCode argsCode,
@@ -656,7 +656,7 @@ public abstract class NamedTestCase : INamedTestCase
 
 ### **Naming Across Specialization Families**
 
-Test case names are produced by the non‑generic `TestData` base class through its internal helper method `GetTestCaseName`. This method constructs the final `TestCaseName` by combining the scenario `Definition` with either a literal result or a typed expected value, depending on whether the instance implements `IExpected`.
+Test case names are produced by the non‑generic `TestData` base class through its internal helper method `GetTestCaseName`. This method constructs the final `TestCaseName` by combining the scenario `definition` with either a literal result or a typed expected value, depending on whether the instance implements `IExpected`.
 
 The naming logic follows a consistent pattern:
 - The scenario definition is always placed on the left side.  
@@ -756,21 +756,21 @@ The Core package defines template members that concrete types implement to provi
 
 ### `string INamedTestCase.TestCaseName`
 
-`TestCaseName` is an **abstract template property** that defines the **canonical naming contract** for all `TestData` records. It ensures that every `TestData` type produces a **uniform, traceable test case name**.  
+`TestCaseName` is an **abstract template property** that defines the **canonical naming contract** for all `TestData` types. It ensures that every `TestData` type produces a **uniform, traceable test case name**.  
 
 This formatting is supported by the protected `GetTestCaseName` helper method:
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
-public abstract record TestData(string Definition) : ITestData
+public abstract class TestData(string definition) : ITestData
 {
     public abstract string TestCaseName { get; }
 
     protected string GetTestCaseName(string? result)
     {
-        var substitute = nameof(Definition);
-        var definition = validated(Definition);
+        var substitute = nameof(definition);
+        var definition = validated(definition);
 
         var expected = this as IExpected;
         var isExpected = expected is not null;
@@ -795,16 +795,16 @@ public abstract record TestData(string Definition) : ITestData
 
 ---
 
-Implementations of `TestCaseName` centralize this `Definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self-documenting test case system used by `CreateDisplayNameDisplayName(string?, object?[])` and framework adapters.  
+Implementations of `TestCaseName` centralize this `definition => result` logic, guaranteeing **consistent naming across all `TestData` types**, and supporting the self-documenting test case system used by `CreateDisplayNameDisplayName(string?, object?[])` and framework adapters.  
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
-public record TestData<T1>(
-    string Definition,
+public class TestData<T1>(
+    string definition,
     string Expected,
     T1? Arg1)
-: TestData(Definition), ITestData<string>
+: TestData(definition), ITestData<string>
 {
     public override sealed string TestCaseName
     => GetTestCaseName(Expected);
@@ -812,10 +812,10 @@ public record TestData<T1>(
     // (Other members here)
 }
 
-public abstract record TestDataReturns<TStruct>(
-    string Definition,
+public abstract class TestDataReturns<TStruct>(
+    string definition,
     TStruct Expected)
-: TestData(Definition), ITestData<TStruct>
+: TestData(definition), ITestData<TStruct>
 where TStruct : struct
 {
     public override sealed string TestCaseName
@@ -824,10 +824,10 @@ where TStruct : struct
     // (Other members here)
 }
 
-public abstract record TestDataThrows<TException>(
-    string Definition,
+public abstract class TestDataThrows<TException>(
+    string definition,
     TException Expected)
-: TestData(Definition), ITestData<TException>
+: TestData(definition), ITestData<TException>
 where TException : Exception
 {
     public override sealed string TestCaseName
@@ -846,7 +846,7 @@ This ensures consistent handling across framework adapters and supports both **i
 
 - **Conversion Modes**  
   - **`Instance` mode (`ArgsCode.Instance`)**  
-    - Returns a new array containing the record instance itself as the only argument.  
+    - Returns a new array containing the `ITestData` instance itself as the only argument.  
       **Direct answer:** The base implementation returns `[this]`.  
   - **`Properties` mode (`ArgsCode.Properties`)**  
     - Returns a new array containing the base property representation.  
@@ -856,12 +856,12 @@ This ensures consistent handling across framework adapters and supports both **i
   - **`Instance` mode** → returns the original  `baseArgs` array unchanged (since the instance array is complete).  
   - **`Properties` mode** → appends the `newArg` argument to `baseArgs`  to build the property-based argument list.    
 
-This design ensures derived `TestData` records can consistently and predictably extend argument arrays without duplicating branching logic.  
+This design ensures derived `TestData` types can consistently and predictably extend argument arrays without duplicating branching logic.  
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
-public abstract record TestData(string Definition) : ITestData
+public abstract class TestData(string definition) : ITestData
 {
     public virtual object?[] ToArgs(ArgsCode argsCode)
     => argsCode switch
@@ -885,8 +885,8 @@ public abstract record TestData(string Definition) : ITestData
 
 ---
 
-- **Usage in derived records**
-  - **Consistent expansion:** All overrides of `ToArgs(ArgsCode)` in generic derived `TestData` records should call `Extend<T>` to add mode-dependent arguments.  
+- **Usage in derived types**
+  - **Consistent expansion:** All overrides of `ToArgs(ArgsCode)` in generic derived `TestData` objects should call `Extend<T>` to add mode-dependent arguments.  
   - **Instance mode:** Return the instance array; no further extension is applied.  
   - **Properties mode:** Accumulate property values via successive `Extend<T>` calls to form the full property-based argument array.
 
@@ -896,18 +896,25 @@ public abstract record TestData(string Definition) : ITestData
 namespace CsabaDu.DynamicTestData.Core.TestDataTypes;
 
 #region TestData<...>
-public record TestData<T1>(string Definition, string Expected, T1? Arg1)
-: TestData(Definition), ITestData<string>
+public class TestData<T1>(string definition, string expected, T1? arg1)
+: TestData(definition), ITestData<string>
 {
+    // 'Expected' property is not contained by the test data row
+    // when the general 'TestData<>' type is used
+    string Expected { get; init; } = expected;
+    T1? Arg1 = arg1;
+
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Arg1, argsCode);
 
     // (Other members here)
 }
 
-public record TestData<T1, T2>(string Definition, string Expected, T1? Arg1, T2? Arg2)
-: TestData<T1>(Definition, Expected, Arg1), ITestData<string>
+public class TestData<T1, T2>(string definition, string expected, T1? arg1, T2? arg2)
+: TestData<T1>(definition, expected, arg1), ITestData<string>
 {
+    T2? Arg2 = arg2;
+
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Arg2, argsCode);
 }
@@ -916,28 +923,34 @@ public record TestData<T1, T2>(string Definition, string Expected, T1? Arg1, T2?
 #endregion
 
 #region TestDataReturns<TStruct, ...>
-public abstract record TestDataReturns<TStruct>(string Definition, TStruct Expected)
-: TestData(Definition), ITestData<TStruct>
+public abstract class TestDataReturns<TStruct>(string definition, TStruct expected)
+: TestData(definition), ITestData<TStruct>
 where TStruct : struct
 {
+    TStruct Expected { get; init; } = expected;
+
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Expected, argsCode);
 
     // (Other members here)
 }
 
-public record TestDataReturns<TStruct, T1>(string Definition, TStruct Expected, T1? Arg1)
-: TestDataReturns<TStruct>(Definition, Expected), ITestData<TStruct>
+public class TestDataReturns<TStruct, T1>(string definition, TStruct expected, T1? arg1)
+: TestDataReturns<TStruct>(definition, expected), ITestData<TStruct>
 where TStruct : struct
 {
+    T1? Arg1 = arg1;
+    
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Arg1, argsCode);
 }
 
-public record TestDataReturns<TStruct, T1>(string Definition, TStruct Expected, T1? Arg1, T2? Arg2)
-: TestDataReturns<TStruct>(Definition, Expected, T1), ITestData<TStruct>
+public class TestDataReturns<TStruct, T1>(string definition, TStruct expected, T1? arg1, T2? arg2)
+: TestDataReturns<TStruct>(definition, expected, arg1), ITestData<TStruct>
 where TStruct : struct
 {
+    T2? Arg2 = arg2;
+    
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Arg2, argsCode);
 }
@@ -946,28 +959,34 @@ where TStruct : struct
 #endregion
 
 #region TestDataThrows<TException, ...>
-public abstract record TestDataThrows<TException>(string Definition, TException Expected)
-: TestData(Definition), ITestData<TException>
+public abstract class TestDataThrows<TException>(string definition, TException expected)
+: TestData(definition), ITestData<TException>
 where TException : Exception
 {
+    TException Expected { get; init; } = expected;
+    
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Expected, argsCode);
 
     // (Other members here)
 }
 
-public record TestDataThrows<TException, T1>(string Definition, TException Expected, T1? Arg1)
-: TestDataThrows<TException>(Definition, Expected), ITestData<TException>
+public class TestDataThrows<TException, T1>(string definition, TException expected, T1? arg1)
+: TestDataThrows<TException>(definition, expected), ITestData<TException>
 where TException : Exception
 {
+    T1? Arg1 = arg1;
+    
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Arg1, argsCode);
 }
 
-public record TestDataThrows<TException, T1>(string Definition, TException Expected, T1? Arg1, T2? Arg2)
-: TestDataThrows<TException>(Definition, Expected, T1), ITestData<TException>
+public class TestDataThrows<TException, T1>(string definition, TException expected, T1? arg1, T2? arg2)
+: TestDataThrows<TException>(definition, expected, arg1), ITestData<TException>
 where TException : Exception
 {
+    T2? Arg2 = arg2;
+    
     public override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs(argsCode), Arg2, argsCode);
 }
@@ -978,7 +997,7 @@ where TException : Exception
 
 ---
 
-These template members form the stable extension points that concrete records implement to participate in display name generation and row conversion.
+These template members form the stable extension points that concrete types implement to participate in display name generation and row conversion.
 
 ---
 
