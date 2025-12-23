@@ -27,20 +27,33 @@
 
 ---
 
-## Core Test Data Concepts
+## **Core Test Data Concepts**
+
 The Core module models test cases as immutable, intent-bearing DTOs. Key concepts:
 
-- **Identity and Equality** - Every test case exposes a stable, human-readable identity and implements semantic equality to support deduplication and grouping.
+- **Identity and Equality**  
+  Every test case exposes a stable, human-readable identity and implements semantic equality to support deduplication, grouping, and consistent behavior across all specialization families.  
 
-- **Intent Signaling** - Interfaces explicitly indicate whether a test expects a return value, an exception, or a standard assertion, enabling adapters and runners to route handling appropriately.
+- **Intent Signaling**  
+  Interfaces explicitly indicate whether a test expects a return value, an exception, or a standard assertion, enabling adapters and runners to route handling appropriately.  
 
-- **Type Safety** - Generic interfaces and concrete immutable classes enforce compile-time validation of payloads and expected outcomes.
+- **Type Safety**  
+  Generic interfaces and concrete immutable classes enforce compile-time validation of payloads, argument structures, and expected outcomes.  
 
-- **Traceability** - Built-in display name generation ties a test method and its data variant to a descriptive label that appears in test output.
+- **Traceability**  
+  Built-in display name generation links each test method and its data variant to a descriptive, human-readable label that appears directly in test output.  
 
-- **Separation of Concerns** - DTOs carry data and metadata only; behavior and framework integration are handled by adapters and higher-level packages.  
+- **Separation of Concerns**  
+  TestData DTOs carry only data and metadata; all behavioral logic and framework integration are delegated to adapters and higher-level packages.  
 
-- **Strategy** - Independent configuration surface that governs how test data is represented when converted into framework-compatible rows.
+- **Strategy**  
+  A dedicated configuration surface (`ArgsCode`, `PropsCode`) governs how TestData is materialized when converted into framework-compatible rows.  
+
+- **Thread Safety**  
+  All TestData types are immutable, and semantic deduplication relies solely on stable identity rather than object reference, ensuring deterministic behavior in concurrent and asynchronous environments.  
+
+- **Conversion Pipeline**  
+  A consistent, framework-agnostic mechanism for transforming immutable TestData instances into executable data rows.  
 
 ---
 
@@ -87,6 +100,7 @@ The Core package is organized to separate contracts, concrete types, and support
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Factories**  
   Static `TestData` and display name factories.  
+
 
 ![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
 
@@ -656,7 +670,7 @@ public abstract class NamedTestCase : INamedTestCase
 
 ### **Naming Across Specialization Families**
 
-Test case names are produced by the non‑generic `TestData` base class through its internal helper method `GetTestCaseName`. This method constructs the final `TestCaseName` by combining the scenario `definition` with either a literal result or a typed expected value, depending on whether the instance implements `IExpected`.
+Test case names are produced by the non-generic `TestData` base class through its internal helper method `GetTestCaseName`. This method constructs the final `TestCaseName` by combining the scenario `definition` with either a literal result or a typed expected value, depending on whether the instance implements `IExpected`.
 
 The naming logic follows a consistent pattern:
 - The scenario definition is always placed on the left side.  
@@ -681,7 +695,7 @@ Represents a failure outcome with a typed exception.
 - Example:  
   `Invalid Foo and valid Bar => throws RuntimeTypeException`
 
-The concrete TestData types in the Specialization Layer supply the appropriate `ResultPrefix` and the typed `Expected` value, but the **construction of the final name is performed centrally** by the non‑generic `TestData` base class. This ensures that all TestData families—general, returns, and throws—share the same naming rules, formatting conventions, and fallback behavior.
+The concrete TestData types in the Specialization Layer supply the appropriate `ResultPrefix` and the typed `Expected` value, but the **construction of the final name is performed centrally** by the non-generic `TestData` base class. This ensures that all TestData families—general, returns, and throws—share the same naming rules, formatting conventions, and fallback behavior.
 
 The result is a uniform, predictable naming model that scales across all generic depths and specialization types while maintaining a single, authoritative implementation for name generation.
 
