@@ -211,10 +211,46 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 ![v2_TestDataTypes_Markers_Generic](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers_Generic.svg)  
 
+- Role: provide compile-time guarantees and typed access for specializations and factories.  
+- Core interfaces:  
+  - `IExpected<TResult> where TResult : notnull` - typed Expected property plus inherited non-generic behavior.  
+  - `IReturns<TResult> where TResult : notnull` - typed returns marker.  
+  - `IThrows<TException> where TException : Exception` - typed throws marker.  
+- Characteristics:  
+  - **Strong typing:** enables safe, efficient access to expected values in specialized test data types.  
+  - **Constrained:** use `notnull`, `struct`, or `Exception` constraints where appropriate.  
+  - **Composable:** implementations also satisfy the non-generic markers for adapter compatibility.  
 
+---
 
+## 4. Test Data Specialization Layer
+  A family of immutable concrete DTO types that encapsulate identity, arguments, and expected outcomes, with parallel progressive vertical specialization via generic type parameters - ranging from single-parameter to nine-parameter variants - and dedicated branches for return-value and exception expectations. 
 
-This architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test data object can be accessed either through**:  
+### `TestData<...>`  
+- Implements the `definition => result` naming pattern  
+- Supports up to 9 strongly-typed arguments  
+- Provides the base behavior for all specialization families  
+
+### `TestDataReturns<TStruct, ...>`  
+- Represents tests expecting a value  
+- Produces `definition => returns {expected}` in the naming model  
+- Implements `IReturns<TStruct>`  
+
+### `TestDataThrows<TException, ...>`  
+- Represents tests expecting an exception  
+- Produces `definition => throws {ExceptionRuntimeType}`  
+- Implements `IThrows<TException>`  
+
+![CsabaDu_DynamicTestData_TestData_Depth](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
+
+---
+
+**Architectural significance:**  
+  Parallel progressive vertical specialization through generic type parameters.  
+
+---
+
+This **four-layered DTO** architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test data object can be accessed either through**:  
   - The `INamedTestCase` base interface for **identity or equality handling**, or  
   - The non-generic `ITestData` core interface for **reflection or dynamic handling**, or  
   - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
@@ -222,16 +258,11 @@ This architecture enables type-safe test data composition while maintaining intu
 
 ---
 
+## 5. Factory Layer
+  A discoverable, consistent API for creating TestData instances.  
 
+TestDataFactory
 
-### Depth
-**Role**: Progressive vertical specialization through generic type parameters.  
-**Structure**: A family of concrete immutable classes that scale from single-parameter to nine-parameter variants, including specialized branches for return-value and exception expectations:   
-- `TestData<T1, ..., T9>` - general purpose test data types  
-- `TestDataReturns<TStruct, T1, ..., T9>` - return-value focused types  
-- `TestDataThrows<TException, T1, ..., T9>` - exception-focused types
-
-![CsabaDu_DynamicTestData_TestData_Depth](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
 
 ---
 ## `TestData` Specialization
