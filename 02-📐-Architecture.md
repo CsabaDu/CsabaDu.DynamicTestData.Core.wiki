@@ -136,7 +136,7 @@ The architecture is organized into eight cohesive layers. Each layer has a singl
   b. [Generic and Constrained Markers](#b-generic-and-constrained-markers)
 4. [**Test Data Specialization Layer**](#4-test-data-specialization-layer)  
 
-This **four-layered DTO** architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test data object can be accessed either through**:  
+This four-layered DTO architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test data object can be accessed either through**:  
   - The `INamedTestCase` base interface for **semantic deduplication**, or  
   - The non-generic `ITestData` core interface for **reflection or dynamic handling**, or  
   - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
@@ -150,6 +150,8 @@ This **four-layered DTO** architecture enables type-safe test data composition w
 7. [**Conversion Pipeline**](#7-conversion-pipeline)  
 
 ---
+
+## Four-layered DTO
 
 ### 1. Identity Layer
   Defines how test cases identify themselves, compare for equality, and appear in test output.  
@@ -238,6 +240,8 @@ The specialized test data types can be accessed through the `IExpected` interfac
 ### 4. Test Data Specialization Layer
   A family of immutable concrete DTO types that encapsulate identity, arguments, and expected outcomes, with parallel progressive vertical specialization via generic type parameters - ranging from single-parameter to nine-parameter variants - and dedicated branches for return-value and exception expectations. 
 
+![CsabaDu_DynamicTestData_TestData_Depth](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
+
 - **`TestData<...>`**  
   - Implements the `definition => result` naming pattern  
   - Supports up to 9 strongly-typed arguments  
@@ -253,8 +257,6 @@ The specialized test data types can be accessed through the `IExpected` interfac
   - Produces `definition => throws {ExceptionRuntimeType}`  
   - Implements `IThrows<TException>`  
 
-![CsabaDu_DynamicTestData_TestData_Depth](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
-
 ---
 
 **Architectural significance:**  
@@ -262,15 +264,17 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 ---
 
+## Utility Layers
+
 ### 5. Factory Layer
   A discoverable, consistent API for creating TestData instances.  
+
+![CsabaDu_DynamicTestData_TestDataFactory_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataFactory_Association.svg)  
 
 - **`TestDataFactory`**
   - Simplifies construction of all `TestData` types
   - Ensures consistent naming and initialization
   - Reduces verbosity in test code
-
-![CsabaDu_DynamicTestData_TestDataFactory_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataFactory_Association.svg)  
 
 ---
 
@@ -282,25 +286,38 @@ The specialized test data types can be accessed through the `IExpected` interfac
 ### 6. Strategy Layer
   Controls how TestData is materialized into test framework parameters.  
 
+![CsabaDu_DynamicTestData_Strategy_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Strategy_Association.svg)  
+
 - **`ArgsCode`**  
+  - Controls how arguments are extracted from a TestData instance for row generation.  
+    - `Instance` - pass the `TestData` instance itself  
+    - `Properties` - pass individual properties of the `TestData` instance  
 
 - **`PropsCode`**  
+  - Selects which properties appear in parameter arrays  
+  - Enables fine-grained control over test method signature  
+    - `TestCaseName`  
+    - `Expected`  
+    - `Returns`  
+    - `Throws`  
 
-![CsabaDu_DynamicTestData_Strategy_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Strategy_Association.svg)  
+- **`EnumValidator`**
+  - Enforces strict validation of enumeration values  
+  - Centralizes exception creation  
 
 ---
 
 **Architectural significance:**  
+  This layer forms the configuration surface for the conversion pipeline.  
 
 ---
 
 ### 7. Conversion Pipeline
-  Transforms TestData collections into framework‑compatible rows with semantic deduplication.  
-
-- **`CollectionConverter`**  
-
+  Transforms TestData collections into framework-compatible rows with semantic deduplication.  
 
 ![CsabaDu_DynamicTestData_ConversionPipeline_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_ConversionPipeline_Association.svg)  
+
+- **`CollectionConverter`**  
 
 ---
 
