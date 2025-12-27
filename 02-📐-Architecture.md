@@ -133,7 +133,7 @@ The architecture is organized into seven cohesive layers:
   a. [Non-generic Marker Interfaces](#a-non-generic-marker-interfaces)  
   b. [Generic and Constrained Markers](#b-generic-and-constrained-markers)
 4. [**Test Data Specialization Layer**](#4-test-data-specialization-layer)  
-5. [**Factory Layer**]()  
+5. [**Factory Layer**](#5-factory-layer)  
 6. [**Strategy Layer**]()  
 7. [**Conversion Pipeline**]()  
 
@@ -271,8 +271,7 @@ This **four-layered DTO** architecture enables type-safe test data composition w
 ![CsabaDu_DynamicTestData_TestDataFactory_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataFactory_Association.svg)  
 
 **Architectural significance:**  
-  This is the ergonomic entry point for developers.
-
+  This is the centralized ergonomic entry point for all test data types within the Core module. The factory acts as the architectural gatekeeper between test case definition and concrete instantiation. This static utility class provides a unified, type-safe API for constructing the hierarchical DTOs. 
 
 ---
 ## `TestData` Specialization
