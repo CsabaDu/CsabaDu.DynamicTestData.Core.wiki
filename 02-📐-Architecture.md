@@ -130,8 +130,8 @@ The architecture is organized into seven cohesive layers:
 1. [**Identity Layer**](#1-identity-layer)  
 2. [**Test Data Core Layer**](#2-test-data-core-layer)  
 3. [**Expected Outcome Pattern Markers**](#3-expected-outcome-pattern-markers)  
-  A. [Non-generic Marker Interfaces](#a-non-generic-marker-interfaces)  
-  B. [Generic and Constrained Markers](#b-generic-and-constrained-markers)
+  a. [Non-generic Marker Interfaces](#a-non-generic-marker-interfaces)  
+  b. [Generic and Constrained Markers](#b-generic-and-constrained-markers)
 4. [**Test Data Specialization Layer**]()  
 5. [**Factory Layer**]()  
 6. [**Strategy Layer**]()  
@@ -192,7 +192,7 @@ Each layer has a single responsibility and minimal coupling.
 
 ---
 
-#### A. Non-generic Marker Interfaces
+#### a. Non-generic Marker Interfaces
 
 ![v2_TestDataTypes_Markers](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
 
@@ -209,7 +209,7 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 ---
 
-#### B. Generic and Constrained Markers
+#### b. Generic and Constrained Markers
 
 ![v2_TestDataTypes_Markers_Generic](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers_Generic.svg)  
 
