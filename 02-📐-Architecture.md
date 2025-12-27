@@ -131,9 +131,9 @@ The architecture is organized into seven cohesive layers:
   2. Test Data Core Layer  
   3. Expected Outcome Pattern Markers  
   4. Test Data Specialization Layer  
-  5 Factory Layer  
-  6 Strategy Layer  
-  7 Conversion Pipeline  
+  5. Factory Layer  
+  6. Strategy Layer  
+  7. Conversion Pipeline  
 
 Each layer has a single responsibility and minimal coupling.
 
@@ -148,14 +148,14 @@ Each layer has a single responsibility and minimal coupling.
 ---
 
 ### INamedTestCase
-- Provides a stable, human‑readable identity  
+- Provides a stable, human-readable identity  
 - Enables semantic deduplication  
 - Supports display name generation for test runners  
 
 ### NamedTestCase
 - Implements sealed equality and hashing based solely on `TestCaseName` for predictable identity.  
 - Exposes a canonical static comparer (`NamedTestCase.Comparer`) that enforces ordinal, deterministic equality and hashing by `TestCaseName`, making it the recommended comparer for `HashSet`/`Dictionary` deduplication.  
-- Provides consistent `ToString()` and display‑name formatting for test discovery and readable output.  
+- Provides consistent `ToString()` and display-name formatting for test discovery and readable output.  
 - Serves as the identity backbone for all `TestData` types, ensuring uniform deduplication and stable test names across the framework.
 
 ---
@@ -165,7 +165,7 @@ Each layer has a single responsibility and minimal coupling.
 
 ---
 
-### 2. Test Data Core Layer
+## 2. Test Data Core Layer
   Defines the primary contract for representing test cases and converting them into parameter arrays.  
   `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and test case name semantics.
 
@@ -185,6 +185,45 @@ Each layer has a single responsibility and minimal coupling.
 
 ---
 
+## 3. Expected Outcome Pattern Markers
+  A set of interfaces that describe the *intent* of a test case. This layer is split into **two cohesive sublayers** so the architecture cleanly separates runtime, polymorphic handling from compile-time, type-level constraints.
+
+---
+
+### A. Non-generic Marker Interfaces
+
+![v2_TestDataTypes_Markers](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
+
+- Role: lightweight, polymorphic contracts used by pipelines and adapters for runtime intent discrimination  
+- Core interfaces:  
+  - `IExpected` - a common marker for expectation-bearing test data.
+  - `IReturns` - marker for value outcomes, inherits `IExpected`.
+  - `IThrows` - marker for exception outcomes, inherits `IExpected`.
+- Type Discrimination Flow:
+
+![CsabaDu_DynamicTestData_TestData_Choice](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Choice.svg)  
+
+The specialized test data types can be accessed through the `IExpected` interface, and through the inherited corresponding `IReturns` and `IThrows` marker interfaces. This enables pattern matching.  
+
+---
+
+### B. Generic and Constrained Markers
+
+![v2_TestDataTypes_Markers_Generic](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers_Generic.svg)  
+
+
+
+
+This architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test data object can be accessed either through**:  
+  - The `INamedTestCase` base interface for **identity or equality handling**, or  
+  - The non-generic `ITestData` core interface for **reflection or dynamic handling**, or  
+  - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
+  - The actual concrete generic type for **type-safe** operations.  
+
+---
+
+
+
 ### Depth
 **Role**: Progressive vertical specialization through generic type parameters.  
 **Structure**: A family of concrete immutable classes that scale from single-parameter to nine-parameter variants, including specialized branches for return-value and exception expectations:   
@@ -195,31 +234,6 @@ Each layer has a single responsibility and minimal coupling.
 ![CsabaDu_DynamicTestData_TestData_Depth](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
 
 ---
-
-### Pattern Matchable
-**Role**: Runtime intent discrimination using marker interfaces.  
-**Key markers**:  
-- `IExpected` as a common marker for expectation-bearing test data  
-- `IReturns` and `IThrows` to distinguish return vs exception intent  
-**Behavior**: Consumers perform pattern matching against these markers to route test cases to the appropriate assertion or execution path.  
-
-![v2_TestDataTypes_Markers](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
-
-The specialized test data types can be accessed through the `IExpected` interface, and through the inherited corresponding `IReturns` and `IThrows` marker interfaces. This enables pattern matching.  
-
-- **Type Discrimination Flow**:  
-
-![CsabaDu_DynamicTestData_TestData_Choice](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Choice.svg)  
-
----
-This architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test data object can be accessed either through**:  
-  - The `INamedTestCase` base interface for **identity or equality handling**, or  
-  - The non-generic `ITestData` core interface for **reflection or dynamic handling**, or  
-  - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
-  - The actual concrete generic type for **type-safe** operations.  
-
----
-
 ## `TestData` Specialization
 
 The **TestData system** is organized into two conceptual layers: the **general scenario depth** and the **specialization depth**. These are **parallel hierarchies**, each inheriting from the generic `ITestData<TResult>` interface, but serving different purposes in test modeling.  
@@ -738,7 +752,7 @@ Represents a failure outcome with a typed exception.
 - Example:  
   `Invalid Foo and valid Bar => throws RuntimeTypeException`
 
-The concrete TestData types in the Specialization Layer supply the appropriate `ResultPrefix` and the typed `Expected` value, but the **construction of the final name is performed centrally** by the non-generic `TestData` base class. This ensures that all TestData families—general, returns, and throws—share the same naming rules, formatting conventions, and fallback behavior.
+The concrete TestData types in the Specialization Layer supply the appropriate `ResultPrefix` and the typed `Expected` value, but the **construction of the final name is performed centrally** by the non-generic `TestData` base class. This ensures that all TestData families-general, returns, and throws-share the same naming rules, formatting conventions, and fallback behavior.
 
 The result is a uniform, predictable naming model that scales across all generic depths and specialization types while maintaining a single, authoritative implementation for name generation.
 
