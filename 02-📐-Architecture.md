@@ -171,6 +171,15 @@ Each layer has a single responsibility and minimal coupling.
 
 ![CsabaDu_DynamicTestData_TestData_Core](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Core.svg)  
 
+---
+
+### ITestData
+- Separates scenario definition from expected outcome  
+- Defines conversion into parameter arrays  
+- Forms the foundation for the conversion pipeline  
+
+---
+
 **Architectural significance:**  
   This layer models test cases as immutable DTOs with clear semantics and no behavioral logic.
 
