@@ -126,14 +126,14 @@ The architecture follows the **Interface Segregation Principle**: small, focused
 
 ## Core Architectural Layers
 
-The architecture is organized into seven cohesive layers:
-  1. Identity Layer  
-  2. Test Data Core Layer  
-  3. Expected Outcome Pattern Markers  
-  4. Test Data Specialization Layer  
-  5. Factory Layer  
-  6. Strategy Layer  
-  7. Conversion Pipeline  
+The architecture is organized into seven cohesive layers:  
+1. **Identity Layer**  
+2. **Test Data Core Layer**  
+3. **Expected Outcome Pattern Markers**  
+4. **Test Data Specialization Layer**  
+5. **Factory Layer**  
+6. **Strategy Layer**  
+7. **Conversion Pipeline**  
 
 Each layer has a single responsibility and minimal coupling.
 
