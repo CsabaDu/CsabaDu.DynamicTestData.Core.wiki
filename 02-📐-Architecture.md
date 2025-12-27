@@ -149,12 +149,12 @@ Each layer has a single responsibility and minimal coupling.
 
 ---
 
-- `INamedTestCase`
+- **`INamedTestCase`**
   - Provides a stable, human-readable identity  
   - Enables semantic deduplication  
   - Supports display name generation for test runners  
 
-- `NamedTestCase`
+- **`NamedTestCase`**
   - Implements sealed equality and hashing based solely on `TestCaseName` for predictable identity.  
   - Exposes a canonical static comparer (`NamedTestCase.Comparer`) that enforces ordinal, deterministic equality and hashing by `TestCaseName`, making it the recommended comparer for `HashSet`/`Dictionary` deduplication.  
   - Provides consistent `ToString()` and display-name formatting for test discovery and readable output.  
@@ -175,7 +175,7 @@ Each layer has a single responsibility and minimal coupling.
 
 ---
 
-- `ITestData`
+- **`ITestData`**
   - Separates scenario definition from expected outcome  
   - Defines conversion into parameter arrays  
   - Forms the foundation for the conversion pipeline  
@@ -198,9 +198,9 @@ Each layer has a single responsibility and minimal coupling.
 
 - Role: lightweight, polymorphic contracts used by pipelines and adapters for runtime intent discrimination  
 - Core interfaces:  
-  - `IExpected` - a common marker for expectation-bearing test data.
-  - `IReturns` - marker for value outcomes, inherits `IExpected`.
-  - `IThrows` - marker for exception outcomes, inherits `IExpected`.
+  - **`IExpected`** - a common marker for expectation-bearing test data.
+  - **`IReturns`** - marker for value outcomes, inherits `IExpected`.
+  - **`IThrows`** - marker for exception outcomes, inherits `IExpected`.
 - Type Discrimination Flow:
 
 ![CsabaDu_DynamicTestData_TestData_Choice](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Choice.svg)  
@@ -215,9 +215,9 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 - Role: provide compile-time guarantees and typed access for specializations and factories.  
 - Core interfaces:  
-  - `IExpected<TResult> where TResult : notnull` - typed Expected property plus inherited non-generic behavior.  
-  - `IReturns<TResult> where TResult : notnull` - typed returns marker.  
-  - `IThrows<TException> where TException : Exception` - typed throws marker.  
+  - **`IExpected<TResult> where TResult : notnull`** - typed Expected property plus inherited non-generic behavior.  
+  - **`IReturns<TResult> where TResult : notnull`** - typed returns marker.  
+  - **`IThrows<TException> where TException : Exception`** - typed throws marker.  
 - Characteristics:  
   - **Strong typing:** enables safe, efficient access to expected values in specialized test data types.  
   - **Constrained:** use `notnull`, `struct`, or `Exception` constraints where appropriate.  
@@ -228,17 +228,17 @@ The specialized test data types can be accessed through the `IExpected` interfac
 ### 4. Test Data Specialization Layer
   A family of immutable concrete DTO types that encapsulate identity, arguments, and expected outcomes, with parallel progressive vertical specialization via generic type parameters - ranging from single-parameter to nine-parameter variants - and dedicated branches for return-value and exception expectations. 
 
-- `TestData<...>`  
+- **`TestData<...>`**  
   - Implements the `definition => result` naming pattern  
   - Supports up to 9 strongly-typed arguments  
   - Provides the base behavior for all specialization families  
 
-- `TestDataReturns<TStruct, ...>`  
+- **`TestDataReturns<TStruct, ...>`**  
   - Represents tests expecting a value  
   - Produces `definition => returns {expected}` in the naming model  
   - Implements `IReturns<TStruct>`  
 
-- `TestDataThrows<TException, ...>`  
+- **`TestDataThrows<TException, ...>`**  
   - Represents tests expecting an exception  
   - Produces `definition => throws {ExceptionRuntimeType}`  
   - Implements `IThrows<TException>`  
@@ -263,17 +263,49 @@ This **four-layered DTO** architecture enables type-safe test data composition w
 ### 5. Factory Layer
   A discoverable, consistent API for creating TestData instances.  
 
-- `TestDataFactory`
+- **`TestDataFactory`**
   - Simplifies construction of all `TestData` types
   - Ensures consistent naming and initialization
   - Reduces verbosity in test code
 
 ![CsabaDu_DynamicTestData_TestDataFactory_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataFactory_Association.svg)  
 
+---
+
 **Architectural significance:**  
   This is the centralized ergonomic entry point for all test data types within the Core module. The factory acts as the architectural gatekeeper between test case definition and concrete instantiation. This static utility class provides a unified, type-safe API for constructing the hierarchical DTOs. 
 
 ---
+
+### 6. Strategy Layer
+  Controls how TestData is materialized into test framework parameters.  
+
+- **`ArgsCode`**  
+
+- **`PropsCode`**  
+
+![CsabaDu_DynamicTestData_Strategy_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Strategy_Association.svg)  
+
+---
+
+**Architectural significance:**  
+
+---
+
+### 7. Conversion Pipeline
+  Transforms TestData collections into framework‑compatible rows with semantic deduplication.  
+
+- **`CollectionConverter`**  
+
+
+![CsabaDu_DynamicTestData_ConversionPipeline_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_ConversionPipeline_Association.svg)  
+
+---
+
+**Architectural significance:**  
+
+---
+
 ## `TestData` Specialization
 
 The **TestData system** is organized into two conceptual layers: the **general scenario depth** and the **specialization depth**. These are **parallel hierarchies**, each inheriting from the generic `ITestData<TResult>` interface, but serving different purposes in test modeling.  
