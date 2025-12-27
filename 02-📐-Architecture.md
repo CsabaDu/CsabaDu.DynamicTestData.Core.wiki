@@ -263,7 +263,15 @@ This **four-layered DTO** architecture enables type-safe test data composition w
 ### 5. Factory Layer
   A discoverable, consistent API for creating TestData instances.  
 
-TestDataFactory
+- `TestDataFactory`
+  - Simplifies construction of all `TestData` types
+  - Ensures consistent naming and initialization
+  - Reduces verbosity in test code
+
+![CsabaDu_DynamicTestData_TestDataFactory_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataFactory_Association.svg)  
+
+**Architectural significance:**  
+  This is the ergonomic entry point for developers.
 
 
 ---
