@@ -318,11 +318,16 @@ The specialized test data types can be accessed through the `IExpected` interfac
 ![CsabaDu_DynamicTestData_ConversionPipeline_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_ConversionPipeline_Association.svg)  
 
 - **`CollectionConverter`**  
+  - Converts TestData into `object?[]` rows  
+  - Supports custom row types via generic converters  
+  - Deduplicates based on semantic identity  
+  - Streams results lazily for efficienc  
 
 ---
 
 **Architectural significance:**  
-
+  This is the operational engine of the Core module - lazy, deterministic, framework-agnostic, and safe for parallel test discovery.  
+  
 ---
 
 ## `TestData` Specialization
