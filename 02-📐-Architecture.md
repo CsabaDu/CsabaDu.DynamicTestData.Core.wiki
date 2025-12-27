@@ -23,7 +23,11 @@
 
 ## Overview
 
-**CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the *CsabaDu.DynamicTestData* ecosystem. Its goals are to make test intent explicit, preserve compile-time safety, enable predictable runtime behavior, and produce traceable, human-readable test case names for deterministic test discovery and diagnostics.
+**CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the **CsabaDu.DynamicTestData** ecosystem. Its goals are to make test intent explicit, preserve compile-time safety, enable predictable runtime behavior, and produce traceable, human-readable test case names for deterministic test discovery and diagnostics.  
+
+The Core framework provides a structured, immutable, and framework-agnostic foundation for generating and managing test data in parameterized testing. It models test cases as **intent-bearing DTOs**, defines a **semantic identity model**, and includes a **conversion pipeline** that transforms `TestData` into executable rows for xUnit, NUnit, MSTest, or custom test frameworks.  
+
+The Core module is deliberately free of test-framework dependencies. It focuses on correctness, clarity, and extensibility. 
 
 ---
 
@@ -44,16 +48,16 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
   Built-in display name generation links each test method and its data variant to a descriptive, human-readable label that appears directly in test output.  
 
 - **Separation of Concerns**  
-  TestData DTOs carry only data and metadata; all behavioral logic and framework integration are delegated to adapters and higher-level packages.  
+  `TestData` DTOs carry only data and metadata; all behavioral logic and framework integration are delegated to adapters and higher-level packages.  
 
 - **Strategy**  
-  A dedicated configuration surface (`ArgsCode`, `PropsCode`) governs how TestData is materialized when converted into framework-compatible rows.  
+  A dedicated configuration surface (`ArgsCode`, `PropsCode`) governs how `TestData` is materialized when converted into framework-compatible rows.  
 
 - **Thread Safety**  
-  All TestData types are immutable, and semantic deduplication relies solely on stable identity rather than object reference, ensuring deterministic behavior in concurrent and asynchronous environments.  
+  All `TestData` types are immutable, and semantic deduplication relies solely on stable identity rather than object reference, ensuring deterministic behavior in concurrent and asynchronous environments.  
 
 - **Conversion Pipeline**  
-  A consistent, framework-agnostic mechanism for transforming immutable TestData instances into executable data rows.  
+  A consistent, framework-agnostic mechanism for transforming immutable `TestData` instances into executable data rows.  
 
 ---
 
@@ -112,33 +116,63 @@ This namespace layout promotes discoverability and clear responsibilities for ad
 ## Interface Segregation
 The architecture follows the **Interface Segregation Principle**: small, focused interfaces that expose only the members required by their consumer. This reduces coupling and supports multiple access patterns:
 
-- **Universal contract** via a non-generic base interface for dynamic scenarios.  
-- **Specialized generic contract** for enforcing `Expected` property constraint.  
+- **Universal contracts** via a non-generic base interface for dynamic scenarios.  
 - **Marker interfaces** to enable intent discovery without adding members.
+- **Specialized generic contracts** for enforcing `Expected` property constraint.  
 
 ![CsabaDu_DynamicTestData_TestDataTypes_Interfaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces.svg)  
 
 ---
 
-## Four-layered DTO
+## Core Architectural Layers
 
-The TestData DTOs are organized into four conceptual layers that separate responsibilities and enable both breadth and depth of specialization, and pattern matching.
+The architecture is organized into seven cohesive layers:
+  1. Identity Layer  
+  2. Test Data Core Layer  
+  3. Expected Outcome Pattern Markers  
+  4. Test Data Specialization Layer  
+  5 Factory Layer  
+  6 Strategy Layer  
+  7 Conversion Pipeline  
+
+Each layer has a single responsibility and minimal coupling.
 
 ---
 
-### Base
-**Role**: Establish the foundational contract for test data objects and their wrappers, guaranteeing uniform naming and comparability across test frameworks.  
-**Key concept**: `INamedTestCase` is the cornerstone interface that binds identity and presentation together. 
+## 1. Identity Layer
+  Defines how test cases identify themselves, compare for equality, and appear in test output.  
+  `INamedTestCase` is the the foundational contract for test data objects and their wrappers. It binds identity and presentation together, guaranteeing uniform naming and comparability across test frameworks.  
 
 ![CsabaDu_DynamicTestData_TestData_Base](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Base.svg)  
 
 ---
 
-### Core
-**Role**: The non-generic base contract for all test data.  
-**Key concept**: `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and test case name semantics.
+### INamedTestCase
+- Provides a stable, human‑readable identity  
+- Enables semantic deduplication  
+- Supports display name generation for test runners  
+
+### NamedTestCase
+- Implements sealed equality and hashing based solely on `TestCaseName` for predictable identity.  
+- Exposes a canonical static comparer (`NamedTestCase.Comparer`) that enforces ordinal, deterministic equality and hashing by `TestCaseName`, making it the recommended comparer for `HashSet`/`Dictionary` deduplication.  
+- Provides consistent `ToString()` and display‑name formatting for test discovery and readable output.  
+- Serves as the identity backbone for all `TestData` types, ensuring uniform deduplication and stable test names across the framework.
+
+---
+
+**Architectural significance:**  
+  This layer ensures deterministic behavior, stable grouping, and predictable deduplication across all `TestData` families.
+
+---
+
+### 2. Test Data Core Layer
+  Defines the primary contract for representing test cases and converting them into parameter arrays.  
+  `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and test case name semantics.
 
 ![CsabaDu_DynamicTestData_TestData_Core](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Core.svg)  
+
+**Architectural significance:**  
+  This layer models test cases as immutable DTOs with clear semantics and no behavioral logic.
 
 ---
 
