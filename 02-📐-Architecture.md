@@ -139,7 +139,7 @@ Each layer has a single responsibility and minimal coupling.
 
 ---
 
-## 1. Identity Layer
+### 1. Identity Layer
   Defines how test cases identify themselves, compare for equality, and appear in test output.  
   `INamedTestCase` is the the foundational contract for test data objects and their wrappers. It binds identity and presentation together, guaranteeing uniform naming and comparability across test frameworks.  
 
@@ -147,16 +147,16 @@ Each layer has a single responsibility and minimal coupling.
 
 ---
 
-### INamedTestCase
-- Provides a stable, human-readable identity  
-- Enables semantic deduplication  
-- Supports display name generation for test runners  
+- `INamedTestCase`
+  - Provides a stable, human-readable identity  
+  - Enables semantic deduplication  
+  - Supports display name generation for test runners  
 
-### NamedTestCase
-- Implements sealed equality and hashing based solely on `TestCaseName` for predictable identity.  
-- Exposes a canonical static comparer (`NamedTestCase.Comparer`) that enforces ordinal, deterministic equality and hashing by `TestCaseName`, making it the recommended comparer for `HashSet`/`Dictionary` deduplication.  
-- Provides consistent `ToString()` and display-name formatting for test discovery and readable output.  
-- Serves as the identity backbone for all `TestData` types, ensuring uniform deduplication and stable test names across the framework.
+- `NamedTestCase`
+  - Implements sealed equality and hashing based solely on `TestCaseName` for predictable identity.  
+  - Exposes a canonical static comparer (`NamedTestCase.Comparer`) that enforces ordinal, deterministic equality and hashing by `TestCaseName`, making it the recommended comparer for `HashSet`/`Dictionary` deduplication.  
+  - Provides consistent `ToString()` and display-name formatting for test discovery and readable output.  
+  - Serves as the identity backbone for all `TestData` types, ensuring uniform deduplication and stable test names across the framework.
 
 ---
 
@@ -165,7 +165,7 @@ Each layer has a single responsibility and minimal coupling.
 
 ---
 
-## 2. Test Data Core Layer
+### 2. Test Data Core Layer
   Defines the primary contract for representing test cases and converting them into parameter arrays.  
   `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and test case name semantics.
 
@@ -173,10 +173,10 @@ Each layer has a single responsibility and minimal coupling.
 
 ---
 
-### ITestData
-- Separates scenario definition from expected outcome  
-- Defines conversion into parameter arrays  
-- Forms the foundation for the conversion pipeline  
+- ITestData
+  - Separates scenario definition from expected outcome  
+  - Defines conversion into parameter arrays  
+  - Forms the foundation for the conversion pipeline  
 
 ---
 
@@ -185,12 +185,12 @@ Each layer has a single responsibility and minimal coupling.
 
 ---
 
-## 3. Expected Outcome Pattern Markers
+### 3. Expected Outcome Pattern Markers
   A set of interfaces that describe the *intent* of a test case. This layer is split into **two cohesive sublayers** so the architecture cleanly separates runtime, polymorphic handling from compile-time, type-level constraints.
 
 ---
 
-### A. Non-generic Marker Interfaces
+#### A. Non-generic Marker Interfaces
 
 ![v2_TestDataTypes_Markers](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
 
@@ -207,7 +207,7 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 ---
 
-### B. Generic and Constrained Markers
+#### B. Generic and Constrained Markers
 
 ![v2_TestDataTypes_Markers_Generic](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers_Generic.svg)  
 
@@ -223,23 +223,23 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 ---
 
-## 4. Test Data Specialization Layer
+### 4. Test Data Specialization Layer
   A family of immutable concrete DTO types that encapsulate identity, arguments, and expected outcomes, with parallel progressive vertical specialization via generic type parameters - ranging from single-parameter to nine-parameter variants - and dedicated branches for return-value and exception expectations. 
 
-### `TestData<...>`  
-- Implements the `definition => result` naming pattern  
-- Supports up to 9 strongly-typed arguments  
-- Provides the base behavior for all specialization families  
+- `TestData<...>`  
+  - Implements the `definition => result` naming pattern  
+  - Supports up to 9 strongly-typed arguments  
+  - Provides the base behavior for all specialization families  
 
-### `TestDataReturns<TStruct, ...>`  
-- Represents tests expecting a value  
-- Produces `definition => returns {expected}` in the naming model  
-- Implements `IReturns<TStruct>`  
+- `TestDataReturns<TStruct, ...>`  
+  - Represents tests expecting a value  
+  - Produces `definition => returns {expected}` in the naming model  
+  - Implements `IReturns<TStruct>`  
 
-### `TestDataThrows<TException, ...>`  
-- Represents tests expecting an exception  
-- Produces `definition => throws {ExceptionRuntimeType}`  
-- Implements `IThrows<TException>`  
+- `TestDataThrows<TException, ...>`  
+  - Represents tests expecting an exception  
+  - Produces `definition => throws {ExceptionRuntimeType}`  
+  - Implements `IThrows<TException>`  
 
 ![CsabaDu_DynamicTestData_TestData_Depth](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
 
@@ -258,7 +258,7 @@ This **four-layered DTO** architecture enables type-safe test data composition w
 
 ---
 
-## 5. Factory Layer
+### 5. Factory Layer
   A discoverable, consistent API for creating TestData instances.  
 
 TestDataFactory
