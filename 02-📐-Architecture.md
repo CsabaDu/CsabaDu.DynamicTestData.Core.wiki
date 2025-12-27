@@ -126,7 +126,7 @@ The architecture follows the **Interface Segregation Principle**: small, focused
 
 ## Core Architectural Layers
 
-The architecture is organized into eight cohesive layers:  
+The architecture is organized into eight cohesive layers. Each layer has a single responsibility and minimal coupling.  
 
 - **Four-layered DTO**  
 1. [**Identity Layer**](#1-identity-layer)  
@@ -148,8 +148,6 @@ This **four-layered DTO** architecture enables type-safe test data composition w
 5. [**Factory Layer**](#5-factory-layer)  
 6. [**Strategy Layer**](#6-strategy-layer)  
 7. [**Conversion Pipeline**](#7-conversion-pipeline)  
-
-Each layer has a single responsibility and minimal coupling.
 
 ---
 
