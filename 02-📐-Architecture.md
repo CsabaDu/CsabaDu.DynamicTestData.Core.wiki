@@ -129,16 +129,16 @@ The architecture follows the **Interface Segregation Principle**: small, focused
 The architecture is organized into eight cohesive layers:  
 
 - **Four-layered DTO**  
-  1. [**Identity Layer**](#1-identity-layer)  
-  2. [**Test Data Core Layer**](#2-test-data-core-layer)  
-  3. [**Expected Outcome Pattern Markers**](#3-expected-outcome-pattern-markers)  
-    a. [Non-generic Marker Interfaces](#a-non-generic-marker-interfaces)  
-    b. [Generic and Constrained Markers](#b-generic-and-constrained-markers)
-  4. [**Test Data Specialization Layer**](#4-test-data-specialization-layer)  
+1. [**Identity Layer**](#1-identity-layer)  
+2. [**Test Data Core Layer**](#2-test-data-core-layer)  
+3. [**Expected Outcome Pattern Markers**](#3-expected-outcome-pattern-markers)  
+  a. [Non-generic Marker Interfaces](#a-non-generic-marker-interfaces)  
+  b. [Generic and Constrained Markers](#b-generic-and-constrained-markers)
+4. [**Test Data Specialization Layer**](#4-test-data-specialization-layer)  
 - **Utility Layers**  
-  5. [**Factory Layer**](#5-factory-layer)  
-  6. [**Strategy Layer**](#6-strategy-layer)  
-  7. [**Conversion Pipeline**](#7-conversion-pipeline)  
+5. [**Factory Layer**](#5-factory-layer)  
+6. [**Strategy Layer**](#6-strategy-layer)  
+7. [**Conversion Pipeline**](#7-conversion-pipeline)  
 
 Each layer has a single responsibility and minimal coupling.
 
