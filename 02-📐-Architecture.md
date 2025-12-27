@@ -175,7 +175,7 @@ Each layer has a single responsibility and minimal coupling.
 
 ---
 
-- ITestData
+- `ITestData`
   - Separates scenario definition from expected outcome  
   - Defines conversion into parameter arrays  
   - Forms the foundation for the conversion pipeline  
