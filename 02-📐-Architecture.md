@@ -186,6 +186,8 @@ The architecture is organized into seven cohesive layers. Each layer has a singl
   - Defines conversion into parameter arrays  
   - Forms the foundation for the conversion pipeline  
 
+- **`TestData`**  
+
 ---
 
 **Architectural significance:**  
@@ -227,7 +229,9 @@ The specialized test data types can be accessed through the `IExpected` interfac
 - Characteristics:  
   - **Strong typing:** enables safe, efficient access to expected values in specialized test data types.  
   - **Constrained:** use `notnull`, `struct`, or `Exception` constraints where appropriate.  
-  - **Composable:** implementations also satisfy the non-generic markers for adapter compatibility.  
+  - **Composable:** implementations also satisfy the non-generic markers for adapter compatibility. 
+- Abstratc type:  
+  - **`TestDataExpected<TResult>`**  
 
 ---
 
@@ -243,12 +247,12 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 - **`TestDataReturns<TStruct, ...>`**  
   - Represents tests expecting a value  
-  - Produces `definition => returns {expected}` in the naming model  
+  - Produces `definition => returns {value}` in the naming model  
   - Implements `IReturns<TStruct>`  
 
 - **`TestDataThrows<TException, ...>`**  
   - Represents tests expecting an exception  
-  - Produces `definition => throws {ExceptionRuntimeType}`  
+  - Produces `definition => throws {exception}`  
   - Implements `IThrows<TException>`  
 
 ---
