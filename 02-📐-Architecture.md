@@ -10,6 +10,8 @@
 - [Namespace Hierarchy](#Namespace-Hierarchy)  
 - [Interface Segregation](#Interface-Segregation)  
 - [Core Architectural Layers](#core-architectural-layers)  
+- [Four-layered TestData DTO](#four-layered-testdata-dto)
+- [Utility Layers](#utility-layers)
 - [TestData Specialization](#TestData-Specialization)  
 - [TestDataFactory Static Class](#TestDataFactory-Static-Class)  
 - [Strategy Enums](#Strategy-Enums)  
@@ -126,9 +128,9 @@ The architecture follows the **Interface Segregation Principle**: small, focused
 
 ## Core Architectural Layers
 
-The architecture is organized into eight cohesive layers. Each layer has a single responsibility and minimal coupling.  
+The architecture is organized into seven cohesive layers. Each layer has a single responsibility and minimal coupling.  
 
-- **Four-layered DTO**  
+- **Four-layered TestData DTO**  
 1. **Identity Layer**  
 2. **Test Data Core Layer**  
 3. **Expected Outcome Pattern Markers**  
@@ -143,7 +145,7 @@ The architecture is organized into eight cohesive layers. Each layer has a singl
 
 ---
 
-## Four-layered DTO
+## Four-layered TestData DTO
 
 ### 1. Identity Layer
   Defines how test cases identify themselves, compare for equality, and appear in test output.  
