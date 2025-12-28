@@ -67,14 +67,14 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
 
 | Type Parameter | Constraint | Usage Context | Purpose |
 |---------------|------------|---------------|---------|
-| **`TResult`** | `where TResult : notnull` | All generic `ITestdata` extension | Represents a non-nullable type used as the expected test result or its description |
+| **`TResult`** | `where TResult : notnull` | All generic `IExpected` extension | Represents a non-nullable type used as the expected test result or its description |
 | **`TStruct`** | `where TStruct : struct` | Methods and types ending with `Returns` | Represents a non-nullable `ValueType` (primitive, enum, or custom struct) expected as the test return value  |
 | **`TException`** | `where TException : Exception` | Methods and types ending with `Throws` | Represents the compile type of the expected `Exception` to be thrown |
 | **`T1`-`T9`** | *(none)* | `ITestData` concrete implementations and test data generation | General purpose test parameters of any type |
 | **`TTestData`** | `where TTestData : notnull, ITestData` | Static `TestData` converters | Type-safe handling of `ITestData` concrete implementations |
 
 **Key characteristics**:  
-- **`TResult`** - used by all generic `ITestData` extensions for describing expected outcomes  
+- **`TResult`** - used by all generic `IExpected` extensions for describing expected outcomes  
 - **`TStruct`** - reserved exclusively for value-return scenarios, ensuring compile-time enforcement of non-nullable `ValueType` results  
 - **`TException`** - appears only in exception testing contexts  
 - **Consistent suffix rules**: 
@@ -129,25 +129,17 @@ The architecture follows the **Interface Segregation Principle**: small, focused
 The architecture is organized into eight cohesive layers. Each layer has a single responsibility and minimal coupling.  
 
 - **Four-layered DTO**  
-1. [**Identity Layer**](#1-identity-layer)  
-2. [**Test Data Core Layer**](#2-test-data-core-layer)  
-3. [**Expected Outcome Pattern Markers**](#3-expected-outcome-pattern-markers)  
-  a. [Non-generic Marker Interfaces](#a-non-generic-marker-interfaces)  
-  b. [Generic and Constrained Markers](#b-generic-and-constrained-markers)
-4. [**Test Data Specialization Layer**](#4-test-data-specialization-layer)  
-
-This four-layered DTO architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test data object can be accessed either through**:  
-  - The `INamedTestCase` base interface for **semantic deduplication**, or  
-  - The non-generic `ITestData` core interface for **reflection or dynamic handling**, or  
-  - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
-  - The actual concrete generic type for **type-safe** operations.  
+1. **Identity Layer**  
+2. **Test Data Core Layer**  
+3. **Expected Outcome Pattern Markers**  
+4. **Test Data Specialization Layer**  
 
 ---
 
 - **Utility Layers**  
-5. [**Factory Layer**](#5-factory-layer)  
-6. [**Strategy Layer**](#6-strategy-layer)  
-7. [**Conversion Pipeline**](#7-conversion-pipeline)  
+5. **Factory Layer**  
+6. **Strategy Layer**  
+7. **Conversion Pipeline**  
 
 ---
 
@@ -261,6 +253,14 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 **Architectural significance:**  
   Parallel progressive vertical specialization through generic type parameters.  
+
+---
+
+This four-layered DTO architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test data object can be accessed either through**:  
+  - The `INamedTestCase` base interface for **semantic deduplication**, or  
+  - The non-generic `ITestData` core interface for **reflection or dynamic handling**, or  
+  - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
+  - The actual concrete generic type for **type-safe** operations.  
 
 ---
 
