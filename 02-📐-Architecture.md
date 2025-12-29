@@ -230,21 +230,44 @@ The specialized test data types can be accessed through the `IExpected` interfac
   - **Strong typing:** enables safe, efficient access to expected values in specialized test data types.  
   - **Constrained:** use `notnull`, `struct`, or `Exception` constraints where appropriate.  
   - **Composable:** implementations also satisfy the non-generic markers for adapter compatibility. 
-  
+
 - Abstratc type:  
   - **`TestDataExpected<TResult>`**  
 
 ---
 
 ### 4. Test Data Specialization Layer
-  A family of immutable concrete DTO types that encapsulate identity, arguments, and expected outcomes, with parallel progressive vertical specialization via generic type parameters - ranging from single-parameter to nine-parameter variants - and dedicated branches for return-value and exception expectations. 
+  A family of immutable concrete DTO types that encapsulate identity, arguments, and expected outcomes, with symmetric progressive vertical specialization via generic type parameters - ranging from single-parameter to nine-parameter variants - and dedicated branches for return-value and exception expectations. 
 
 ![CsabaDu_DynamicTestData_TestData_Depth](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Depth.svg)  
+
+---
+
+### TestData sublayers
+
+The TestData system is structured into two parallel sublayers: the **general scenario depth**, which models arity and argument composition across a family of immutable test-data types, and the **intentional specialization depth**, which models the expected outcome semantics (returns vs. throws) and typed expectations. Both hierarchies derives from the non-generic `TestData` base class, but they serve distinct roles: the general scenario depth captures the shape and cardinality of test inputs, while the intentional specialization depth captures outcome intent and type-level guarantees.
+
+
+#### a. General Scenario Depth   
+
+The **general scenario hierarchy** defines test data types for general-purpose cases. Here, `TResult` is fixed as `string`, representing a **literal expectation of positive behavior** (e.g., descriptive labels or identifiers). Concrete types (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string.  
+
+![CsabaDu_DynamicTestData_TestData_GeneralScenario](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_GeneralScenario.svg)  
 
 - **`TestData<...>`**  
   - Implements the `definition => result` naming pattern  
   - Supports up to 9 strongly-typed arguments  
   - Provides the base behavior for all specialization families  
+
+---
+
+#### b.#### Intentional Specialization Depth
+
+The **specialization hierarchy** runs parallel to the general scenario depth and explicitly separates **success** (`Returns`) from **failure** (`Throws`) semantics. Success variants are constrained to value types (`struct`) and expose `IReturns<out TStruct>`, while failure variants are constrained to exception types (`Exception`) and expose `IThrows<out TException>`; both contract families extend the non-generic `IExpected` marker. An abstract base (`TestDataExpected<TResult>`) provides the typed `Expected` surface and shared behavior, and concrete, immutable implementations (`TestDataReturns<TStruct, T1…T9>`, `TestDataThrows<TException, T1…T9>`) scale these abstractions to support up to nine input arguments. This design preserves compile-time guarantees for typed expectations while remaining interoperable with the non-generic adapter and conversion pipeline.  
+
+![CsabaDu_DynamicTestData_TestData_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Specialization.svg)  
+
+
 
 - **`TestDataReturns<TStruct, ...>`**  
   - Represents tests expecting a value  
@@ -340,20 +363,6 @@ This **four-layered DTO architecture** enables type-safe test data composition w
 ## `TestData` Specialization
 
 The **TestData system** is organized into two conceptual layers: the **general scenario depth** and the **specialization depth**. These are **parallel hierarchies**, each inheriting from the generic `ITestData<TResult>` interface, but serving different purposes in test modeling.  
-
----
-
-### General Scenario  
-The **general scenario hierarchy** defines test data types for general-purpose cases. Here, `TResult` is fixed as `string`, representing a **literal expectation of positive behavior** (e.g., descriptive labels or identifiers). Contract (`ITestData<string>`) and concrete types (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string. This design ensures **type safety**, **immutability**, and **extensibility**, while keeping test cases explicit and human-readable.  
-
-![CsabaDu_DynamicTestData_TestData_GeneralScenario](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_GeneralScenario.svg)  
-
----
-
-### Specialization  
-The **specialization hierarchy** runs in parallel to the general scenario, explicitly distinguishing between **success** (`Returns`) and **failure** (`Throws`). Success scenarios are constrained to value types (`struct`), while failure scenarios are constrained to exception types (`Exception`). Contracts (`ITestData<TStruct>`, `ITestData<TException>`) extend `IExpected`, and abstract classes (`TestDataReturns<TStruct>`, `TestDataThrows<TException>`) enforce fixed outcome prefixes (`"returns"` / `"throws"`) with immutable implementations. Concrete immutable classes (`TestDataReturns<TStruct, T1..T9>`, `TestDataThrows<TException, T1..T9>`) scale these abstractions to support up to nine arguments, ensuring **type safety**, **structural symmetry**, and **self-documenting specifications**.  
-
-![CsabaDu_DynamicTestData_TestData_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Specialization.svg)  
 
 ---
 
