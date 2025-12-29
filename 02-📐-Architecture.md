@@ -253,7 +253,7 @@ The TestData system is structured into two parallel sublayers: the **general sce
 
 #### a. General Scenario Depth   
 
-The **general scenario hierarchy** defines test data types for general-purpose cases. Here, `TResult` is fixed as `string`, representing a **literal expectation of positive behavior** (e.g., descriptive labels or identifiers). Concrete types (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string.  
+The **general scenario hierarchy** defines test data types for general-purpose cases. Here, expected result is `string`, representing a **literal expectation of positive behavior** (e.g., descriptive labels or identifiers). Concrete types (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string.  
 
 ![CsabaDu_DynamicTestData_TestData_GeneralScenario](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_GeneralScenario.svg)  
 
