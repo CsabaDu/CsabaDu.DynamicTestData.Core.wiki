@@ -246,7 +246,7 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 ---
 
-### TestData sublayers
+**TestData sublayers**  
 
 The TestData system is structured into two parallel sublayers: the **general scenario depth**, which models arity and argument composition across a family of immutable test-data types, and the **intentional specialization depth**, which models the expected outcome semantics (returns vs. throws) and typed expectations. Both hierarchies derives from the non-generic `TestData` base class, but they serve distinct roles: the general scenario depth captures the shape and cardinality of test inputs, while the intentional specialization depth captures outcome intent and type-level guarantees.
 
@@ -264,7 +264,7 @@ The **general scenario hierarchy** defines test data types for general-purpose c
 
 ---
 
-#### b.#### Intentional Specialization Depth
+#### b. Intentional Specialization Depth
 
 The **specialization hierarchy** runs parallel to the general scenario depth and explicitly separates **success** (`Returns`) from **failure** (`Throws`) semantics. Success variants are constrained to value types (`struct`) and expose `IReturns<out TStruct>`, while failure variants are constrained to exception types (`Exception`) and expose `IThrows<out TException>`; both contract families extend the non-generic `IExpected` marker. An abstract base (`TestDataExpected<TResult>`) provides the typed `Expected` surface and shared behavior, and concrete, immutable implementations (`TestDataReturns<TStruct, T1…T9>`, `TestDataThrows<TException, T1…T9>`) scale these abstractions to support up to nine input arguments. This design preserves compile-time guarantees for typed expectations while remaining interoperable with the non-generic adapter and conversion pipeline.  
 
