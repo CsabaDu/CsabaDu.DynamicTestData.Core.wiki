@@ -119,10 +119,13 @@ This namespace layout promotes discoverability and clear responsibilities for ad
 The architecture follows the **Interface Segregation Principle**: small, focused interfaces that expose only the members required by their consumer. This reduces coupling and supports multiple access patterns:
 
 - **Universal contracts** via a non-generic base interface for dynamic scenarios.  
+
+![CsabaDu_DynamicTestData_TestDataTypes_Interfaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces.svg)  
+
 - **Marker interfaces** to enable intent discovery without adding members.
 - **Specialized generic contracts** for enforcing `Expected` property constraint.  
 
-![CsabaDu_DynamicTestData_TestDataTypes_Interfaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces.svg)  
+![CsabaDu_DynamicTestData_TestDataTypes_Interfaces_IExpected](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces_IExpected.svg)  
 
 ---
 
