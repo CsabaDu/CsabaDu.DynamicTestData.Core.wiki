@@ -222,7 +222,7 @@ The specialized test data types can be accessed through the `IExpected` interfac
   - **Composable:** implementations also satisfy the non-generic markers for adapter compatibility. 
 
 - **`IExpected<TResult> where TResult : notnull`**  
-  - typed Expected property plus inherited non-generic behavior.  
+  - typed `Expected` property plus inherited non-generic behavior.  
 - **`IReturns<TResult> where TResult : notnull`**  
   - typed returns marker.  
 - **`IThrows<TException> where TException : Exception`**  
