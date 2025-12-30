@@ -117,7 +117,7 @@ public static class EnumValidator
         enumValue
         : throw enumValue.GetInvalidEnumArgumentException(paramName);
 
-    public static InvalidEnumArgumentException GetInvalidEnumArgumentException<TEnum>(
+    public static InvalidEnumArgumentException GetInvalidEnumArgumentException(
         this TEnum enumValue,
         string? paramName)
     where TEnum : struct, Enum
