@@ -85,8 +85,13 @@ Each data row must follow a **consistent sequence**:
 
 **Examples:**  
 ```csharp
+// 'CreateTestData'
 CreateTestData(string definition, string result, T1? arg1, ..., T9? arg9);
+
+// 'CreateTestDataReturns'
 CreateTestDataReturns(string definition, TStruct expected, T1? arg1, ..., T9? arg9);
+
+// 'CreateTestDataThrows'
 CreateTestDataThrows(string definition, TException expected, T1? arg1, ..., T9? arg9);
 ```
 
