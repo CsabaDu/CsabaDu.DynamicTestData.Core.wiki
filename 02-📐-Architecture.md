@@ -375,7 +375,7 @@ The Conversion Pipeline is a critical component of the architecture, acting as a
 
 The package centers on **immutable DTOs**, well-scoped contracts, and a deterministic **Conversion Pipeline** that efficiently transforms DTOs into framework-specific representations with lazy enumeration and semantic deduplication. While designed with a practical arity limit of nine parameters and an initial learning curve, this investment yields substantial returns in long-term test suite maintainability, clarity, and robustness.
 
-Self-documenting names and strategy enums deliver the traceability required for framework-agnostic test automation. In essence, the Core defines the identity and intent of test data; adapters and integration layers implement execution and reporting—enabling scalable, predictable testing with compile-time safety and human-readable diagnostics.
+Self-documenting names and strategy enums deliver the traceability required for framework-agnostic test automation. In essence, the Core defines the identity and intent of test data; adapters and integration layers implement execution and reporting-enabling scalable, predictable testing with compile-time safety and human-readable diagnostics.
 
 ---
 
