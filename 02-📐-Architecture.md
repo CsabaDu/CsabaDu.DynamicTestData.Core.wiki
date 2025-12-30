@@ -202,11 +202,11 @@ The architecture is organized into seven cohesive layers. Each layer has a singl
   - **`IExpected`** - a common marker for expectation-bearing test data.
   - **`IReturns`** - marker for value outcomes, inherits `IExpected`.
   - **`IThrows`** - marker for exception outcomes, inherits `IExpected`.
-- Type Discrimination Flow:
+
+
+The specialized test data types can be accessed through the `IExpected` interface, and through the inherited corresponding `IReturns` and `IThrows` marker interfaces. This enables pattern matching. Type Discrimination Flow:
 
 ![CsabaDu_DynamicTestData_TestData_Choice](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Choice.svg)  
-
-The specialized test data types can be accessed through the `IExpected` interface, and through the inherited corresponding `IReturns` and `IThrows` marker interfaces. This enables pattern matching.  
 
 ---
 
