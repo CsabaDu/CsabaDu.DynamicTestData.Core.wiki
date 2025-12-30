@@ -19,7 +19,7 @@
   Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, or a flattened argument array of selected properties of the instance.
 
 - **`PropsCode`**  
-  Controls which properties are included when exposing test data (for example, payload only, expected only, or all named properties).
+  Controls which properties are included when exposing test data (for example, all named properties including TestCaseName ('PropsCode.TestCaseName'), all excluding TestCaseName ('PropsCode.Expected'), or all excluding TestCaseName and Expected property if marker type matches with PropsCode value ('PropsCode.Returns', ('PropsCode.Throws'))).
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.DataStrategyTypes;
