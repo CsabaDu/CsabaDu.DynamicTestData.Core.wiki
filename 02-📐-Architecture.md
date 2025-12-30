@@ -369,14 +369,13 @@ The Conversion Pipeline is a critical component of the architecture, acting as a
   This is the operational engine of the Core module - lazy, deterministic, framework-agnostic, and safe for parallel test discovery.  
 
 ---
-
 ## Summary
 
-**CsabaDu.DynamicTestData.Core** provides a compact, expressive, and type-safe foundation for modeling test cases. Its layered DTO architecture cleanly separates identity, core contracts, vertical and horizontal specialization, and runtime intent discrimination, making the shape and purpose of every test case explicit and discoverable.
+**CsabaDu.DynamicTestData.Core** provides a compact, expressive, and type-safe foundation for modeling test cases, optimized for systematic, large-scale parameterized testing. Its layered DTO architecture cleanly separates identity, core contracts, specialization, and runtime intent, making every test case's shape and purpose explicit.
 
-The package centers on **immutable DTOs**, well-scoped contracts, and conversion primitives. A deterministic **Conversion Pipeline** sits at the heart of the Core: it transforms Core DTOs into framework-specific representations, enforces identity and deduplication rules, applies canonical formatting and comparers, and exposes clear extension points for adapters. Because the pipeline is intentionally minimal and pluggable, higher-level packages can implement execution semantics without changing Core types.
+The package centers on **immutable DTOs**, well-scoped contracts, and a deterministic **Conversion Pipeline** that efficiently transforms DTOs into framework-specific representations with lazy enumeration and semantic deduplication. While designed with a practical arity limit of nine parameters and an initial learning curve, this investment yields substantial returns in long-term test suite maintainability, clarity, and robustness.
 
-Self-documenting names and strategy enums deliver traceability and representation flexibility required for robust, framework-agnostic test automation. In short, the Core defines the identity and intent of test data; adapters and integration layers consume that canonical surface to implement execution, reporting, and framework integration.
+Self-documenting names and strategy enums deliver the traceability required for framework-agnostic test automation. In essence, the Core defines the identity and intent of test data; adapters and integration layers implement execution and reporting—enabling scalable, predictable testing with compile-time safety and human-readable diagnostics.
 
 ---
 
