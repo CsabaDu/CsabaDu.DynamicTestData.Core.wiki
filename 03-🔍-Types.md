@@ -127,4 +127,8 @@ public static class EnumValidator
 
 ---
 
+## TestDataTypes.Interfaces
+
+---
+
 [← 📐 Architecture](02-📐-Architecture) | [↑ top](#csabadudynamictestdatacore---types) | [🌍 Project Ecosystem →](04-🌍-Project-Ecosystem)
