@@ -27,15 +27,12 @@
 
 **CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the **CsabaDu.DynamicTestData** ecosystem. Its goals are to make test intent explicit, preserve compile-time safety, enable predictable runtime behavior, and produce traceable, human-readable test case names for deterministic test discovery and diagnostics.  
 
-The Core framework provides a structured, immutable, and framework-agnostic foundation for generating and managing test data in parameterized testing. It models test cases as **intent-bearing DTOs**, defines a **semantic identity model**, and includes a **conversion pipeline** that transforms `TestData` into executable rows for xUnit, NUnit, MSTest, or custom test frameworks.  
-
-The Core module is deliberately free of test-framework dependencies. It focuses on correctness, clarity, and extensibility. 
-
+The Core framework provides a structured, immutable, and framework-agnostic foundation for generating and managing test data in parameterized testing. It models test cases as **intent-bearing DTOs**, defines a **semantic identity model**, and includes a **conversion pipeline** that transforms `TestData` into executable rows for xUnit, NUnit, MSTest, or custom test frameworks. The Core module is deliberately free of test-framework dependencies. 
 ---
 
 ## **Core Test Data Concepts**
 
-The Core module models test cases as immutable, intent-bearing DTOs. Key concepts:
+The Core module models test cases as immutable, intent-bearing DTOs. It focuses on correctness, clarity, and extensibility. Key concepts:
 
 - **Identity and Equality**  
   Every test case exposes a stable, human-readable identity and implements semantic equality to support deduplication, grouping, and consistent behavior across all specialization families.  
@@ -89,6 +86,8 @@ The Core module models test cases as immutable, intent-bearing DTOs. Key concept
 ## Namespace Hierarchy
 The Core package is organized to separate contracts, concrete types, and supporting utilities:
 
+![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
+
 - **CsabaDu.DynamicTestData.Core.DataStrategyTypes**  
   Strategy enums.  
 
@@ -106,9 +105,6 @@ The Core package is organized to separate contracts, concrete types, and support
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Factories**  
   Static `TestData` and display name factories.  
-
-
-![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
 
 This namespace layout promotes discoverability and clear responsibilities for adapter authors and consumers.
 
