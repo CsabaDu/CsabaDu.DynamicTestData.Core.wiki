@@ -248,13 +248,15 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 **TestData sublayers**  
 
-The TestData system is structured into two parallel sublayers: the **general scenario depth**, which models arity and argument composition across a family of immutable test-data types, and the **intentional specialization depth**, which models the expected outcome semantics (returns vs. throws) and typed expectations. Both hierarchies derives from the non-generic `TestData` base class, but they serve distinct roles: the general scenario depth captures the shape and cardinality of test inputs, while the intentional specialization depth captures outcome intent and type-level guarantees.
+The TestData system is structured into two parallel sublayers: the **general scenario depth**, which models arity and argument composition across a family of immutable test-data types, and the **intentional specialization depth**, which models the expected outcome semantics (returns vs. throws) and typed expectations. Both hierarchies derives from the non-generic `TestData` base class, but they serve distinct roles: the general scenario depth captures the shape and cardinality of test inputs, while the intentional specialization depth captures outcome intent and type-level guarantees.  
+
+**TestData Depths Comparison**  
 
 | Depth            | Purpose                                    | `TResult` Type | Contracts / Concrete Types                                | Outcome Prefix | Notes                                                                 |
 |------------------|--------------------------------------------|----------------|---------------------------------------------------|----------------|----------------------------------------------------------------------|
-| **General**      | Literal expectation of positive behavior   | `string`       | `ITestData<string>` → `TestData<T1..T9>`  | *(none)*       | Used for descriptive labels or identifiers; human-readable outcomes. |
-| **Returns**      | Success scenarios (value outcomes)         | `struct`       | `ITestData<TStruct>` → `TestDataReturns<TStruct, T1..T9>` | `"returns"`    | Constrained to value types; immutable classes; type-safe success.    |
-| **Throws**       | Failure scenarios (exception outcomes)     | `Exception`    | `ITestData<TException>` → `TestDataThrows<TException, T1..T9>` | `"throws"`     | Constrained to exception types; immutable classes; type-safe failure.|
+| **General**      | Literal expectation of positive behavior   | `string`       | `ITestData` → `TestData<T1..T9>`  | *(none)*       | Used for descriptive labels or identifiers; human-readable outcomes. |
+| **Returns**      | Success scenarios (value outcomes)         | `struct`       | `ITestData, IReturns<TStruct>` → `TestDataReturns<TStruct, T1..T9>` | `"returns"`    | Constrained to value types; immutable classes; type-safe success.    |
+| **Throws**       | Failure scenarios (exception outcomes)     | `Exception`    | `ITestData, IThrows<TException>` → `TestDataThrows<TException, T1..T9>` | `"throws"`     | Constrained to exception types; immutable classes; type-safe failure.|
 
 ---
 
@@ -367,11 +369,11 @@ The **specialization hierarchy** runs parallel to the general scenario depth and
 The **Conversion Pipeline** is a critical component of the architecture, acting as a deterministic, pluggable adapter boundary. It transforms immutable DTOs into framework-specific test cases, ensuring flexibility and consistency. The pipeline supports essential features like **deduplication**, **formatting**, **identity**, and **comparers**. By focusing on **contracts** and **conversion primitives**, we ensure seamless integration and transformation of data across different frameworks, making the system adaptable and robust.
 ### Conclusion
 
-**CsabaDu.DynamicTestData.Core** provides a compact, expressive, and type‑safe foundation for modeling test cases. Its layered DTO architecture cleanly separates identity, core contracts, vertical and horizontal specialization, and runtime intent discrimination, making the shape and purpose of every test case explicit and discoverable.
+**CsabaDu.DynamicTestData.Core** provides a compact, expressive, and type-safe foundation for modeling test cases. Its layered DTO architecture cleanly separates identity, core contracts, vertical and horizontal specialization, and runtime intent discrimination, making the shape and purpose of every test case explicit and discoverable.
 
-The package centers on **immutable DTOs**, well‑scoped contracts, and conversion primitives. A deterministic **Conversion Pipeline** sits at the heart of the Core: it transforms Core DTOs into framework‑specific representations, enforces identity and deduplication rules, applies canonical formatting and comparers, and exposes clear extension points for adapters. Because the pipeline is intentionally minimal and pluggable, higher‑level packages can implement execution semantics without changing Core types.
+The package centers on **immutable DTOs**, well-scoped contracts, and conversion primitives. A deterministic **Conversion Pipeline** sits at the heart of the Core: it transforms Core DTOs into framework-specific representations, enforces identity and deduplication rules, applies canonical formatting and comparers, and exposes clear extension points for adapters. Because the pipeline is intentionally minimal and pluggable, higher-level packages can implement execution semantics without changing Core types.
 
-Self‑documenting names and strategy enums deliver traceability and representation flexibility required for robust, framework‑agnostic test automation. In short, the Core defines the identity and intent of test data; adapters and integration layers consume that canonical surface to implement execution, reporting, and framework integration.
+Self-documenting names and strategy enums deliver traceability and representation flexibility required for robust, framework-agnostic test automation. In short, the Core defines the identity and intent of test data; adapters and integration layers consume that canonical surface to implement execution, reporting, and framework integration.
 
 ---
 
