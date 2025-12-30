@@ -15,9 +15,6 @@
 
 ## DataStrategyTypes
 
-**Készítés alatt**
-
-A címeknek csak a témát kell tartalmazniuk, ez világos. Most már csak el kell készítenem a szükséges leírásokat. Az irányelvek szerint a címek egyszerűek és lényegre törőek legyenek, tehát nem kell túl bonyolítani. Most már csak a feladatot kell végrehajtanom, hogy minden a megfelelő formátumban és röviden készüljön el.
 ### ArgsCode
 - **Purpose:** Controls how a `TestData` instance is represented in the test-data `object[]` used for row generation.  
 - **Modes:**  
@@ -72,9 +69,6 @@ public enum PropsCode
     Throws,
 }
 ```
-
----
-
 
 ---
 
