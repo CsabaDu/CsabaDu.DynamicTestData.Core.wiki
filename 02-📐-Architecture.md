@@ -27,8 +27,7 @@
 
 **CsabaDu.DynamicTestData.Core** is the foundational module that defines the type system, contracts, and DTOs used to represent test cases across the **CsabaDu.DynamicTestData** ecosystem. Its goals are to make test intent explicit, preserve compile-time safety, enable predictable runtime behavior, and produce traceable, human-readable test case names for deterministic test discovery and diagnostics.  
 
-The Core framework provides a structured, immutable, and framework-agnostic foundation for generating and managing test data in parameterized testing. It models test cases as **intent-bearing DTOs**, defines a **semantic identity model**, and includes a **conversion pipeline** that transforms `TestData` into executable rows for xUnit, NUnit, MSTest, or custom test frameworks. The Core module is deliberately free of test-framework dependencies.  
-
+The Core module is deliberately free of test-framework dependencies. This framework provides a structured, immutable, and framework-agnostic foundation for generating and managing test data in parameterized testing. It models test cases as **intent-bearing DTOs**, defines a **semantic identity model**, and includes a **conversion pipeline** that transforms `TestData` into executable rows for xUnit, NUnit, MSTest, or custom test frameworks.  
 ---
 
 ## **Core Test Data Concepts**
