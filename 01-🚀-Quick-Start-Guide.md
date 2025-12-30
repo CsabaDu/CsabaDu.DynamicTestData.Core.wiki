@@ -57,8 +57,7 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
     - `CreateTestData` → for positive behavior assertion,  
     - `CreateTestDataReturns` → for returned value assertion,  
     - `CreateTestDataThrows` → for thrown exception asserion  
-  - **Convert each** `ITestData` instance into a row with `ToParams` method  
-  - **Add rows** with `yield return`  
+  - **Add data** with `yield return`  
 
 >---
 > 🛠️ To ensure **parameter order consistency** and enhance **readability**, it is recommended to define **local methods** within your data source methods.  
@@ -77,16 +76,18 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
 Each data row must follow a **consistent sequence**:  
 
 1. **`string definition`** → Describes the test case scenario.  
-2. **`TResult expected`** → The *non‑nullable* expected outcome:  
+2. **Expected test result** → The *non‑nullable* expected outcome:  
    - `string` for general cases (`CreateTestData`).  
    - `ValueType` for return‑based tests (`CreateTestDataReturns`).  
    - `Exception` for throw‑based tests (`CreateTestDataThrows`).  
 3. **Test parameters** → Any type, provided in a **consistent order**.  
    - Each row must include **1 to 9 parameters**.  
 
-**Example:**  
+**Examples:**  
 ```csharp
-(string definition, TResult expected, T1? arg1, ..., T9? arg9)
+CreateTestData(string definition, string result, T1? arg1, ..., T9? arg9);
+CreateTestDataReturns(string definition, TStruct expected, T1? arg1, ..., T9? arg9);
+CreateTestDataThrows(string definition, TException expected, T1? arg1, ..., T9? arg9);
 ```
 
 >---
@@ -95,30 +96,29 @@ Each data row must follow a **consistent sequence**:
 >---
 
 ```csharp
-public IEnumerable<object?[]> MyTestDataSourceMethod(ArgsCode argsCode, PropsCode propsCode)
+public IEnumerable<object?[]> MyTestDataSourceMethod()
 {
     string? fooBar = null;
     string definition = "'null' does nothing";
     int expected = 0;
-    yield return testDataToParams();
+    yield return createTestData();
 
     fooBar = "foo";
     definition = $"{fooBar} does something";
     ++expected;
-    yield return testDataToParams();
+    yield return createTestData();
 
     fooBar = "bar";
     definition = $"{fooBar} does something else";
     expected = 42;
-    yield return testDataToParams();
+    yield return createTestData();
 
     // Local method to create a row in consistent format
-    void testDataToParams()
+    void createTestData()
     => TestDataFactory.CreateTestDataReturns(
         definition,
         expected,
-        fooBar)
-        .ToParams(argsCode, propsCode);
+        fooBar);
 }
 ```
 
@@ -144,28 +144,11 @@ public MyTestClass
 
 ---
 
-
 ## 5. Prepare Test Methods & Run Tests  
 
 In the test class -  
 
 - **Expose test data** via static `IEnumerable<object?[]>` property or method  
-- **Initialize** it with one of the following `ArgsCode` options, depending on how you want your test method to receive parameters and how display names should appear:
-  - **`ArgsCode.Instance`**
-    - The test method receives a single, strongly-typed `TTestData` instance as its parameter.
-    - Inputs and expected results are exposed as properties (`Expected`, `Arg1`, `Arg2`, …).
-    - Display names are rich and descriptive, generated from the `TestCaseName` property`of the `TTestData` record (via `ToString()`).
-    >---
-    > 🛠️ When using `ArgsCode.Instance`, the `PropsCode` parameter is ignored (initialize with `default`).  
-
-    >---
-  - **`ArgsCode.Properties`**
-    - The test method receives multiple parameters directly, mathching the properties of the `TTestData` record.
-    - Display names use default formatting based on parameter values.
-    >---
-    > 🛠️ Use `PropsCode.Expected` for second parameter to exclude the `TestCaseName` property from the row.  
-
-    >---
 
 ---
 
@@ -176,19 +159,13 @@ In the test class -
   | NUnit    | `[TestCaseSource]` |  
   | xUnit / xUnit.v3 | `[MemberData]` |  
 
-- **Write the test method** and define parameters in accordance with the data strategy:  
-
----
-
-- **With `ArgsCode.Instance`**:
-  - Add a single strongly-typed `testData` parameter of type `ITestData`
-  - Access values via properties like `Expected`, `Arg1`, `Arg2`, etc.  
+- **Write the test method** 
 
 ```csharp
-private static IEnumerable<object?[]> MyDataSource_Instance
-=> DataSource.MyDataSourceMethod(ArgsCode.Instance, default);
+private static IEnumerable<object?[]> MyTestDataSource
+=> DataSource.MyTestDataSourceMethod();
 
-[TestMethod, DynamicData(nameof(MyDataSource_Instance))]
+[TestMethod, DynamicData(nameof(MyTestDataSource))]
 public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string> testData)
 {
     // Arrange
@@ -206,36 +183,6 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
 // MyClassTest_DoSomething_returns_Expected('null' does nothing => returns 0)
 // MyClassTest_DoSomething_returns_Expected(foo does something => returns 1)
 // MyClassTest_DoSomething_returns_Expected(bar does something else => returns 42)
-```
-
----
-
-- **With `ArgsCode.Properties`**:  
-  - Add individual parameters in the same order as defined
-  - Access them directly by name  
-
-
-```csharp
-private static IEnumerable<object?[]> MyDataSource_Properties
-=> DataRowSource.MyDataRowSourceMethod(ArgsCode.Properties, PropsCode.Expected);
-
-[TestMethod, DynamicData(nameof(MyDataSource_Properties))]
-public void MyClassTest_Properties_DoSomething_returns_Expected(int expected, string fooBoar)
-{
-    // Arrange
-    var sut = new MyClass();
-
-    // Act
-    var actual = sut.DoSomething(fooBar);
-
-    // Assert
-    Assert.AreEqual(expected, actual);
-}
-
-// == VisualStudio Test Explorer will display the test names as: ==
-// MyClassTest_DoSomething_returns_Expected(foobar: null, expected: 0)
-// MyClassTest_DoSomething_returns_Expected(foobar: foo, expected: 1)
-// MyClassTest_DoSomething_returns_Expected(foobar: bar, expected: 42)
 ```
 
 ---
