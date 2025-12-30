@@ -112,7 +112,7 @@ public static class EnumValidator
     public static TEnum Defined<TEnum>(
         this TEnum enumValue,
         string? paramName)
-        where TEnum : struct, Enum
+    where TEnum : struct, Enum
     => Enum.IsDefined(typeof(TEnum), enumValue) ?
         enumValue
         : throw enumValue.GetInvalidEnumArgumentException(paramName);
@@ -120,7 +120,7 @@ public static class EnumValidator
     public static InvalidEnumArgumentException GetInvalidEnumArgumentException<TEnum>(
         this TEnum enumValue,
         string? paramName)
-        where TEnum : struct, Enum
+    where TEnum : struct, Enum
     => new(paramName, (int)(object)enumValue, typeof(TEnum));
 }
 ```
