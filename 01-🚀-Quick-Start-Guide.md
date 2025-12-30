@@ -67,7 +67,7 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
 * ### **Usage and Decision Flow**
   Which factory method should you use?   
 
-![CsabaDu_DynamicTestData_TestData_UsageDecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_UsageDecisionFlow.svg)  
+![CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow.svg)  
 
 ---
 
@@ -185,14 +185,14 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
 }
 
 // == VisualStudio Test Explorer will display the test names as: ==
-// MyClassTest_DoSomething_returns_Expected('null' does nothing => returns 0)
-// MyClassTest_DoSomething_returns_Expected(foo does something => returns 1)
-// MyClassTest_DoSomething_returns_Expected(bar does something else => returns 42)
+// MyClassTest_DoSomething_returns_Expected(testData: 'null' does nothing => returns 0)
+// MyClassTest_DoSomething_returns_Expected(testData: foo does something => returns 1)
+// MyClassTest_DoSomething_returns_Expected(testData: bar does something else => returns 42)
 ```
 
 ---
 
-- Once configured, simply **run the tests**. The framework will consume the generated rows, apply the correct display names, and enforce type‑safe expectations.
+- Once configured, simply **run the tests**. The framework will consume the generated rows, apply the correct display names, and enforce type-safe expectations.
 
 ---
 
