@@ -67,7 +67,7 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
 * ### **Usage and Decision Flow**
   Which factory method should you use?   
 
-![CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_UsageAndDecisionFlow.svg)  
+![CsabaDu_DynamicTestData_TestData_UsageDecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_UsageDecisionFlow.svg)  
 
 ---
 
