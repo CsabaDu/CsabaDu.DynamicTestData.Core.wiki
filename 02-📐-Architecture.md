@@ -12,7 +12,7 @@
 - [Core Architectural Layers](#core-architectural-layers)  
 - [Four-layered TestData DTO](#four-layered-testdata-dto)  
 - [Utility Layers](#utility-layers)  
-- [Conclusion](#Conclusion)  
+- [Summary](#summary)  
 
 ---
 
@@ -188,6 +188,10 @@ This four-layered DTO architecture enables type-safe test data composition while
   - Forms the foundation for the conversion pipeline  
 
 - **`TestData`**  
+  - Abstract, framework-agnostic base that captures a test scenario's identity and argument shape without tying to expected-outcome generics.  
+  - Exposes `TestCaseName` (or IdentityKey), a canonical `object?[] ToParams()` conversion, and lightweight metadata used by the Conversion Pipeline.  
+  - Implements the non-generic `ITestData` so adapters and the pipeline can consume any concrete variant uniformly; concrete subclasses may also implement `IExpected`/`IReturns`/`IThrows`.  
+  - Provide stable identity for deduplication, supply ordered parameters for target frameworks, and offer a consistent `ToString()`/display representation for discovery and reporting.  
 
 ---
 
@@ -229,13 +233,14 @@ The specialized test data types can be accessed through the `IExpected` interfac
   - **Constrained:** use `notnull`, `struct`, or `Exception` constraints where appropriate.  
   - **Composable:** implementations also satisfy the non-generic markers for adapter compatibility. 
 
-- **`IExpected<TResult> where TResult : notnull`**  
-  - typed `Expected` property plus inherited non-generic behavior.  
-- **`IReturns<TStruct> where TStruct : struct`**  
-  - typed returns marker.  
-- **`IThrows<TException> where TException : Exception`**  
-  - typed throws marker.  
-- **`TestDataExpected<TResult>`**  
+- **`IExpected<TResult> where TResult : notnull`** - typed `Expected` property plus inherited non-generic behavior.  
+- **`IReturns<TStruct> where TStruct : struct`** - typed returns marker.  
+- **`IThrows<TException> where TException : Exception`** - typed throws marker.  
+- **`TestDataExpected<TResult>`** - Abstract base that centralizes typed expectation behavior for concrete test-data types and implements `IExpected<TResult>` (and the non-generic `IExpected`) to provide a single, consistent surface for adapters and specializations.  
+  - Expose typed expectation via a read-only `TResult Expected` property.
+  - Implement non-generic contract by returning the typed value from `object GetExpected()` and providing a `ResultPrefix` for display/formatting.
+  - Provide shared validation and normalization for expected values (null checks, invariants required by `TResult` constraints).
+  - Offer common formatting used by `ToString()` and display helpers so all derived classes render expectations consistently.
 
 ---
 
@@ -301,7 +306,7 @@ The **specialization hierarchy** runs parallel to the general scenario depth and
 ## Utility Layers
 
 ### 5. Factory Layer
-  A discoverable, consistent API for creating TestData instances.  
+  A discoverable, consistent API for creating TestData instances. This static utility class provides a unified, type-safe API for constructing the hierarchical DTOs.  
 
 ![CsabaDu_DynamicTestData_TestDataFactory_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataFactory_Association.svg)  
 
@@ -313,7 +318,7 @@ The **specialization hierarchy** runs parallel to the general scenario depth and
 ---
 
 **Architectural significance:**  
-  This is the centralized ergonomic entry point for all test data types within the Core module. The factory acts as the architectural gatekeeper between test case definition and concrete instantiation. This static utility class provides a unified, type-safe API for constructing the hierarchical DTOs. 
+  This is the centralized ergonomic entry point for all test data types within the Core module. The factory acts as the architectural gatekeeper between test case definition and concrete instantiation.  
 
 ---
 
@@ -366,8 +371,11 @@ The **specialization hierarchy** runs parallel to the general scenario depth and
 
 ### Conclusion
 
-The **Conversion Pipeline** is a critical component of the architecture, acting as a deterministic, pluggable adapter boundary. It transforms immutable DTOs into framework-specific test cases, ensuring flexibility and consistency. The pipeline supports essential features like **deduplication**, **formatting**, **identity**, and **comparers**. By focusing on **contracts** and **conversion primitives**, we ensure seamless integration and transformation of data across different frameworks, making the system adaptable and robust.
-### Conclusion
+The **Conversion Pipeline** is a critical component of the architecture, acting as a deterministic, pluggable adapter boundary. It transforms immutable DTOs into framework-specific test cases, ensuring flexibility and consistency. The pipeline supports essential features like **deduplication**, **formatting**, **identity**, and **comparers**. By focusing on **contracts** and **conversion primitives**, we ensure seamless integration and transformation of data across different frameworks, making the system adaptable and robust.  
+
+---
+
+## Summary
 
 **CsabaDu.DynamicTestData.Core** provides a compact, expressive, and type-safe foundation for modeling test cases. Its layered DTO architecture cleanly separates identity, core contracts, vertical and horizontal specialization, and runtime intent discrimination, making the shape and purpose of every test case explicit and discoverable.
 
