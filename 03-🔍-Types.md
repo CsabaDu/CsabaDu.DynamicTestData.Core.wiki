@@ -121,10 +121,8 @@ public static class EnumValidator
         this TEnum enumValue,
         string? paramName)
         where TEnum : struct, Enum
-        => new InvalidEnumArgumentException(
-            paramName,
-            (int)(object)enumValue,
-            typeof(TEnum));
+    => new(paramName, (int)(object)enumValue, typeof(TEnum));
+
 }
 ```
 
