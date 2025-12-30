@@ -353,7 +353,7 @@ The **specialization hierarchy** runs parallel to the general scenario depth and
 ### 7. Conversion Pipeline
   Transforms TestData collections into framework-compatible rows with semantic deduplication.  
 
-The Conversion Pipeline is a critical component of the architecture, acting as a deterministic, pluggable adapter boundary. It transforms immutable DTOs into framework-specific test cases, ensuring flexibility and consistency. The pipeline supports essential features like **deduplication**, **formatting**, **identity**, and **comparers**. By focusing on **contracts** and **conversion primitives**, we ensure seamless integration and transformation of data across different frameworks, making the system adaptable and robust.  
+The Conversion Pipeline is a critical component of the architecture, acting as a deterministic, pluggable adapter boundary. It transforms immutable DTOs into framework-specific test cases, ensuring flexibility and consistency. The pipeline supports essential features like **deduplication**, **formatting**, **identity**, and **comparers**. It ensures seamless integration and transformation of data across different frameworks, making the system adaptable and robust.  
 
 ![CsabaDu_DynamicTestData_ConversionPipeline_Association](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_ConversionPipeline_Association.svg)  
 
