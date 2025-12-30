@@ -122,7 +122,6 @@ public static class EnumValidator
         string? paramName)
         where TEnum : struct, Enum
     => new(paramName, (int)(object)enumValue, typeof(TEnum));
-
 }
 ```
 
