@@ -19,7 +19,7 @@ Strategy enums that control how `ITestData` is converted, displayed, and exporte
 
 ---
 
-### ArgsCode enum
+### `ArgsCode` enum
 - **Purpose:** Controls how a `TestData` instance is represented in the test-data `object[]` used for row generation.  
 - **Modes:**  
   - **Instance** — the array contains the complete `ITestData` instance as a single element; `PropsCode` is ignored.  
@@ -27,7 +27,7 @@ Strategy enums that control how `ITestData` is converted, displayed, and exporte
 
 ---
 
-### PropsCode enum
+### `PropsCode` enum
 - **Purpose:** Selects which `ITestData` properties are included when `ArgsCode.Properties` is used or when exporting/displaying test data.  
 - **Values:**  
   - **TestCaseName** — include all properties, including `TestCaseName`.  
@@ -82,7 +82,7 @@ public enum PropsCode
 
 ## Validators
 
-### EnumValidator static class
+### `EnumValidator` static class
 
 A compact, consistent runtime validation surface for enum‑based strategy values used by the Conversion Pipeline.
 
