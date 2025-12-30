@@ -223,7 +223,7 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 - **`IExpected<TResult> where TResult : notnull`**  
   - typed `Expected` property plus inherited non-generic behavior.  
-- **`IReturns<TResult> where TResult : notnull`**  
+- **`IReturns<TStruct> where TStruct : struct`**  
   - typed returns marker.  
 - **`IThrows<TException> where TException : Exception`**  
   - typed throws marker.  
