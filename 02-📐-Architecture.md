@@ -89,16 +89,16 @@ The Core package is organized to separate contracts, concrete types, and support
   Static `enum`-validator methods.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Interfaces**  
-  The `ITestData` interfaces, and contracts for identity, equality, and intent signaling.  
+  The `ITestData` interface, and contracts for identity, equality, and intent signaling.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes**  
-  The concrete hierarchical `TestData` DTO types.  
+  The abstract and concrete hierarchical `TestData` DTO types.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Factories**  
-  Static `TestData` and display name factories.  
+  Static `TestData` factories.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Converters**  
-  Static converters of `TestData` and its collections.  
+  Static converters of `TestData` collections.  
 
 This namespace layout promotes discoverability and clear responsibilities for adapter authors and consumers.
 
