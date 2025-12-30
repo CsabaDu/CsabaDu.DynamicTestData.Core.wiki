@@ -113,9 +113,9 @@ public static class EnumValidator
         this TEnum enumValue,
         string? paramName)
         where TEnum : struct, Enum
-        => Enum.IsDefined(typeof(TEnum), enumValue) ?
-            enumValue
-            : throw enumValue.GetInvalidEnumArgumentException(paramName);
+    => Enum.IsDefined(typeof(TEnum), enumValue) ?
+        enumValue
+        : throw enumValue.GetInvalidEnumArgumentException(paramName);
 
     public static InvalidEnumArgumentException GetInvalidEnumArgumentException<TEnum>(
         this TEnum enumValue,
