@@ -237,10 +237,9 @@ The specialized test data types can be accessed through the `IExpected` interfac
 - **`IReturns<TStruct> where TStruct : struct`** - typed returns marker.  
 - **`IThrows<TException> where TException : Exception`** - typed throws marker.  
 - **`TestDataExpected<TResult>`** - Abstract base that centralizes typed expectation behavior for concrete test-data types and implements `IExpected<TResult>` (and the non-generic `IExpected`) to provide a single, consistent surface for adapters and specializations.  
-  - Expose typed expectation via a read-only `TResult Expected` property.
-  - Implement non-generic contract by returning the typed value from `object GetExpected()` and providing a `ResultPrefix` for display/formatting.
-  - Provide shared validation and normalization for expected values (null checks, invariants required by `TResult` constraints).
-  - Offer common formatting used by `ToString()` and display helpers so all derived classes render expectations consistently.
+  - Expose typed expectation via a read-only `TResult Expected` property.  
+  - Implement non-generic contract by returning the typed value from `object GetExpected()` and providing a `ResultPrefix` for display/formatting.  
+  - Provide shared validation and normalization for expected values (null checks, invariants required by `TResult` constraints).  
 
 ---
 
