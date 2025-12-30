@@ -346,7 +346,7 @@ The **specialization hierarchy** runs parallel to the general scenario depth and
   - Converts TestData into `object?[]` rows  
   - Supports custom row types via generic converters  
   - Deduplicates based on semantic identity  
-  - Streams results lazily for efficienc  
+  - Streams results lazily for efficiency  
 
 ---
 
@@ -355,8 +355,16 @@ The **specialization hierarchy** runs parallel to the general scenario depth and
 
 ---
 
-## Conclusion
-**CsabaDu.DynamicTestData.Core** defines a compact, expressive, and type-safe foundation for representing test cases. Its layered DTO architecture separates identity, core contracts, vertical and horizontal specialization, and runtime intent discrimination. Self-documenting names and strategy enums provide the traceability and representation flexibility required for robust, framework-agnostic test automation. The Core package intentionally focuses on immutable DTOs, contracts, and conversion primitives; framework integration and execution behavior are implemented by adapters and higher-level packages that consume these Core types.
+### Conclusion
+
+The **Conversion Pipeline** is a critical component of the architecture, acting as a deterministic, pluggable adapter boundary. It transforms immutable DTOs into framework-specific test cases, ensuring flexibility and consistency. The pipeline supports essential features like **deduplication**, **formatting**, **identity**, and **comparers**. By focusing on **contracts** and **conversion primitives**, we ensure seamless integration and transformation of data across different frameworks, making the system adaptable and robust.
+### Conclusion
+
+**CsabaDu.DynamicTestData.Core** provides a compact, expressive, and type‑safe foundation for modeling test cases. Its layered DTO architecture cleanly separates identity, core contracts, vertical and horizontal specialization, and runtime intent discrimination, making the shape and purpose of every test case explicit and discoverable.
+
+The package centers on **immutable DTOs**, well‑scoped contracts, and conversion primitives. A deterministic **Conversion Pipeline** sits at the heart of the Core: it transforms Core DTOs into framework‑specific representations, enforces identity and deduplication rules, applies canonical formatting and comparers, and exposes clear extension points for adapters. Because the pipeline is intentionally minimal and pluggable, higher‑level packages can implement execution semantics without changing Core types.
+
+Self‑documenting names and strategy enums deliver traceability and representation flexibility required for robust, framework‑agnostic test automation. In short, the Core defines the identity and intent of test data; adapters and integration layers consume that canonical surface to implement execution, reporting, and framework integration.
 
 ---
 
