@@ -94,11 +94,11 @@ The Core package is organized to separate contracts, concrete types, and support
 - **CsabaDu.DynamicTestData.Core.TestDataTypes**  
   The concrete hierarchical `TestData` DTO types.  
 
-- **CsabaDu.DynamicTestData.Core.TestDataTypes.Converters**  
-  Static converters of `TestData` and its collections.  
-
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Factories**  
   Static `TestData` and display name factories.  
+
+- **CsabaDu.DynamicTestData.Core.TestDataTypes.Converters**  
+  Static converters of `TestData` and its collections.  
 
 This namespace layout promotes discoverability and clear responsibilities for adapter authors and consumers.
 
