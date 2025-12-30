@@ -115,7 +115,7 @@ public static class EnumValidator
         where TEnum : struct, Enum
         => new InvalidEnumArgumentException(
             paramName,
-            Convert.ToInt32(enumValue),
+            (int)(object)enumValue,
             typeof(TEnum));
 }
 ```
