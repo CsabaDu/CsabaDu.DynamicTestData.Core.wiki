@@ -89,7 +89,7 @@ The Core package is organized to separate contracts, concrete types, and support
   Static `enum`-validator methods.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes.Interfaces**  
-  The `ITestData` interface, and contracts for identity, equality, and intent signaling.  
+  The `ITestData` interface, and contracts for identity, equality, intent signaling and generic constraints.  
 
 - **CsabaDu.DynamicTestData.Core.TestDataTypes**  
   The abstract and concrete hierarchical `TestData` DTO types.  
