@@ -194,14 +194,13 @@ The architecture is organized into seven cohesive layers. Each layer has a singl
 ---
 
 #### a. Non-generic Marker Interfaces
+  Lightweight, polymorphic contracts used by pipelines and adapters for runtime intent discrimination  
 
 ![v2_TestDataTypes_Markers](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
 
-- Role: lightweight, polymorphic contracts used by pipelines and adapters for runtime intent discrimination  
-- Core interfaces:  
-  - **`IExpected`** - a common marker for expectation-bearing test data.
-  - **`IReturns`** - marker for value outcomes, inherits `IExpected`.
-  - **`IThrows`** - marker for exception outcomes, inherits `IExpected`.
+- **`IExpected`** - a common marker for expectation-bearing test data.
+- **`IReturns`** - marker for value outcomes, inherits `IExpected`.
+- **`IThrows`** - marker for exception outcomes, inherits `IExpected`.
 
 ---
 
@@ -212,21 +211,23 @@ The specialized test data types can be accessed through the `IExpected` interfac
 ---
 
 #### b. Generic and Constrained Markers
+  Provide compile-time guarantees and typed access for specializations and factories.  
 
 ![v2_TestDataTypes_Markers_Generic](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers_Generic.svg)  
 
-- Role: provide compile-time guarantees and typed access for specializations and factories.  
-- Core interfaces:  
-  - **`IExpected<TResult> where TResult : notnull`** - typed Expected property plus inherited non-generic behavior.  
-  - **`IReturns<TResult> where TResult : notnull`** - typed returns marker.  
-  - **`IThrows<TException> where TException : Exception`** - typed throws marker.  
+
 - Characteristics:  
   - **Strong typing:** enables safe, efficient access to expected values in specialized test data types.  
   - **Constrained:** use `notnull`, `struct`, or `Exception` constraints where appropriate.  
   - **Composable:** implementations also satisfy the non-generic markers for adapter compatibility. 
 
-- Abstratc type:  
-  - **`TestDataExpected<TResult>`**  
+- **`IExpected<TResult> where TResult : notnull`**  
+  - typed Expected property plus inherited non-generic behavior.  
+- **`IReturns<TResult> where TResult : notnull`**  
+  - typed returns marker.  
+- **`IThrows<TException> where TException : Exception`**  
+  - typed throws marker.  
+- **`TestDataExpected<TResult>`**  
 
 ---
 
