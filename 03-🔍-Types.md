@@ -15,11 +15,23 @@
 
 ## DataStrategyTypes
 
-- **`ArgsCode`**  
-  Controls how arguments are extracted from a TestData instance for row generation. Typical modes include full DTO instance, or a flattened argument array of selected properties of the instance.
+**Készítés alatt**
 
-- **`PropsCode`**  
-  Controls which properties are included when exposing test data (for example, all named properties including TestCaseName ('PropsCode.TestCaseName'), all excluding TestCaseName ('PropsCode.Expected'), or all excluding TestCaseName and Expected property if marker type matches with PropsCode value ('PropsCode.Returns', ('PropsCode.Throws'))).
+A címeknek csak a témát kell tartalmazniuk, ez világos. Most már csak el kell készítenem a szükséges leírásokat. Az irányelvek szerint a címek egyszerűek és lényegre törőek legyenek, tehát nem kell túl bonyolítani. Most már csak a feladatot kell végrehajtanom, hogy minden a megfelelő formátumban és röviden készüljön el.
+### ArgsCode
+- **Purpose:** Controls how a `TestData` instance is represented in the test-data `object[]` used for row generation.  
+- **Modes:**  
+  - **Instance** — the array contains the complete `ITestData` instance as a single element; `PropsCode` is ignored.  
+  - **Properties** — the array contains selected properties of the `ITestData` instance; which properties are emitted is determined by `PropsCode`.
+
+### PropsCode
+- **Purpose:** Selects which `ITestData` properties are included when `ArgsCode.Properties` is used or when exporting/displaying test data.  
+- **Values:**  
+  - **TestCaseName** — include all properties, including `TestCaseName`.  
+  - **Expected** — include all properties except `TestCaseName`.  
+  - **Returns** — same as `Expected`, but **exclude** the `Expected` property when the instance implements `IReturns`; otherwise include `Expected`.  
+  - **Throws** — same as `Expected`, but **exclude** the `Expected` property when the instance implements `IThrows`; otherwise include `Expected`.  
+- **Note:** `PropsCode` governs display/export columns and property selection for flattened parameter arrays; it does not affect `ArgsCode.Instance` behavior.
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.DataStrategyTypes;
