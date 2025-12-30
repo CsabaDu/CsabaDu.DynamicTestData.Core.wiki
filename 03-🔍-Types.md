@@ -34,7 +34,7 @@ Strategy enums that control how `ITestData` is converted, displayed, and exporte
   - **Expected** — include all properties except `TestCaseName`.  
   - **Returns** — same as `Expected`, but **exclude** the `Expected` property when the instance implements `IReturns`; otherwise include `Expected`.  
   - **Throws** — same as `Expected`, but **exclude** the `Expected` property when the instance implements `IThrows`; otherwise include `Expected`.  
-- **Note:** `PropsCode` governs display/export columns and property selection for flattened parameter arrays; it does not affect `ArgsCode.Instance` behavior.
+- **Notes:** `PropsCode` governs display/export columns and property selection for flattened parameter arrays; it does not affect `ArgsCode.Instance` behavior.
 
 ---
 
