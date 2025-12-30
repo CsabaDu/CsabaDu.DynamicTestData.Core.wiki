@@ -259,8 +259,8 @@ The TestData system is structured into two parallel sublayers: the **general sce
 | Depth            | Purpose                                    | `TResult` Type | Contracts / Concrete Types                                | Outcome Prefix | Notes                                                                 |
 |------------------|--------------------------------------------|----------------|---------------------------------------------------|----------------|----------------------------------------------------------------------|
 | **General**      | Literal expectation of positive behavior   | `string`       | `ITestData` → `TestData<T1..T9>`  | *(none)*       | Used for descriptive labels or identifiers; human-readable outcomes. |
-| **Returns**      | Success scenarios (value outcomes)         | `struct`       | `ITestData, IReturns<TStruct>` → `TestDataReturns<TStruct, T1..T9>` | `"returns"`    | Constrained to value types; immutable classes; type-safe success.    |
-| **Throws**       | Failure scenarios (exception outcomes)     | `Exception`    | `ITestData, IThrows<TException>` → `TestDataThrows<TException, T1..T9>` | `"throws"`     | Constrained to exception types; immutable classes; type-safe failure.|
+| **Returns**      | Success scenarios (value outcomes)         | `struct`       | `ITestData, IReturns<out TStruct>` → `TestDataReturns<TStruct, T1..T9>` | `"returns"`    | Constrained to value types; immutable classes; type-safe success.    |
+| **Throws**       | Failure scenarios (exception outcomes)     | `Exception`    | `ITestData, IThrows<out TException>` → `TestDataThrows<TException, T1..T9>` | `"throws"`     | Constrained to exception types; immutable classes; type-safe failure.|
 
 ---
 
