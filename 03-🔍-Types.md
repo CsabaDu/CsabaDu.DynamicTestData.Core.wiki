@@ -15,11 +15,17 @@
 
 ## DataStrategyTypes
 
+Strategy enums that control how `ITestData` is converted, displayed, and exported by the Conversion Pipeline.  
+
+---
+
 ### ArgsCode enum
 - **Purpose:** Controls how a `TestData` instance is represented in the test-data `object[]` used for row generation.  
 - **Modes:**  
   - **Instance** — the array contains the complete `ITestData` instance as a single element; `PropsCode` is ignored.  
   - **Properties** — the array contains selected properties of the `ITestData` instance; which properties are emitted is determined by `PropsCode`.
+
+---
 
 ### PropsCode enum
 - **Purpose:** Selects which `ITestData` properties are included when `ArgsCode.Properties` is used or when exporting/displaying test data.  
@@ -29,6 +35,8 @@
   - **Returns** — same as `Expected`, but **exclude** the `Expected` property when the instance implements `IReturns`; otherwise include `Expected`.  
   - **Throws** — same as `Expected`, but **exclude** the `Expected` property when the instance implements `IThrows`; otherwise include `Expected`.  
 - **Note:** `PropsCode` governs display/export columns and property selection for flattened parameter arrays; it does not affect `ArgsCode.Instance` behavior.
+
+---
 
 ```csharp
 namespace CsabaDu.DynamicTestData.Core.DataStrategyTypes;
