@@ -4,12 +4,12 @@
 
 # CsabaDu.DynamicTestData.Core - Types
 
-[DataStrategyTypes](#Statics)  
-[Validators](#Validators)
-[TestDataTypes.Interfaces](#TestDataTypesInterfaces)  
-[TestDataTypes](#TestDataTypes)  
-[TestDataTypes.Factories](#TestDataTypesFactories)  
-[TestDataTypes.Converters](#TestDataTypesConverters)  
+- [DataStrategyTypes](#Statics)  
+- [Validators](#Validators)  
+- [TestDataTypes.Interfaces](#TestDataTypesInterfaces)  
+- [TestDataTypes](#TestDataTypes)  
+- [TestDataTypes.Factories](#TestDataTypesFactories)  
+- [TestDataTypes.Converters](#TestDataTypesConverters)  
 
 ---
 
