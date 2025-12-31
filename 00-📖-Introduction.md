@@ -65,10 +65,10 @@ The converter applies **semantic deduplication** using `INamedTestCase` identity
 
 All of this is built on a deliberate **four-layer architectural model**:
 
-- **Base layer** → Identity, naming, and equality semantics  
+- **Foundational layer** → Identity, naming, and equality semantics  
 - **Core layer** → Universal, non-generic dynamic handling  
-- **Depth layer** → Parallel generic specializations (general, returns, throws)  
 - **Pattern layer** → Marker interfaces and constraints for intent discovery and routing  
+- **Depth layer** → Parallel generic specializations (general, returns, throws)  
 
 Together, these layers form a cohesive, expressive, and robust foundation for building maintainable, large-scale test suites.
 
