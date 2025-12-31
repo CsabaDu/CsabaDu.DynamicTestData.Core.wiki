@@ -860,7 +860,7 @@ where TTestData : notnull, ITestData
 {
     var row = testData.ToParams(argsCode, PropsCode.Returns);
     var testCaseData = new TestCaseData(row)
-    .SetDescription(testData.TestCaseName);
+        .SetDescription(testData.TestCaseName);
 
     // The produced 'TestCaseData' contains the argument row, a description (from 'TestCaseName'),
     // and an optional display name derived from 'testMethodName'.
