@@ -858,11 +858,13 @@ public static TestCaseData ToTestCaseData<TTestData>(
     string? testMethodName)
 where TTestData : notnull, ITestData
 {
+    // The produced 'TestCaseData' contains the argument row,
     var row = testData.ToParams(argsCode, PropsCode.Returns);
+    
+    // a description (from 'TestCaseName'),
     var testCaseData = new TestCaseData(row)
         .SetDescription(testData.TestCaseName);
 
-    // The produced 'TestCaseData' contains the argument row, a description (from 'TestCaseName'),
     // and an optional display name derived from 'testMethodName'.
     if (!string.IsNullOrEmpty(testMethodName))
     {
