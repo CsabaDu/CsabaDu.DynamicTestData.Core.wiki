@@ -534,15 +534,7 @@ public abstract class TestData : NamedTestCase, ITestData
     private readonly string _definition;
 
     public override sealed string TestCaseName
-    {
-        get
-        {
-            var definition = GetDefinition();
-            var result = GetResult();
-
-            return $"{definition} => {result}";
-        }
-    }
+    => $"{GetDefinition()} => {GetResult()}";
 
     public string GetDefinition()
     => GetOrSubstitute(_definition, "definition");
