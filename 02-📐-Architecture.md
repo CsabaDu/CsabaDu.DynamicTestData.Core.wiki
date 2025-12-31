@@ -25,6 +25,7 @@
 - [**Foundational and Specialization Mapping**](#foundational-and-specialization-mapping)  
   - [Foundational layer mapping](#foundational-layer-mapping)
   - [Specialization layer mapping](#specialization-layer-mapping)
+- [**Test Case Deduplication Mechanism**](#test-case-deduplication-mechanism)
 - [**Template Methods**](#template-methods)
   - [object?[] TestData.ToArgs(ArgsCode)](#object-testdatatoargsargscode)
   - [object?[] ITestData.ToParams(ArgsCode, PropsCode)](#object-itestdatatoparamsargscode-propscode)
@@ -424,6 +425,153 @@ The **specialization layer** sits on top of the foundational surface and encodes
 Because all specialized types remain immutable and derive from the same `TestData` base, the Conversion Pipeline can treat expectations polymorphically (non-generic) or strongly (generic) depending on adapter needs, enabling both uniform parameter extraction and type-safe outcome handling.
 
 ![CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization.svg)
+
+---
+## Test Case Deduplication Mechanism
+  The pipeline's deduplication is identity-oriented name-based equality via `NamedTestCase.Comparer`, which compares `TestCaseName` strings; `NamedTestCase` seals equality, hashing, and `ToString()` to ensure stable, deterministic keys for pre-conversion deduplication.  
+
+```csharp
+public abstract class NamedTestCase : INamedTestCase
+{
+    public abstract string TestCaseName { get; }
+
+    public static IEqualityComparer<INamedTestCase> Comparer { get; } =
+        new NamedTestCaseEqualityComparer();
+
+    private sealed class NamedTestCaseEqualityComparer
+    : IEqualityComparer<INamedTestCase>
+    {
+        public bool Equals(INamedTestCase? x, INamedTestCase? y)
+        {
+            if (ReferenceEquals(x, y)) return true;
+
+            if (x is null || y is null) return false;
+
+            return StringComparer.Ordinal.Equals(
+                x.TestCaseName,
+                y.TestCaseName);
+        }
+
+        public int GetHashCode(INamedTestCase obj)
+        => StringComparer.Ordinal.GetHashCode(obj.TestCaseName);
+    }
+
+    public bool ContainedBy(IEnumerable<INamedTestCase>? namedTestCases)
+    => namedTestCases?.Any(Equals) == true;
+
+    public bool Equals(INamedTestCase? other)
+    => Comparer.Equals(this, other);
+
+    public override sealed bool Equals(object? obj)
+    => Equals(obj as INamedTestCase);
+
+    public override sealed int GetHashCode()
+    => Comparer.GetHashCode(this);
+
+   // Other members here
+}
+```
+
+---
+
+**Key behaviors**  
+- **Canonical comparer:** `NamedTestCase` exposes a static `Comparer` implementing `IEqualityComparer<INamedTestCase>` that compares test cases by **ordinal string equality of `TestCaseName`** and computes hash codes from that name.  
+  - **Implication:** when the pipeline uses this comparer, deduplication is *name-based* and deterministic across runs.
+
+- **Sealed equality surface:** `NamedTestCase` seals `Equals(object)`, `Equals(INamedTestCase)`, and `GetHashCode()` to delegate to the `Comparer`, and overrides `ToString()` to return `TestCaseName`.  
+  - **Implication:** instances of `NamedTestCase` (and subclasses that follow the pattern) provide stable identity and string representation without relying on instance identity or mutable fields.
+
+- **Containment helper:** `ContainedBy(IEnumerable<INamedTestCase>?)` checks membership using the same equality semantics (`Any(Equals)`), making membership tests consistent with deduplication logic.
+
+---
+
+**How the pipeline should apply this core**  
+- **Pre-conversion deduplication:** Run deduplication before any mapping or row construction, using the most specific comparer available. If `TTestData` implements `INamedTestCase` and the pipeline is configured to use name semantics, use `NamedTestCase.Comparer` to deduplicate by `TestCaseName`.  
+- **Default vs custom semantics:** Default behavior may remain instance-identity or a supplied comparer; prefer `NamedTestCase.Comparer` when logical identity is the test case name to avoid surprising duplicates or misses.
+
+---
+
+**Performance and correctness notes**  
+- **Hash stability:** `GetHashCode()` delegates to `StringComparer.Ordinal.GetHashCode(TestCaseName)`, which is fast and stable; use it for hash-based sets to avoid heavy allocations.  
+- **Ordering:** Deduplication should preserve the first occurrence and drop later duplicates to maintain test ordering semantics; use an ordered set keyed by the chosen comparer.  
+- **Validation:** Validate that `TestCaseName` is non-null/non-empty when name-based deduplication is enabled; otherwise fall back to instance identity or a supplied comparer.
+
+---
+
+## Dynamic Display Name Creation Support
+
+**Purpose** - Consistent, built-in generation of human-readable test names from `TestData` for runners and reports.
+
+```csharp
+public abstract class NamedTestCase : INamedTestCase
+{
+    public abstract string TestCaseName { get; }
+
+    public string? GetDisplayName(string? testMethodName)
+    => CreateDisplayName(testMethodName, TestCaseName);
+
+    public override sealed string ToString()
+    => TestCaseName;
+
+    public static string? CreateDisplayName(string? testMethodName, params object?[]? args)
+    {
+        if (string.IsNullOrEmpty(testMethodName)) return null;
+
+        var testCaseName = args?.FirstOrDefault();
+        var argToString = testCaseName?.ToString();
+
+        if (string.IsNullOrEmpty(argToString)) return null;
+
+        return $"{testMethodName}(testData: {testCaseName})";
+    }
+
+   // Other members here
+}
+
+public abstract class TestData : NamedTestCase, ITestData
+{
+    private readonly string _definition;
+
+    public override sealed string TestCaseName
+    {
+        get
+        {
+            var definition = GetDefinition();
+            var result = GetResult();
+
+            return $"{definition} => {result}";
+        }
+    }
+
+    public string GetDefinition()
+    => GetOrSubstitute(_definition, "definition");
+
+   // Other members here
+}
+```
+---
+
+**Default behavior**  
+- `TestData` objects generate display names by default. When using a pure `IEnumerable<TTestData>` data source or `ArgsCode.Instance` in the conversion pipeline, `TestData.ToString()` (which includes `TestCaseName`) is used as the test-case display name.
+
+---
+
+**Public APIs for name creation**  
+- **`INamedTestCase.GetDisplayName(string testMethodName)`** - instance API that returns the display name for a given `testMethodName`.  
+- **`NamedTestCase.CreateDisplayName(...)`** - central helper that composes the final string (typically: `testMethodName` + `TestCaseName` + short result summary).  
+- Both methods are deterministic, use only public data (`TestCaseName`, `GetResult()`), and do not mutate state.
+
+---
+
+**Conversion pipeline consistency**  
+- The Core framework can reproduce the same display name when producing flattened `object?[]` rows or when adapters build framework objects directly. Adapters should call `INamedTestCase.GetDisplayName` (or `NamedTestCase.CreateDisplayName`) to ensure identical naming across paths.
+
+---
+
+**Supported framework hooks**  
+- **MSTest** - `MemberDataAttribute.DynamicDisplayName`  
+- **NUnit** - `TestCaseData.TestName`  
+- **xUnit v3** - `TheoryDataRow.TestDisplayName`  
 
 ---
 
@@ -860,7 +1008,7 @@ where TTestData : notnull, ITestData
 {
     // The produced 'TestCaseData' contains the argument row,
     var row = testData.ToParams(argsCode, PropsCode.Returns);
-    
+
     // a description (from 'TestCaseName'),
     var testCaseData = new TestCaseData(row)
         .SetDescription(testData.TestCaseName);
