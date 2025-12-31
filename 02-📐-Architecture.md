@@ -574,9 +574,54 @@ public abstract class TestData : NamedTestCase, ITestData
 
 - **Behavioral guarantees:** **Validates strategies early**, returns a stable `object?[]`, and enforces `PropsCode` semantics (include/exclude `TestCaseName` and `Expected`) in one place.
 
+
 ```csharp
+// Generic 'TestData' extensions
 
+public class TestData<T1> : TestData
+{
+    public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
+    => Trim(base.ToParams, argsCode, propsCode,
+        propsCode != PropsCode.TestCaseName);
 
+    // Other members here
+}
+
+// Abstract 'TestDataExpected<TResult>' base class
+
+public abstract class TestDataExpected<TResult> : TestData, IExpected<TResult>
+where TResult : notnull
+{
+    public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
+    => Trim(base.ToParams, argsCode, propsCode,
+        propsCode != PropsCode.TestCaseName);
+
+    // Other members here
+}
+
+// 'IReturns<TStruct>' specialization depth
+
+public class TestDataReturns<TStruct, T1> : TestDataExpected<TStruct>, IReturns<TStruct>
+where TStruct : struct
+{
+    public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
+    => Trim(base.ToParams, argsCode, propsCode,
+        propsCode == PropsCode.Returns);
+
+    // Other members here
+}
+
+// 'IThrows<TExtension>' specialization depth
+
+public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TExtension>
+where TExtension : Extension
+{
+    public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
+    => Trim(base.ToParams, argsCode, propsCode,
+        propsCode == PropsCode.Throws);
+
+    // Other members here
+}
 ```
 
 ---
