@@ -408,6 +408,167 @@ Because all specialized types remain immutable and derive from the same `TestDat
 
 ---
 
+## Template Methods  
+
+Template methods are small, deterministic extension points: the non-generic protected `TestData.ToArgs(ArgsCode)` materializes the argument shape; `ITestData.ToParams(ArgsCode, PropsCode)` is the public entry that validates strategy and applies property-selection; `ITestData.GetResult()` yields a stable textual result; and adapters supply a `Func<TTestData, ArgsCode, string?, TRow>` to map instances into framework rows.  
+
+---
+
+### `protected virtual object?[] TestData.ToArgs(ArgsCode argsCode)`
+- **Role:** Base implementation that materializes the argument array according to `ArgsCode`.  
+- **Implementation (base):**  
+
+```csharp
+public abstract class TestData : NamedTestCase, ITestData
+{
+    protected virtual object?[] ToArgs(ArgsCode argsCode)
+    => argsCode switch
+    {
+        ArgsCode.Instance => [this],
+        ArgsCode.Properties => [TestCaseName],
+        _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
+    };
+
+    protected static object?[] Extend<T>(
+    Func<ArgsCode, object?[]> baseToArgs,
+    ArgsCode argsCode,
+    T? newArg)
+    {
+        var baseArgs = baseToArgs(argsCode);
+
+        return argsCode switch
+        {
+            ArgsCode.Instance => baseArgs,
+            ArgsCode.Properties => [.. baseArgs, newArg],
+            _ => throw argsCode.GetInvalidEnumArgumentException(nameof(argsCode)),
+        };
+    }
+
+    // Other members here
+}
+```
+- **Extension behavior:** Uses `Extend(...)` helper in subclasses to append additional argument values in a deterministic order. Subclasses override `ToArgs` only to call `Extend(base.ToArgs, argsCode, newArg)` repeatedly; this keeps per-arity logic minimal and allocation-friendly.  
+
+
+```csharp
+// Generic 'TestData' extensions
+
+public class TestData<T1> : TestData
+{
+    public T1? Arg1 { get; init; }
+
+    protected override object?[] ToArgs(ArgsCode argsCode)
+    => Extend(base.ToArgs, argsCode, Arg1);
+
+    // Other members here
+}
+
+public class TestData<T1, T2> : TestData<T1>
+{
+    public T2? Arg2 { get; init; }
+
+    protected override object?[] ToArgs(ArgsCode argsCode)
+    => Extend(base.ToArgs, argsCode, Arg2);
+}
+
+// Abstract 'TestDataExpected<TResult>'
+
+public abstract class TestDataExpected<TResult> : TestData, IExpected<TResult>
+where TResult : notnull
+{
+    public TResult Expected { get; init; }
+
+    protected override object?[] ToArgs(ArgsCode argsCode)
+    => Extend(base.ToArgs, argsCode, Expected);
+
+    // Other members here
+}
+
+// 'IReturns<TStruct>' specialization
+
+public class TestDataReturns<TStruct, T1> : TestDataExpected<TStruct>, IReturns<TStruct>
+where TStruct : struct
+{
+    public T1? Arg1 { get; init; }
+
+    protected override object?[] ToArgs(ArgsCode argsCode)
+    => Extend(base.ToArgs, argsCode, Arg1);
+
+    // Other members here
+}
+
+public class TestDataReturns<TStruct, T1, T2> : TestDataReturns<TStruct, T1>
+where TStruct : struct
+{
+    public T2? Arg2 { get; init; }
+
+    protected override object?[] ToArgs(ArgsCode argsCode)
+    => Extend(base.ToArgs, argsCode, Arg2);
+}
+
+// 'IThrows<TExtension>' specialization
+
+public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TExtension>
+where TExtension : Extension
+{
+    public T1? Arg1 { get; init; }
+
+    protected override object?[] ToArgs(ArgsCode argsCode)
+    => Extend(base.ToArgs, argsCode, Arg1);
+
+    // Other members here
+}
+
+public class TestDataThrows<TException, T1, T2> : TestDataThrows<TException, T1>
+where TStruct : struct
+{
+    public T2? Arg2 { get; init; }
+
+    protected override object?[] ToArgs(ArgsCode argsCode)
+    => Extend(base.ToArgs, argsCode, Arg2);
+}
+```
+
+
+---
+
+### `object?[] ITestData.ToParams(ArgsCode argsCode, PropsCode propsCode)`
+- **Role:** Public canonical entry used by converters and adapters to obtain a flattened parameter array.  
+- **Implementation (per code):**  
+  - Validates `propsCode` when `argsCode == ArgsCode.Properties` (`propsCode.Defined(nameof(propsCode))`).  
+  - Delegates to `ToArgs(argsCode)` and then applies **property trimming rules** via `Trim(...)` helpers.  
+- **Behavioral guarantees:** **Validates strategies early**, returns a stable `object?[]`, and enforces `PropsCode` semantics (include/exclude `TestCaseName` and `Expected`) in one place.
+
+```csharp
+
+
+```
+
+---
+
+### `string ITestData.GetResult()`
+- **Role:** Single textual representation of the expected outcome for display and discovery.  
+- **Implementation (per code):**  
+  - Declared `abstract` on `TestData`; concrete general-depth types return a descriptive `string` (e.g., `GetOrSubstitute(_result, "result")`).  
+  - `TestDataExpected<TResult>` provides helpers (`GetExpectedResult`) that combine **`ResultPrefix`** and a substituted expected string.  
+- **Extension behavior:** Specializations (`Returns`/`Throws`) supply typed formatting via `ResultPrefix` and the `Expected` value; base provides fallback for descriptive labels.
+
+---
+
+### `Func<TTestData, ArgsCode, string?, TRow> testDataConverter` (used by `CollectionConverter.Convert`)
+- **Role:** Adapter-supplied delegate that maps a `TTestData` into a framework row (`TRow`). The `string?` parameter is the optional **`testMethodName`** for display name construction.  
+- **Expectations:** The delegate should call `testData.ToParams(argsCode, propsCode)` or `testData.ToArgs(argsCode)` as appropriate, use `testMethodName` only for metadata/display, and return a deterministic `TRow`. `Convert` validates `argsCode` before invoking the delegate.
+
+---
+
+### Implementation patterns and guidance
+- **Single responsibility:** `ToArgs` handles *shape*; `ToParams` applies *property selection* and result trimming.  
+- **Helpers:** `Extend(...)` appends new args per arity; `Trim(...)` removes `TestCaseName`/`Expected` when `PropsCode` indicates.  
+- **Determinism & immutability:** All methods return new arrays and never mutate instances; ordering is stable for deduplication and hashing.  
+- **Specialization:** `TestDataExpected<TResult>` overrides `ToArgs` to append `Expected` and centralizes result formatting; `TestDataReturns`/`TestDataThrows` set `ResultPrefix` and rely on the same helpers.
+
+---
+
 ## Summary
 
 **CsabaDu.DynamicTestData.Core** provides a compact, expressive, and type-safe foundation for modeling test cases, optimized for systematic, large-scale parameterized testing. Its layered DTO architecture cleanly separates identity, core contracts, specialization, and runtime intent, making every test case's shape and purpose explicit.
