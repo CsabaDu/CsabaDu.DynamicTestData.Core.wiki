@@ -545,8 +545,6 @@ where TExtension : Extension
   - Delegates to `ToArgs(argsCode)` and then applies **property trimming rules** via `Trim(...)` helpers.  
 
 ```csharp
-
-```csharp
 public abstract class TestData : NamedTestCase, ITestData
 {
     public virtual object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
@@ -580,7 +578,6 @@ public abstract class TestData : NamedTestCase, ITestData
 ```
 
 - **Behavioral guarantees:** **Validates strategies early**, returns a stable `object?[]`, and enforces `PropsCode` semantics (include/exclude `TestCaseName` and `Expected`) in one place.
-
 
 ```csharp
 // General 'TestData' extension
@@ -638,7 +635,76 @@ where TException : Exception
 - **Implementation:**  
   - Declared `abstract` on `TestData`; concrete general-depth types return a descriptive `string` (e.g., `GetOrSubstitute(_result, "result")`).  
   - `TestDataExpected<TResult>` provides helpers (`GetExpectedResult`) that combine **`ResultPrefix`** and a substituted expected string.  
-- **Extension behavior:** Specializations (`Returns`/`Throws`) supply typed formatting via `ResultPrefix` and the `Expected` value; base provides fallback for descriptive labels.
+
+```csharp
+public abstract class TestData : NamedTestCase, ITestData
+{
+    public abstract string GetResult();
+
+    protected static string GetOrSubstitute(string? value, string substitute)
+    => string.IsNullOrEmpty(value) ?
+        substitute
+        : value;
+
+    // Other members here
+}
+
+public class TestData<T1> : TestData
+{
+    private readonly string _result;
+
+    public override sealed string GetResult()
+    => GetOrSubstitute(_result, "result");
+
+    // Other members here
+}
+```
+
+- **Extension behavior:**
+  - `TestDataExpected<TResult>` provides helpers (`GetExpectedResult`) that combine **`ResultPrefix`** and a substituted expected string.  
+  - Specializations (`Returns`/`Throws`) supply typed formatting via `ResultPrefix` and the `Expected` value; base provides fallback for descriptive labels.
+
+```csharp
+public abstract class TestDataExpected<TResult> : TestData, IExpected<TResult>
+where TResult : notnull
+{
+    public TResult Expected { get; init; }
+    public abstract string ResultPrefix { get; }
+
+    protected string GetExpectedResult(string? expectedString)
+    {
+        var expected = GetOrSubstitute(expectedString, "expected");
+
+        return $"{ResultPrefix} {expected}";
+    }
+
+    // Other members here
+}
+
+public class TestDataReturns<TStruct, T1> : TestDataExpected<TStruct>, IReturns<TStruct>
+where TStruct : struct
+{
+    public override sealed string ResultPrefix
+    => "returns";
+
+    public override sealed string GetResult()
+    => GetExpectedResult(Expected.ToString());
+
+    // Other members here
+}
+
+public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TException>
+where TException : Exception
+{
+    public override sealed string ResultPrefix
+    => "throws";
+
+    public override sealed string GetResult()
+    => GetExpectedResult(Expected.GetType().Name);
+
+    // Other members here
+}
+```
 
 ---
 
