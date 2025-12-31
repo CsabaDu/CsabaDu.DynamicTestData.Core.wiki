@@ -415,7 +415,7 @@ Template methods are small, deterministic extension points: the non-generic prot
 
 ---
 
-### `protected virtual object?[] TestData.ToArgs(ArgsCode argsCode)`
+### `protected virtual object?[] TestData.ToArgs(ArgsCode)`
 - **Role:** Base implementation that materializes the argument array according to `ArgsCode`.  
 - **Implementation (base):**  
 
@@ -538,7 +538,7 @@ where TExtension : Extension
 
 ---
 
-### `object?[] ITestData.ToParams(ArgsCode argsCode, PropsCode propsCode)`
+### `object?[] ITestData.ToParams(ArgsCode, PropsCode)`
 - **Role:** Public canonical entry used by converters and adapters to obtain a flattened parameter array.  
 - **Implementation (per code):**  
   - Validates `propsCode` when `argsCode == ArgsCode.Properties` (`propsCode.Defined(nameof(propsCode))`).  
@@ -708,8 +708,55 @@ where TException : Exception
 
 ---
 
+### `private static IEnumerable<TRow> ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)`
+
+**Role:** - Convert a distinct sequence of `ITestData` into rows, supporting both the core, framework-agnostic object-array path and adapter-supplied framework-specific row conversion.
+
+---
+
+#### **Entry semantics:**  
+- **Signature context:** extension on `IEnumerable<TTestData>` used by `CollectionConverter.Convert`/`ConvertDistinct`.  
+- **Validation:** `ArgsCode` is validated once at entry (fail fast).  
+- **Deduplication:** `ConvertDistinct` filters duplicates by identity comparer before conversion so converters receive unique, stable inputs.  
+
+---
+
+#### **Built-in object-array conversion (core)**
+- **API used:** `testData.ToParams(argsCode, propsCode)` - public, canonical extractor that returns a stable `object?[]`.  
+- **Purpose:** Produce framework-agnostic parameter arrays for simple adapters (`object[]` consumers).  
+- **Contract:** The delegate must call the public `ToParams(...)` extractor when it needs flattened parameters.
+- **Behavior:** Core handles this path directly; callers need only supply `ArgsCode` and `PropsCode` to control shape and property selection.
+
+---
+
+#### **Framework-specific row conversion (`TRow`)**
+- **Role** - Adapter-supplied delegate that constructs a framework-specific row object (`TRow`) such as `TestCaseData` or `TheoryDataRow` from a concrete `TTestData`.
+- **Signature** - `Func<TTestData, ArgsCode, string?, TRow>`  
+  - **`TTestData`** - concrete `ITestData` instance.  
+  - **`ArgsCode`** - resolved strategy, validated by `Convert` before invocation.  
+  - **`string?`** - optional `testMethodName` used only for display or metadata.
+- **Contract**  
+  - Construct `TRow` directly from the public surface of `TTestData` using adapter-specific APIs.  
+  - Use `testMethodName` only to populate display names in types that support dynamic display names.  
+  - Return a **deterministic**, side-effect-free `TRow` for identical inputs.
+- **Integration**
+  - `ConvertDistinct` validates `ArgsCode` and performs identity deduplication before invoking the delegate.  
+  - The core built-in object-array path (for simple consumers) remains available and uses `ToParams(...)`; the `TRow` delegate path is for adapters that need to build framework objects directly.
+
+---
+
+#### Implementation notes
+- Keep converters side-effect free and deterministic.  
+- Preserve ordering and immutability so deduplication and hashing remain stable.
+
+
 ### `Func<TTestData, ArgsCode, string?, TRow> testDataConverter` (used by `CollectionConverter.Convert`)
-- **Role:** Adapter-supplied delegate that maps a `TTestData` into a framework row (`TRow`). The `string?` parameter is the optional **`testMethodName`** for display name construction.  
+- **Role:** - Adapter-supplied delegate that converts a concrete `TTestData` into a framework-specific row type (`TRow`) such as `TestCaseData`, `TheoryDataRow`, or any adapter object required by the target test framework.
+- **Signature:** - `Func<TTestData, ArgsCode, string?, TRow>` where the `string?` parameter is the optional `testMethodName` used only for display/metadata.
+- **Parameters:**
+  - `TTestData` - the concrete `ITestData` instance.
+  - `ArgsCode` - resolved strategy (validated by `Convert` before invocation).
+  - `string?` - optional test method name for constructing display names or contextual metadata.
 - **Expectations:** The delegate should call `testData.ToParams(argsCode, propsCode)` or `testData.ToArgs(argsCode)` as appropriate, use `testMethodName` only for metadata/display, and return a deterministic `TRow`. `Convert` validates `argsCode` before invoking the delegate.
 
 ---
