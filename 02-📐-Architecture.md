@@ -13,7 +13,7 @@
 - [Four-layered TestData DTO](#four-layered-testdata-dto)  
 - [Utility Layers](#utility-layers)  
 - [Foundational and Specialization Mapping](#foundational-and-specialization-mapping)  
-- [Template Methods](#template-methods)  
+- [Template Methods](#template-methods)
 - [Summary](#summary)  
 
 ---
@@ -452,7 +452,7 @@ public abstract class TestData : NamedTestCase, ITestData
 - **Extension behavior:** Uses `Extend(...)` helper in subclasses to append additional argument values in a deterministic order. Subclasses override `ToArgs` only to call `Extend(base.ToArgs, argsCode, newArg)` repeatedly; this keeps per-arity logic minimal and allocation-friendly.  
 
 ```csharp
-// Generic 'TestData' extensions
+// General 'TestData' depth
 
 public class TestData<T1> : TestData
 {
@@ -471,6 +471,8 @@ public class TestData<T1, T2> : TestData<T1>
     protected override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs, argsCode, Arg2);
 }
+
+// Continue up to T9.
 
 // Abstract 'TestDataExpected<TResult>' base class
 
@@ -507,6 +509,8 @@ where TStruct : struct
     => Extend(base.ToArgs, argsCode, Arg2);
 }
 
+// Continue up to T9.
+
 // 'IThrows<TExtension>' specialization depth
 
 public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TExtension>
@@ -521,13 +525,15 @@ where TExtension : Extension
 }
 
 public class TestDataThrows<TException, T1, T2> : TestDataThrows<TException, T1>
-where TStruct : struct
+where TExtension : Extension
 {
     public T2? Arg2 { get; init; }
 
     protected override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs, argsCode, Arg2);
 }
+
+// Continue up to T9.
 ```
 
 ---
@@ -577,7 +583,7 @@ public abstract class TestData : NamedTestCase, ITestData
 
 
 ```csharp
-// Generic 'TestData' extensions
+// General 'TestData' extension
 
 public class TestData<T1> : TestData
 {
@@ -600,7 +606,7 @@ where TResult : notnull
     // Other members here
 }
 
-// 'IReturns<TStruct>' specialization depth
+// 'IReturns<TStruct>' specialized extension
 
 public class TestDataReturns<TStruct, T1> : TestDataExpected<TStruct>, IReturns<TStruct>
 where TStruct : struct
@@ -612,10 +618,10 @@ where TStruct : struct
     // Other members here
 }
 
-// 'IThrows<TExtension>' specialization depth
+// 'IThrows<TException>' specialized extension
 
-public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TExtension>
-where TExtension : Extension
+public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TException>
+where TException : Exception
 {
     public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
     => Trim(base.ToParams, argsCode, propsCode,
@@ -629,7 +635,7 @@ where TExtension : Extension
 
 ### `string ITestData.GetResult()`
 - **Role:** Single textual representation of the expected outcome for display and discovery.  
-- **Implementation (per code):**  
+- **Implementation:**  
   - Declared `abstract` on `TestData`; concrete general-depth types return a descriptive `string` (e.g., `GetOrSubstitute(_result, "result")`).  
   - `TestDataExpected<TResult>` provides helpers (`GetExpectedResult`) that combine **`ResultPrefix`** and a substituted expected string.  
 - **Extension behavior:** Specializations (`Returns`/`Throws`) supply typed formatting via `ResultPrefix` and the `Expected` value; base provides fallback for descriptive labels.
