@@ -511,9 +511,9 @@ where TStruct : struct
 
 // Continue up to T9.
 
-// 'IThrows<TExtension>' specialization depth
+// 'IThrows<TException>' specialization depth
 
-public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TExtension>
+public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TException>
 where TExtension : Extension
 {
     public T1? Arg1 { get; init; }
