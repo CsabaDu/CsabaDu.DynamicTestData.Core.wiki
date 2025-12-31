@@ -155,13 +155,13 @@ This four-layered DTO architecture enables type-safe test data composition while
 
 ---
 
-- **`INamedTestCase`**
+- **`INamedTestCase`**  
   `INamedTestCase` is the the foundational contract for test data objects and their wrappers. It binds identity and presentation together, guaranteeing uniform naming and comparability across test frameworks.  
   - Provides a stable, human-readable identity  
   - Enables semantic deduplication  
   - Supports display name generation for test runners  
 
-- **`NamedTestCase`**
+- **`NamedTestCase`**  
   - Implements sealed equality and hashing based solely on `TestCaseName` for predictable identity.  
   - Exposes a canonical static comparer (`NamedTestCase.Comparer`) that enforces ordinal, deterministic equality and hashing by `TestCaseName`, making it the recommended comparer for `HashSet`/`Dictionary` deduplication.  
   - Provides consistent `ToString()` and display-name formatting for test discovery and readable output.  
@@ -181,7 +181,7 @@ This four-layered DTO architecture enables type-safe test data composition while
 
 ---
 
-- **`ITestData`**
+- **`ITestData`**  
   `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and test case name semantics.
   - Separates scenario definition from expected outcome  
   - Defines conversion into parameter arrays  
