@@ -76,10 +76,10 @@ Define **methods returning `IEnumerable<object?[]>`** in your data source classe
 Each data row must follow a **consistent sequence**:  
 
 1. **`string definition`** → Describes the test case scenario.  
-2. **Expected test result** → The *non‑nullable* expected outcome:  
+2. **Expected test result** → The *non-nullable* expected outcome:  
    - `string` for general cases (`CreateTestData`).  
-   - `ValueType` for return‑based tests (`CreateTestDataReturns`).  
-   - `Exception` for throw‑based tests (`CreateTestDataThrows`).  
+   - `ValueType` for return-based tests (`CreateTestDataReturns`).  
+   - `Exception` for throw-based tests (`CreateTestDataThrows`).  
 3. **Test parameters** → Any type, provided in a **consistent order**.  
    - Each row must include **1 to 9 parameters**.  
 
@@ -192,9 +192,11 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
 
 ---
 
-- Once configured, simply **run the tests**. The framework will consume the generated rows, apply the correct display names, and enforce type-safe expectations.
+- Simply **run the tests**. The framework will consume the generated rows, apply the correct display names, and enforce type-safe expectations.
 
 ---
+
+![CsabaDu_DynamicTestData_RowGeneration_DecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_RowGeneration_DecisionFlow)
 
 Explore real-world examples in the [Sample Codes](https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core/wiki/05-%F0%9F%93%9A-Sample-Codes) section for test framework specific implementations of each `TestData` type.
 
