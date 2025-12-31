@@ -26,6 +26,7 @@
   - [Foundational layer mapping](#foundational-layer-mapping)
   - [Specialization layer mapping](#specialization-layer-mapping)
 - [**Test Case Deduplication Mechanism**](#test-case-deduplication-mechanism)
+- [**Dynamic Display Name Creation Support**](#dynamic-display-name-creation-support)
 - [**Template Methods**](#template-methods)
   - [object?[] TestData.ToArgs(ArgsCode)](#object-testdatatoargsargscode)
   - [object?[] ITestData.ToParams(ArgsCode, PropsCode)](#object-itestdatatoparamsargscode-propscode)
