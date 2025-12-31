@@ -329,8 +329,8 @@ This layer therefore *projects* every scenario into a minimal, framework-agnosti
 
 The **specialization layer** sits on top of the foundational surface and encodes outcome intent and type guarantees. It does so by inheriting the non-generic base and adding typed expectation contracts:
 
-- **Returns branch** (`IReturns<TStruct>`, `TestDataReturns<TStruct, T1...T9>`) attaches a typed `Expected` value constrained to `struct` and an outcome prefix (e.g., `"returns"`).  
-- **Throws branch** (`IThrows<TException>`, `TestDataThrows<TException, T1...T9>`) attaches a typed `Expected` exception constrained to `Exception` and an outcome prefix (e.g., `"throws"`).  
+- **Returns branch** (`IReturns<TStruct>`, `TestDataReturns<TStruct, T1...T9>`) attaches a typed `Expected` value constrained to `struct` and an outcome prefix (`"returns"`).  
+- **Throws branch** (`IThrows<TException>`, `TestDataThrows<TException, T1...T9>`) attaches a typed `Expected` exception constrained to `Exception` and an outcome prefix (`"throws"`).  
 - **General descriptive branch** (`TestData<T1...T9>`) uses a `string`-typed expectation for human-readable labels.
 
 Because all specialized types remain immutable and derive from the same `TestData` base, the Conversion Pipeline can treat expectations polymorphically (non-generic) or strongly (generic) depending on adapter needs, enabling both uniform parameter extraction and type-safe outcome handling.
