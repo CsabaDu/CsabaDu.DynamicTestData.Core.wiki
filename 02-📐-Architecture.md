@@ -150,13 +150,13 @@ This four-layered DTO architecture enables type-safe test data composition while
 
 ### 1. Identity Layer
   Defines how test cases identify themselves, compare for equality, and appear in test output.  
-  `INamedTestCase` is the the foundational contract for test data objects and their wrappers. It binds identity and presentation together, guaranteeing uniform naming and comparability across test frameworks.  
 
 ![CsabaDu_DynamicTestData_TestData_Base](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Base.svg)  
 
 ---
 
 - **`INamedTestCase`**
+  `INamedTestCase` is the the foundational contract for test data objects and their wrappers. It binds identity and presentation together, guaranteeing uniform naming and comparability across test frameworks.  
   - Provides a stable, human-readable identity  
   - Enables semantic deduplication  
   - Supports display name generation for test runners  
@@ -176,13 +176,13 @@ This four-layered DTO architecture enables type-safe test data composition while
 
 ### 2. Test Data Core Layer
   Defines the primary contract for representing test cases and converting them into parameter arrays.  
-  `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and test case name semantics.
 
 ![CsabaDu_DynamicTestData_TestData_Core](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Core.svg)  
 
 ---
 
 - **`ITestData`**
+  `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and test case name semantics.
   - Separates scenario definition from expected outcome  
   - Defines conversion into parameter arrays  
   - Forms the foundation for the conversion pipeline  
@@ -190,8 +190,7 @@ This four-layered DTO architecture enables type-safe test data composition while
 - **`TestData`**  
   - Abstract, framework-agnostic base that captures a test scenario's identity and argument shape without tying to expected-outcome generics.  
   - Exposes `TestCaseName` (or IdentityKey), a canonical `object?[] ToParams()` conversion, and lightweight metadata used by the Conversion Pipeline.  
-  - Implements the non-generic `ITestData` so adapters and the pipeline can consume any concrete variant uniformly; concrete subclasses may also implement `IExpected`/`IReturns`/`IThrows`.  
-  - Provide stable identity for deduplication, supply ordered parameters for target frameworks, and offer a consistent `ToString()`/display representation for discovery and reporting.  
+  - Implements the non-generic `ITestData` so adapters and the pipeline can consume any concrete variant uniformly; concrete subclasses may also implement `IExpected`/`IReturns`/`IThrows`.    
 
 ---
 
