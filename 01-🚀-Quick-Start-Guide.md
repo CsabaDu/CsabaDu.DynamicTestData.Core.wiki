@@ -196,7 +196,7 @@ public void MyClassTest_DoSomething_returns_Expected(TestDataReturns<int, string
 
 ---
 
-![CsabaDu_DynamicTestData_RowGeneration_DecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_RowGeneration_DecisionFlow)
+![CsabaDu_DynamicTestData_RowGeneration_DecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_RowGeneration_DecisionFlow.svg)
 
 Explore real-world examples in the [Sample Codes](https://github.com/CsabaDu/CsabaDu.DynamicTestData.Core/wiki/05-%F0%9F%93%9A-Sample-Codes) section for test framework specific implementations of each `TestData` type.
 
