@@ -415,7 +415,7 @@ Template methods are small, deterministic extension points: the non-generic prot
 
 ---
 
-### `protected virtual object?[] TestData.ToArgs(ArgsCode)`
+### `object?[] TestData.ToArgs(ArgsCode)`
 - **Role:** Base implementation that materializes the argument array according to `ArgsCode`.  
 - **Implementation (base):**  
 
@@ -630,6 +630,14 @@ where TException : Exception
 
 ---
 
+### Implementation patterns and guidance
+- **Single responsibility:** `ToArgs` handles *shape*; `ToParams` applies *property selection* and result trimming.  
+- **Helpers:** `Extend(...)` appends new args per arity; `Trim(...)` removes `TestCaseName`/`Expected` when `PropsCode` indicates.  
+- **Determinism & immutability:** All methods return new arrays and never mutate instances; ordering is stable for deduplication and hashing.  
+- **Specialization:** `TestDataExpected<TResult>` overrides `ToArgs` to append `Expected` and centralizes result formatting; `TestDataReturns`/`TestDataThrows` set `ResultPrefix` and rely on the same helpers.
+
+---
+
 ### `string ITestData.GetResult()`
 - **Role:** Single textual representation of the expected outcome for display and discovery.  
 - **Implementation:**  
@@ -708,7 +716,7 @@ where TException : Exception
 
 ---
 
-### `private static IEnumerable<TRow> ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)`
+### `static IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)`
 
 **Role:** - Convert a distinct sequence of `ITestData` into rows, supporting both the core, framework-agnostic object-array path and adapter-supplied framework-specific row conversion.
 
@@ -719,6 +727,32 @@ where TException : Exception
 - **Validation:** `ArgsCode` is validated once at entry (fail fast).  
 - **Deduplication:** `ConvertDistinct` filters duplicates by identity comparer before conversion so converters receive unique, stable inputs.  
 
+```csharp
+private static IEnumerable<TRow> ConvertDistinct<TTestData, TRow>(
+    this IEnumerable<TTestData> testDataCollection,
+    Func<TTestData, TRow> testDataConverter)
+where TTestData : notnull, ITestData
+{
+    ArgumentNullException.ThrowIfNull(
+        testDataCollection,
+        nameof(testDataCollection));
+    ArgumentNullException.ThrowIfNull(
+        testDataConverter,
+        nameof(testDataConverter));
+
+    // Deduplicate based on INamedTestCase identity/equality semantics
+    HashSet<INamedTestCase> namedTestCases = new(NamedTestCase.Comparer);
+
+    foreach (var testData in testDataCollection)
+    {
+        if (namedTestCases.Add(testData))
+        {
+            yield return testDataConverter(testData);
+        }
+    }
+}
+```
+
 ---
 
 #### **Built-in object-array conversion (core)**
@@ -726,6 +760,23 @@ where TException : Exception
 - **Purpose:** Produce framework-agnostic parameter arrays for simple adapters (`object[]` consumers).  
 - **Contract:** The delegate must call the public `ToParams(...)` extractor when it needs flattened parameters.
 - **Behavior:** Core handles this path directly; callers need only supply `ArgsCode` and `PropsCode` to control shape and property selection.
+
+```csharp
+public static IEnumerable<object?[]> Convert<TTestData>(
+    this IEnumerable<TTestData> testDataCollection,
+    ArgsCode argsCode,
+    PropsCode propsCode)
+where TTestData : notnull, ITestData
+=> testDataCollection.ConvertDistinct(
+    testData => testData.ToParams(argsCode, propsCode));
+
+public static IEnumerable<object?[]> Convert<TTestData>(
+    this IEnumerable<TTestData> testDataCollection,
+    ArgsCode argsCode)
+where TTestData : notnull, ITestData
+=> testDataCollection.ConvertDistinct(
+    testData => testData.ToParams(argsCode));
+```
 
 ---
 
@@ -743,29 +794,25 @@ where TException : Exception
   - `ConvertDistinct` validates `ArgsCode` and performs identity deduplication before invoking the delegate.  
   - The core built-in object-array path (for simple consumers) remains available and uses `ToParams(...)`; the `TRow` delegate path is for adapters that need to build framework objects directly.
 
+```csharp
+public static IEnumerable<TRow> Convert<TTestData, TRow>(
+    this IEnumerable<TTestData> testDataCollection,
+    Func<TTestData, ArgsCode, string?, TRow> testDataConverter,
+    ArgsCode argsCode,
+    string? testMethodName)
+where TTestData : notnull, ITestData
+=> testDataCollection.ConvertDistinct(
+    testData => testDataConverter(
+        testData,
+        argsCode.Defined(nameof(argsCode)),
+        testMethodName));
+```
+
 ---
 
 #### Implementation notes
 - Keep converters side-effect free and deterministic.  
 - Preserve ordering and immutability so deduplication and hashing remain stable.
-
-
-### `Func<TTestData, ArgsCode, string?, TRow> testDataConverter` (used by `CollectionConverter.Convert`)
-- **Role:** - Adapter-supplied delegate that converts a concrete `TTestData` into a framework-specific row type (`TRow`) such as `TestCaseData`, `TheoryDataRow`, or any adapter object required by the target test framework.
-- **Signature:** - `Func<TTestData, ArgsCode, string?, TRow>` where the `string?` parameter is the optional `testMethodName` used only for display/metadata.
-- **Parameters:**
-  - `TTestData` - the concrete `ITestData` instance.
-  - `ArgsCode` - resolved strategy (validated by `Convert` before invocation).
-  - `string?` - optional test method name for constructing display names or contextual metadata.
-- **Expectations:** The delegate should call `testData.ToParams(argsCode, propsCode)` or `testData.ToArgs(argsCode)` as appropriate, use `testMethodName` only for metadata/display, and return a deterministic `TRow`. `Convert` validates `argsCode` before invoking the delegate.
-
----
-
-### Implementation patterns and guidance
-- **Single responsibility:** `ToArgs` handles *shape*; `ToParams` applies *property selection* and result trimming.  
-- **Helpers:** `Extend(...)` appends new args per arity; `Trim(...)` removes `TestCaseName`/`Expected` when `PropsCode` indicates.  
-- **Determinism & immutability:** All methods return new arrays and never mutate instances; ordering is stable for deduplication and hashing.  
-- **Specialization:** `TestDataExpected<TResult>` overrides `ToArgs` to append `Expected` and centralizes result formatting; `TestDataReturns`/`TestDataThrows` set `ResultPrefix` and rely on the same helpers.
 
 ---
 
