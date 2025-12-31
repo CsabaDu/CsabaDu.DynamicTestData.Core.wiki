@@ -5,15 +5,31 @@
 # CsabaDu.DynamicTestData.Core - Architecture
 
 - [Overview](#Overview)  
-- [Core Test Data Concepts](#Core-Test-Data-Concepts)  
-- [Type Naming Conventions](#Type-Naming-Conventions)  
-- [Namespace Hierarchy](#Namespace-Hierarchy)  
-- [Interface Segregation](#Interface-Segregation)  
-- [Core Architectural Layers](#core-architectural-layers)  
+- [Core Architectural Principles](#core-architectural-principles)  
+  - [Core Test Data Concepts](#Core-Test-Data-Concepts)  
+  - [Type Naming Conventions](#Type-Naming-Conventions)  
+  - [Namespace Hierarchy](#Namespace-Hierarchy)  
+  - [Interface Segregation](#Interface-Segregation)  
+  - [Core Architectural Layers](#core-architectural-layers)  
 - [Four-layered TestData DTO](#four-layered-testdata-dto)  
+  - [1. Identity Layer](#1-identity-layer)  
+  - [2. Test Data Core Layer](#2-test-data-core-layer)  
+  - [3. Expected Outcome Pattern Markers](#3-expected-outcome-pattern-markers)  
+  - [4. Test Data Specialization Layer](#4-test-data-specialization-layer)  
+  - [TestData sublayers](#testdata-sublayers)
+  - [TestData Depths Comparison](#testdata-depths-comparison)
 - [Utility Layers](#utility-layers)  
+  - [5. Factory Layer](#5-factory-layer)
+  - [6. Strategy Layer](#6-strategy-layer)
+  - [7. Conversion Pipeline](#7-conversion-pipeline)
 - [Foundational and Specialization Mapping](#foundational-and-specialization-mapping)  
+  - [Foundational layer mapping](#foundational-layer-mapping)
+  - [Specialization layer mapping](#specialization-layer-mapping)
 - [Template Methods](#template-methods)
+  - [object?[] TestData.ToArgs(ArgsCode)](#object-testdatatoargsargscode)
+  - [object?[] ITestData.ToParams(ArgsCode, PropsCode)](#object-itestdatatoparamsargscode-propscode)
+  - [string ITestData.GetResult()](#string-itestdatagetresult)
+  - [static IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)](#static-ienumerabletrow-collectionconverterconvertdistinctttestdata-trowthis-ienumerablettestdata-functtestdata-trow)
 - [Summary](#summary)  
 
 ---
@@ -26,7 +42,9 @@ The Core module is deliberately free of test-framework dependencies. This framew
 
 ---
 
-## **Core Test Data Concepts**
+## Core Architectural Principles
+
+### Core Test Data Concepts
 
 The Core module models test cases as immutable, intent-bearing DTOs. It focuses on correctness, clarity, and extensibility. Key concepts:
 
@@ -56,7 +74,7 @@ The Core module models test cases as immutable, intent-bearing DTOs. It focuses 
 
 ---
 
-## Type Naming Conventions
+### Type Naming Conventions
 
 **The project uses consistent generic type parameter names** with specific semantic meaning: 
 
@@ -79,7 +97,7 @@ The Core module models test cases as immutable, intent-bearing DTOs. It focuses 
 ---
 
 
-## Namespace Hierarchy
+### Namespace Hierarchy
 The Core package is organized to separate contracts, concrete types, and supporting utilities:
 
 ![CsabaDu_DynamicTestData_Core_Namespaces](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_Core_Namespaces.svg)  
@@ -107,7 +125,7 @@ This namespace layout promotes discoverability and clear responsibilities for ad
 ---
 
 
-## Interface Segregation
+### Interface Segregation
 The architecture follows the **Interface Segregation Principle**: small, focused interfaces that expose only the members required by their consumer. This reduces coupling and supports multiple access patterns:
 
 - **Universal contracts** via a non-generic base interface for dynamic scenarios.  
@@ -121,7 +139,7 @@ The architecture follows the **Interface Segregation Principle**: small, focused
 
 ---
 
-## Core Architectural Layers
+### Core Architectural Layers
 
 The architecture is organized into seven cohesive layers. Each layer has a single responsibility and minimal coupling.  
 
@@ -630,7 +648,7 @@ where TException : Exception
 
 ---
 
-### Implementation patterns and guidance
+#### **Implementation patterns and guidance**
 - **Single responsibility:** `ToArgs` handles *shape*; `ToParams` applies *property selection* and result trimming.  
 - **Helpers:** `Extend(...)` appends new args per arity; `Trim(...)` removes `TestCaseName`/`Expected` when `PropsCode` indicates.  
 - **Determinism & immutability:** All methods return new arrays and never mutate instances; ordering is stable for deduplication and hashing.  
