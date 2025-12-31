@@ -153,9 +153,9 @@ This four-layered DTO architecture enables type-safe test data composition while
 
 ![CsabaDu_DynamicTestData_TestData_Base](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Base.svg)  
 
----
-
 `INamedTestCase` is the the foundational contract for test data objects and their wrappers. It binds identity and presentation together, guaranteeing uniform naming and comparability across test frameworks.  
+
+---
 
 - **`INamedTestCase`**  
   - Provides a stable, human-readable identity  
@@ -180,9 +180,9 @@ This four-layered DTO architecture enables type-safe test data composition while
 
 ![CsabaDu_DynamicTestData_TestData_Core](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Core.svg)  
 
----
-
 `ITestData` is the universal entry point for adapters that need non-generic access while preserving identity and test case name semantics.
+
+---
 
 - **`ITestData`**  
   - Separates scenario definition from expected outcome  
