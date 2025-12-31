@@ -855,7 +855,6 @@ public static class CollectionConverter
 // The produced 'TestCaseData' contains the argument row, a description (from 'TestCaseName'),
 // and an optional display name derived from 'testMethodName'.
 // If 'testData' implements 'IReturns', the expected return value is attached.
-
 public static TestCaseData ToTestCaseData<TTestData>(
     this TTestData testData,
     ArgsCode argsCode,
