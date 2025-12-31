@@ -369,12 +369,13 @@ Because all specialized types remain immutable and derive from the same `TestDat
     - `Properties` - pass individual properties of the `TestData` instance  
 
 - **`PropsCode`**  
-  - Selects which properties appear in parameter arrays  
-  - Enables fine-grained control over test method signature  
-    - `TestCaseName`  
-    - `Expected`  
-    - `Returns`  
-    - `Throws`  
+  - Selects which `ITestData` properties are emitted into flattened parameter arrays and controls columns used for display/export.  
+  - Enables fine-grained control over test method signature  when `ArgsCode.Properties` is used.  
+    - `TestCaseName` - d*Default.* Include all properties, including `TestCaseName`.  
+    - `Expected` - Include all properties except `TestCaseName`. This is the most common choice for input+expected rows.  
+    - `Returns` - Exclude `TestCaseName`; also exclude the `Expected` property when the instance implements `TestDataReturns`/`IReturns`.  
+    - `Throws` - Exclude `TestCaseName`; also exclude the `Expected` property when the instance implements `TestDataThrows`/`IThrows`.  
+  - `PropsCode` only affects property selection for flattened arrays and exports; it is ignored when `ArgsCode.Instance` is used.
 
 - **`EnumValidator`**
   - Enforces strict validation of enumeration values  
