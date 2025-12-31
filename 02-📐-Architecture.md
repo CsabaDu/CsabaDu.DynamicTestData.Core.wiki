@@ -852,9 +852,6 @@ public static class CollectionConverter
 
 ```csharp
 // Converts a single 'ITestData' instance into an NUnit 'TestCaseData'.
-// The produced 'TestCaseData' contains the argument row, a description (from 'TestCaseName'),
-// and an optional display name derived from 'testMethodName'.
-// If 'testData' implements 'IReturns', the expected return value is attached.
 public static TestCaseData ToTestCaseData<TTestData>(
     this TTestData testData,
     ArgsCode argsCode,
@@ -865,12 +862,16 @@ where TTestData : notnull, ITestData
     var testCaseData = new TestCaseData(row)
     .SetDescription(testData.TestCaseName);
 
+    // The produced 'TestCaseData' contains the argument row, a description (from 'TestCaseName'),
+    // and an optional display name derived from 'testMethodName'.
     if (!string.IsNullOrEmpty(testMethodName))
     {
         var displayName = testData.GetDisplayName(testMethodName);
         testCaseData = testCaseData.SetName(displayName);
     }
 
+    // If `testData` implements `IReturns`, attach its expected return value
+    // so NUnit can consume it via the Returns mechanism of test functions.
     return testData is IReturns returns ?
         testCaseData.Returns(returns.GetExpected())
         : testCaseData;
