@@ -575,6 +575,11 @@ public abstract class TestData : NamedTestCase, ITestData
         return ToArgs(argsCode);
     }
 
+    // Convenience overload for the most common use case:
+    // use the 'PropsCode.Expected' property selection.
+    public object?[] ToParams(ArgsCode argsCode)
+    => ToParams(argsCode, PropsCode.Expected);
+
     protected static object?[] Trim(
         Func<ArgsCode, PropsCode, object?[]> baseToParams,
         ArgsCode argsCode,
@@ -605,26 +610,6 @@ public class TestData<T1> : TestData
     public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
     => Trim(base.ToParams, argsCode, propsCode,
         propsCode != PropsCode.TestCaseName);
-
-    // Convenience overload for the most common use case:
-    // use the 'PropsCode.Expected' property selection.
-    public object?[] ToParams(ArgsCode argsCode)
-    => ToParams(argsCode, PropsCode.Expected);
-
-    protected static object?[] Trim(
-        Func<ArgsCode, PropsCode, object?[]> baseToParams,
-        ArgsCode argsCode,
-        PropsCode propsCode,
-        bool propsCodeMatches)
-    {
-        var baseParams = baseToParams(argsCode, propsCode);
-        var strategyMatches =
-            argsCode == ArgsCode.Properties &&
-            propsCodeMatches;
-
-        return strategyMatches ?
-            baseParams[1..]
-            : baseParams;
     }
 
     // Other members here
