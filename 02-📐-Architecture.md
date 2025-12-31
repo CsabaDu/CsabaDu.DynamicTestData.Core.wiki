@@ -728,28 +728,33 @@ where TException : Exception
 - **Deduplication:** `ConvertDistinct` filters duplicates by identity comparer before conversion so converters receive unique, stable inputs.  
 
 ```csharp
-private static IEnumerable<TRow> ConvertDistinct<TTestData, TRow>(
-    this IEnumerable<TTestData> testDataCollection,
-    Func<TTestData, TRow> testDataConverter)
-where TTestData : notnull, ITestData
+public static class CollectionConverter
 {
-    ArgumentNullException.ThrowIfNull(
-        testDataCollection,
-        nameof(testDataCollection));
-    ArgumentNullException.ThrowIfNull(
-        testDataConverter,
-        nameof(testDataConverter));
-
-    // Deduplicate based on INamedTestCase identity/equality semantics
-    HashSet<INamedTestCase> namedTestCases = new(NamedTestCase.Comparer);
-
-    foreach (var testData in testDataCollection)
+    private static IEnumerable<TRow> ConvertDistinct<TTestData, TRow>(
+        this IEnumerable<TTestData> testDataCollection,
+        Func<TTestData, TRow> testDataConverter)
+    where TTestData : notnull, ITestData
     {
-        if (namedTestCases.Add(testData))
+        ArgumentNullException.ThrowIfNull(
+            testDataCollection,
+            nameof(testDataCollection));
+        ArgumentNullException.ThrowIfNull(
+            testDataConverter,
+            nameof(testDataConverter));
+
+        // Deduplicates based on 'INamedTestCase' identity/equality semantics
+        HashSet<INamedTestCase> namedTestCases = new(NamedTestCase.Comparer);
+
+        foreach (var testData in testDataCollection)
         {
-            yield return testDataConverter(testData);
+            if (namedTestCases.Add(testData))
+            {
+                yield return testDataConverter(testData);
+            }
         }
     }
+
+    // Other members here
 }
 ```
 
@@ -762,20 +767,25 @@ where TTestData : notnull, ITestData
 - **Behavior:** Core handles this path directly; callers need only supply `ArgsCode` and `PropsCode` to control shape and property selection.
 
 ```csharp
-public static IEnumerable<object?[]> Convert<TTestData>(
-    this IEnumerable<TTestData> testDataCollection,
-    ArgsCode argsCode,
-    PropsCode propsCode)
-where TTestData : notnull, ITestData
-=> testDataCollection.ConvertDistinct(
-    testData => testData.ToParams(argsCode, propsCode));
+public static class CollectionConverter
+{
+    public static IEnumerable<object?[]> Convert<TTestData>(
+        this IEnumerable<TTestData> testDataCollection,
+        ArgsCode argsCode,
+        PropsCode propsCode)
+    where TTestData : notnull, ITestData
+    => testDataCollection.ConvertDistinct(
+        testData => testData.ToParams(argsCode, propsCode));
 
-public static IEnumerable<object?[]> Convert<TTestData>(
-    this IEnumerable<TTestData> testDataCollection,
-    ArgsCode argsCode)
-where TTestData : notnull, ITestData
-=> testDataCollection.ConvertDistinct(
-    testData => testData.ToParams(argsCode));
+    public static IEnumerable<object?[]> Convert<TTestData>(
+        this IEnumerable<TTestData> testDataCollection,
+        ArgsCode argsCode)
+    where TTestData : notnull, ITestData
+    => testDataCollection.ConvertDistinct(
+        testData => testData.ToParams(argsCode));
+
+    // Other members here
+}
 ```
 
 ---
@@ -795,17 +805,22 @@ where TTestData : notnull, ITestData
   - The core built-in object-array path (for simple consumers) remains available and uses `ToParams(...)`; the `TRow` delegate path is for adapters that need to build framework objects directly.
 
 ```csharp
-public static IEnumerable<TRow> Convert<TTestData, TRow>(
-    this IEnumerable<TTestData> testDataCollection,
-    Func<TTestData, ArgsCode, string?, TRow> testDataConverter,
-    ArgsCode argsCode,
-    string? testMethodName)
-where TTestData : notnull, ITestData
-=> testDataCollection.ConvertDistinct(
-    testData => testDataConverter(
-        testData,
-        argsCode.Defined(nameof(argsCode)),
-        testMethodName));
+public static class CollectionConverter
+{
+    public static IEnumerable<TRow> Convert<TTestData, TRow>(
+        this IEnumerable<TTestData> testDataCollection,
+        Func<TTestData, ArgsCode, string?, TRow> testDataConverter,
+        ArgsCode argsCode,
+        string? testMethodName)
+    where TTestData : notnull, ITestData
+    => testDataCollection.ConvertDistinct(
+        testData => testDataConverter(
+            testData,
+            argsCode.Defined(nameof(argsCode)),
+            testMethodName));
+
+    // Other members here
+}
 ```
 
 ---
