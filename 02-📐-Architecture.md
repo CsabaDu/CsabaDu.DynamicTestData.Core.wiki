@@ -13,6 +13,7 @@
 - [Four-layered TestData DTO](#four-layered-testdata-dto)  
 - [Utility Layers](#utility-layers)  
 - [Foundational and Specialization Mapping](#foundational-and-specialization-mapping)  
+- [Template Methods](#template-methods)  
 - [Summary](#summary)  
 
 ---
@@ -592,7 +593,7 @@ public class TestData<T1> : TestData
 public abstract class TestDataExpected<TResult> : TestData, IExpected<TResult>
 where TResult : notnull
 {
-    public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
+    public override object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
     => Trim(base.ToParams, argsCode, propsCode,
         propsCode != PropsCode.TestCaseName);
 
