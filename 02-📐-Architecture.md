@@ -826,7 +826,8 @@ public static class CollectionConverter
   - Return a **deterministic**, side-effect-free `TRow` for identical inputs.
 - **Integration**
   - `ConvertDistinct` validates `ArgsCode` and performs identity deduplication before invoking the delegate.  
-  - The core built-in object-array path (for simple consumers) remains available and uses `ToParams(...)`; the `TRow` delegate path is for adapters that need to build framework objects directly.
+  - The core built-in object-array path (for simple consumers) remains available and uses `ToParams(...)`; the `TRow` delegate path is for adapters that need to build framework objects by calling the public `ToParams(...)` extractor
+
 
 ```csharp
 public static class CollectionConverter
@@ -844,6 +845,36 @@ public static class CollectionConverter
             testMethodName));
 
     // Other members here
+}
+```
+
+- **Sample: convert `ITestData` to `NUnit.Framework.TestCaseData`**
+
+```csharp
+// Converts a single 'ITestData' instance into an NUnit 'TestCaseData'.
+// The produced 'TestCaseData' contains the argument row, a description (from 'TestCaseName'),
+// and an optional display name derived from 'testMethodName'.
+// If 'testData' implements 'IReturns', the expected return value is attached.
+
+public static TestCaseData ToTestCaseData<TTestData>(
+    this TTestData testData,
+    ArgsCode argsCode,
+    string? testMethodName)
+where TTestData : notnull, ITestData
+{
+    var row = testData.ToParams(argsCode, PropsCode.Returns);
+    var testCaseData = new TestCaseData(row)
+    .SetDescription(testData.TestCaseName);
+
+    if (!string.IsNullOrEmpty(testMethodName))
+    {
+        var displayName = testData.GetDisplayName(testMethodName);
+        testCaseData = testCaseData.SetName(displayName);
+    }
+
+    return testData is IReturns returns ?
+        testCaseData.Returns(returns.GetExpected())
+        : testCaseData;
 }
 ```
 
