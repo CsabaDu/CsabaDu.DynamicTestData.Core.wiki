@@ -539,6 +539,8 @@ public abstract class TestData : NamedTestCase, ITestData
     public string GetDefinition()
     => GetOrSubstitute(_definition, "definition");
 
+    public abstract string GetResult();
+
    // Other members here
 }
 ```
