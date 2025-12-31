@@ -211,6 +211,8 @@ This four-layered DTO architecture enables type-safe test data composition while
 
 ![v2_TestDataTypes_Markers](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers.svg)  
 
+---
+
 - **`IExpected`** - a common marker for expectation-bearing test data.
 - **`IReturns`** - marker for value outcomes, inherits `IExpected`.
 - **`IThrows`** - marker for exception outcomes, inherits `IExpected`.
@@ -228,11 +230,12 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 ![v2_TestDataTypes_Markers_Generic](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Markers_Generic.svg)  
 
-
 - Characteristics:  
   - **Strong typing:** enables safe, efficient access to expected values in specialized test data types.  
   - **Constrained:** use `notnull`, `struct`, or `Exception` constraints where appropriate.  
   - **Composable:** implementations also satisfy the non-generic markers for adapter compatibility. 
+
+---
 
 - **`IExpected<TResult> where TResult : notnull`** - typed `Expected` property plus inherited non-generic behavior.  
 - **`IReturns<TStruct> where TStruct : struct`** - typed returns marker.  
@@ -251,17 +254,19 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 ---
 
-**TestData sublayers**  
+### TestData sublayers
 
-The TestData system is structured into two parallel sublayers: the **general scenario depth**, which models arity and argument composition across a family of immutable test-data types, and the **intentional specialization depth**, which models the expected outcome semantics (returns vs. throws) and typed expectations. Both hierarchies derives from the non-generic `TestData` base class, but they serve distinct roles: the general scenario depth captures the shape and cardinality of test inputs, while the intentional specialization depth captures outcome intent and type-level guarantees.  
+The TestData system has two parallel sublayers: the **general scenario depth**, which models arity and argument composition across a family of immutable test‑data types, and the **intentional specialization depth**, which models expected‑outcome semantics (`Returns` vs `Throws`) and typed expectations. Both hierarchies derive from the non‑generic `TestData` base but serve distinct roles: the general depth defines input shape and cardinality; the specialization depth encodes outcome intent and compile‑time guarantees.
 
-**TestData Depths Comparison**  
+---
 
-| Depth            | Purpose                                    | `TResult` Type | Contracts / Concrete Types                                | Outcome Prefix | Notes                                                                 |
-|------------------|--------------------------------------------|----------------|---------------------------------------------------|----------------|----------------------------------------------------------------------|
-| **General**      | Literal expectation of positive behavior   | `string`       | `ITestData` → `TestData<T1..T9>`  | *(none)*       | Used for descriptive labels or identifiers; human-readable outcomes. |
-| **Returns**      | Success scenarios (value outcomes)         | `struct`       | `ITestData, IReturns<out TStruct>` → `TestDataReturns<TStruct, T1..T9>` | `"returns"`    | Constrained to value types; immutable classes; type-safe success.    |
-| **Throws**       | Failure scenarios (exception outcomes)     | `Exception`    | `ITestData, IThrows<out TException>` → `TestDataThrows<TException, T1..T9>` | `"throws"`     | Constrained to exception types; immutable classes; type-safe failure.|
+### TestData Depths Comparison
+
+| Depth | Purpose | `TResult` Type | Contracts / Concrete Types | Notes |
+|---|---|---:|---|---|
+| **General** | Describe inputs and human‑readable expectation | `string` | `ITestData` → `TestData<T1..T9>` | No outcome prefix; used for labels/identifiers; immutable. |
+| **Returns** | Success scenarios (value outcomes) | `struct` | `ITestData`, `IReturns<out TStruct>` → `TestDataReturns<TStruct, T1..T9>` | Outcome prefix `"returns"`; constrained to value types; typed success. |
+| **Throws** | Failure scenarios (exception outcomes) | `Exception` | `ITestData`, `IThrows<out TException>` → `TestDataThrows<TException, T1..T9>` | Outcome prefix `"throws"`; constrained to exception types; typed failure. |
 
 ---
 
@@ -280,7 +285,7 @@ The **general scenario hierarchy** defines test data types for general-purpose c
 
 #### b. Intentional Specialization Depth
 
-The **specialization hierarchy** runs parallel to the general scenario depth and explicitly separates **success** (`Returns`) from **failure** (`Throws`) semantics. Success variants are constrained to value types (`struct`) and expose `IReturns<out TStruct>`, while failure variants are constrained to exception types (`Exception`) and expose `IThrows<out TException>`; both contract families extend the non-generic `IExpected` marker. An abstract base (`TestDataExpected<TResult>`) provides the typed `Expected` surface and shared behavior, and concrete, immutable implementations (`TestDataReturns<TStruct, T1…T9>`, `TestDataThrows<TException, T1…T9>`) scale these abstractions to support up to nine input arguments. This design preserves compile-time guarantees for typed expectations while remaining interoperable with the non-generic adapter and conversion pipeline.  
+The **specialization hierarchy** runs parallel to the general scenario depth and explicitly separates **success** (`Returns`) from **failure** (`Throws`) semantics. Success variants are constrained to value types (`struct`) and expose `IReturns<out TStruct>`, while failure variants are constrained to exception types (`Exception`) and expose `IThrows<out TException>`; both contract families extend the non-generic `IExpected` marker. An abstract base (`TestDataExpected<TResult>`) provides the typed `Expected` surface and shared behavior, and concrete, immutable implementations (`TestDataReturns<TStruct, T1...T9>`, `TestDataThrows<TException, T1...T9>`) scale these abstractions to support up to nine input arguments. This design preserves compile-time guarantees for typed expectations while remaining interoperable with the non-generic adapter and conversion pipeline.  
 
 ![CsabaDu_DynamicTestData_TestData_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Specialization.svg)  
 
