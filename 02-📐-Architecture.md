@@ -447,8 +447,8 @@ public abstract class TestData : NamedTestCase, ITestData
     // Other members here
 }
 ```
-- **Extension behavior:** Uses `Extend(...)` helper in subclasses to append additional argument values in a deterministic order. Subclasses override `ToArgs` only to call `Extend(base.ToArgs, argsCode, newArg)` repeatedly; this keeps per-arity logic minimal and allocation-friendly.  
 
+- **Extension behavior:** Uses `Extend(...)` helper in subclasses to append additional argument values in a deterministic order. Subclasses override `ToArgs` only to call `Extend(base.ToArgs, argsCode, newArg)` repeatedly; this keeps per-arity logic minimal and allocation-friendly.  
 
 ```csharp
 // Generic 'TestData' extensions
@@ -471,7 +471,7 @@ public class TestData<T1, T2> : TestData<T1>
     => Extend(base.ToArgs, argsCode, Arg2);
 }
 
-// Abstract 'TestDataExpected<TResult>'
+// Abstract 'TestDataExpected<TResult>' base class
 
 public abstract class TestDataExpected<TResult> : TestData, IExpected<TResult>
 where TResult : notnull
@@ -484,7 +484,7 @@ where TResult : notnull
     // Other members here
 }
 
-// 'IReturns<TStruct>' specialization
+// 'IReturns<TStruct>' specialization depth
 
 public class TestDataReturns<TStruct, T1> : TestDataExpected<TStruct>, IReturns<TStruct>
 where TStruct : struct
@@ -506,7 +506,7 @@ where TStruct : struct
     => Extend(base.ToArgs, argsCode, Arg2);
 }
 
-// 'IThrows<TExtension>' specialization
+// 'IThrows<TExtension>' specialization depth
 
 public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TExtension>
 where TExtension : Extension
@@ -529,7 +529,6 @@ where TStruct : struct
 }
 ```
 
-
 ---
 
 ### `object?[] ITestData.ToParams(ArgsCode argsCode, PropsCode propsCode)`
@@ -537,6 +536,42 @@ where TStruct : struct
 - **Implementation (per code):**  
   - Validates `propsCode` when `argsCode == ArgsCode.Properties` (`propsCode.Defined(nameof(propsCode))`).  
   - Delegates to `ToArgs(argsCode)` and then applies **property trimming rules** via `Trim(...)` helpers.  
+
+```csharp
+
+```csharp
+public abstract class TestData : NamedTestCase, ITestData
+{
+    public virtual object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
+    {
+        if (argsCode == ArgsCode.Properties)
+        {
+            _ = propsCode.Defined(nameof(propsCode));
+        }
+
+        return ToArgs(argsCode);
+    }
+
+    protected static object?[] Trim(
+        Func<ArgsCode, PropsCode, object?[]> baseToParams,
+        ArgsCode argsCode,
+        PropsCode propsCode,
+        bool propsCodeMatches)
+    {
+        var baseParams = baseToParams(argsCode, propsCode);
+        var strategyMatches =
+            argsCode == ArgsCode.Properties &&
+            propsCodeMatches;
+
+        return strategyMatches ?
+            baseParams[1..]
+            : baseParams;
+    }
+
+    // Other members here
+}
+```
+
 - **Behavioral guarantees:** **Validates strategies early**, returns a stable `object?[]`, and enforces `PropsCode` semantics (include/exclude `TestCaseName` and `Expected`) in one place.
 
 ```csharp
