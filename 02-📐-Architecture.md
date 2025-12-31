@@ -12,6 +12,7 @@
 - [Core Architectural Layers](#core-architectural-layers)  
 - [Four-layered TestData DTO](#four-layered-testdata-dto)  
 - [Utility Layers](#utility-layers)  
+- [Foundational and Specialization Mapping](#foundational-and-specialization-mapping)  
 - [Summary](#summary)  
 
 ---
@@ -272,7 +273,7 @@ The TestData system has two parallel sublayers: the **general scenario depth**, 
 
 #### a. General Scenario Depth   
 
-The **general scenario hierarchy** defines test data types for general-purpose cases. Here, expected result is `string`, representing a **literal expectation of positive behavior** (e.g., descriptive labels or identifiers). Concrete types (`TestData<T1..T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string.  
+The **general scenario hierarchy** defines test data types for general-purpose cases. Here, expected result is `string`, representing a **literal expectation of positive behavior** (e.g., descriptive labels or identifiers). Concrete types (`TestData<T1...T9>`) model test cases with up to nine typed arguments, while the expected result is expressed as a string.  
 
 ![CsabaDu_DynamicTestData_TestData_GeneralScenario](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_GeneralScenario.svg)  
 
@@ -375,6 +376,37 @@ The Conversion Pipeline is a critical component of the architecture, acting as a
   This is the operational engine of the Core module - lazy, deterministic, framework-agnostic, and safe for parallel test discovery.  
 
 ---
+
+## Foundational and Specialization Mapping
+
+### Foundational layer mapping
+
+The **foundational layer** defines the canonical, non‑generic `TestData` surface that all variants inherit. It captures **identity** (`TestCaseName`/IdentityKey), **argument shape** (ordered properties / `ToParameters()`), and lightweight metadata used by the Conversion Pipeline. Concrete general‑depth types (`TestData<T1..T9>`) materialize this surface as immutable DTOs so the pipeline can uniformly:
+
+- **Deduplicate** by stable identity comparers.  
+- **Extract parameters** via a single `ToParameters()`/`ToArgs()` contract.  
+- **Render** discovery and diagnostic output using a consistent `ToString()`/`PropsCode` mapping.
+
+This layer therefore *projects* every scenario into a minimal, framework‑agnostic representation the pipeline consumes.
+
+![CsabaDu_DynamicTestData_TestData_Foundational](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestData_Foundational.svg)
+
+---
+
+### Specialization layer mapping
+
+The **specialization layer** sits on top of the foundational surface and encodes outcome intent and type guarantees. It does so by inheriting the non‑generic base and adding typed expectation contracts:
+
+- **Returns branch** (`IReturns<TStruct>`, `TestDataReturns<TStruct, T1..T9>`) attaches a typed `Expected` value constrained to `struct` and an outcome prefix (e.g., `"returns"`).  
+- **Throws branch** (`IThrows<TException>`, `TestDataThrows<TException, T1..T9>`) attaches a typed `Expected` exception constrained to `Exception` and an outcome prefix (e.g., `"throws"`).  
+- **General descriptive branch** uses a `string`‑typed expectation for human‑readable labels.
+
+Because all specialized types remain immutable and derive from the same `TestData` base, the Conversion Pipeline can treat expectations polymorphically (non‑generic) or strongly (generic) depending on adapter needs, enabling both uniform parameter extraction and type‑safe outcome handling.
+
+![CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization.svg)
+
+---
+
 ## Summary
 
 **CsabaDu.DynamicTestData.Core** provides a compact, expressive, and type-safe foundation for modeling test cases, optimized for systematic, large-scale parameterized testing. Its layered DTO architecture cleanly separates identity, core contracts, specialization, and runtime intent, making every test case's shape and purpose explicit.
