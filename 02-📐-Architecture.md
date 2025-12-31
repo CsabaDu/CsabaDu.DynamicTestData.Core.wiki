@@ -256,7 +256,7 @@ The specialized test data types can be accessed through the `IExpected` interfac
 
 ### TestData sublayers
 
-The TestData system has two parallel sublayers: the **general scenario depth**, which models arity and argument composition across a family of immutable test‑data types, and the **intentional specialization depth**, which models expected‑outcome semantics (`Returns` vs `Throws`) and typed expectations. Both hierarchies derive from the non‑generic `TestData` base but serve distinct roles: the general depth defines input shape and cardinality; the specialization depth encodes outcome intent and compile‑time guarantees.
+The TestData system has two parallel sublayers: the **general scenario depth**, which models arity and argument composition across a family of immutable test-data types, and the **intentional specialization depth**, which models expected-outcome semantics (`Returns` vs `Throws`) and typed expectations. All variants derive from the non-generic `TestData` base and are immutable; the general depth defines input shape and cardinality, while the specialization depth encodes outcome intent and compile-time guarantees.
 
 ---
 
@@ -264,9 +264,9 @@ The TestData system has two parallel sublayers: the **general scenario depth**, 
 
 | Depth | Purpose | `TResult` Type | Contracts / Concrete Types | Notes |
 |---|---|---:|---|---|
-| **General** | Describe inputs and human‑readable expectation | `string` | `ITestData` → `TestData<T1..T9>` | No outcome prefix; used for labels/identifiers; immutable. |
-| **Returns** | Success scenarios (value outcomes) | `struct` | `ITestData`, `IReturns<out TStruct>` → `TestDataReturns<TStruct, T1..T9>` | Outcome prefix `"returns"`; constrained to value types; typed success. |
-| **Throws** | Failure scenarios (exception outcomes) | `Exception` | `ITestData`, `IThrows<out TException>` → `TestDataThrows<TException, T1..T9>` | Outcome prefix `"throws"`; constrained to exception types; typed failure. |
+| **General** | Describe inputs and human-readable expectation | `string` | `ITestData` → `TestData<T1..T9>` | Immutable; used for labels/identifiers; no outcome prefix. |
+| **Returns** | Success scenarios (value outcomes) | `struct` | `ITestData`, `IReturns<out TStruct>` → `TestDataReturns<TStruct, T1..T9>` | Immutable; outcome prefix `"returns"`; constrained to value types. |
+| **Throws** | Failure scenarios (exception outcomes) | `Exception` | `ITestData`, `IThrows<out TException>` → `TestDataThrows<TException, T1..T9>` | Immutable; outcome prefix `"throws"`; constrained to exception types. |
 
 ---
 
