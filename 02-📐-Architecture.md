@@ -32,7 +32,7 @@
   - [`object?[] TestData.ToArgs(ArgsCode)`](#object-testdatatoargsargscode)
   - [`object?[] ITestData.ToParams(ArgsCode, PropsCode)`](#object-itestdatatoparamsargscode-propscode)
   - [`string ITestData.GetResult()`](#string-itestdatagetresult)
-  - [`IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)`](#static-ienumerabletrow-collectionconverterconvertdistinctttestdata-trowthis-ienumerablettestdata-functtestdata-trow)
+  - [`IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)`](#ienumerabletrow-collectionconverterconvertdistinctttestdata-trowthis-ienumerablettestdata-functtestdata-trow)
 - [**Summary**](#summary)  
 
 ---
@@ -999,8 +999,8 @@ public static class CollectionConverter
 
 ```csharp
 // Converts a single 'ITestData' instance into an NUnit 'TestCaseData'.
-public static TestCaseData ToTestCaseData<TTestData>(
-    this TTestData testData,
+public static TestCaseData TestDataToTestCaseData<TTestData>(
+    TTestData testData,
     ArgsCode argsCode,
     string? testMethodName)
 where TTestData : notnull, ITestData
