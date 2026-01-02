@@ -32,7 +32,7 @@
   - [object?[] TestData.ToArgs(ArgsCode)](#object-testdatatoargsargscode)
   - [object?[] ITestData.ToParams(ArgsCode, PropsCode)](#object-itestdatatoparamsargscode-propscode)
   - [string ITestData.GetResult()](#string-itestdatagetresult)
-  - [static IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)](#static-ienumerabletrow-collectionconverterconvertdistinctttestdata-trowthis-ienumerablettestdata-functtestdata-trow)
+  - [IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)](#static-ienumerabletrow-collectionconverterconvertdistinctttestdata-trowthis-ienumerablettestdata-functtestdata-trow)
 - [**Summary**](#summary)  
 
 ---
@@ -887,7 +887,7 @@ where TException : Exception
 
 ---
 
-### `static IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)`
+### `IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)`
 
 **Role:** - Convert a distinct sequence of `ITestData` into rows, supporting both the core, framework-agnostic object-array path and adapter-supplied framework-specific row conversion.
 
