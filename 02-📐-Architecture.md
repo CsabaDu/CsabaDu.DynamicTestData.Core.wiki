@@ -25,8 +25,9 @@
 - [**Foundational and Specialization Mapping**](#foundational-and-specialization-mapping)  
   - [Foundational layer mapping](#foundational-layer-mapping)
   - [Specialization layer mapping](#specialization-layer-mapping)
-- [**Test Case Deduplication Mechanism**](#test-case-deduplication-mechanism)
-- [**Dynamic Display Name Creation Support**](#dynamic-display-name-creation-support)
+- [**Multi-Functional Test Case Naming**](#multi-functional-test-case-naming)
+  - [Test Case Deduplication Mechanism](#test-case-deduplication-mechanism)
+  - [Dynamic Display Name Creation Support](#dynamic-display-name-creation-support)
 - [**Template Methods**](#template-methods)
   - [object?[] TestData.ToArgs(ArgsCode)](#object-testdatatoargsargscode)
   - [object?[] ITestData.ToParams(ArgsCode, PropsCode)](#object-itestdatatoparamsargscode-propscode)
@@ -428,7 +429,10 @@ Because all specialized types remain immutable and derive from the same `TestDat
 ![CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_TestDataTypes_Interfaces_Specialization.svg)
 
 ---
-## Test Case Deduplication Mechanism
+
+## Multi-Functional Test Case Naming
+
+### Test Case Deduplication Mechanism
   The pipeline's deduplication is identity-oriented name-based equality via `NamedTestCase.Comparer`, which compares `TestCaseName` strings; `NamedTestCase` seals equality, hashing, and `ToString()` to ensure stable, deterministic keys for pre-conversion deduplication.  
 
 ```csharp
@@ -499,7 +503,7 @@ public abstract class NamedTestCase : INamedTestCase
 
 ---
 
-## Dynamic Display Name Creation Support
+### Dynamic Display Name Creation Support
 
 **Purpose** - Consistent, built-in generation of human-readable test names from `TestData` for runners and reports.
 
