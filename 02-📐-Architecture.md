@@ -29,10 +29,10 @@
   - [Test Case Deduplication Mechanism](#test-case-deduplication-mechanism)
   - [Dynamic Display Name Creation Support](#dynamic-display-name-creation-support)
 - [**Template Methods**](#template-methods)
-  - [object?[] TestData.ToArgs(ArgsCode)](#object-testdatatoargsargscode)
-  - [object?[] ITestData.ToParams(ArgsCode, PropsCode)](#object-itestdatatoparamsargscode-propscode)
-  - [string ITestData.GetResult()](#string-itestdatagetresult)
-  - [IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)](#static-ienumerabletrow-collectionconverterconvertdistinctttestdata-trowthis-ienumerablettestdata-functtestdata-trow)
+  - [`object?[] TestData.ToArgs(ArgsCode)`](#object-testdatatoargsargscode)
+  - [`object?[] ITestData.ToParams(ArgsCode, PropsCode)`](#object-itestdatatoparamsargscode-propscode)
+  - [`string ITestData.GetResult()`](#string-itestdatagetresult)
+  - [`IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)`](#static-ienumerabletrow-collectionconverterconvertdistinctttestdata-trowthis-ienumerablettestdata-functtestdata-trow)
 - [**Summary**](#summary)  
 
 ---
