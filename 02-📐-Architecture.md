@@ -17,7 +17,6 @@
   - [3. Expected Outcome Pattern Markers](#3-expected-outcome-pattern-markers)  
   - [4. Test Data Specialization Layer](#4-test-data-specialization-layer)  
   - [TestData sublayers](#testdata-sublayers)
-  - [TestData Depths Comparison](#testdata-depths-comparison)
 - [**Utility Layers**](#utility-layers)  
   - [5. Factory Layer](#5-factory-layer)
   - [6. Strategy Layer](#6-strategy-layer)
@@ -283,7 +282,7 @@ The TestData system has two parallel sublayers: the **general scenario depth**, 
 
 ---
 
-### TestData Depths Comparison
+**TestData Depths Comparison**
 
 | Depth | Purpose | `TResult` Type | Contracts / Concrete Types | Notes |
 |---|---|---:|---|---|
