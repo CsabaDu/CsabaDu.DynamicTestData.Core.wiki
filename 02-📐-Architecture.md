@@ -1023,7 +1023,7 @@ where TTestData : notnull, ITestData
     // Use flattened params in Properties mode, 
     // otherwise pass the typed TestData.
     object row = argsCode == ArgsCode.Properties ?
-        testData.ToParams(argsCode, PropsCode.Expected)
+        testData.ToParams(argsCode)
         : testData;
     
     // Create the xUnit theory row with a unified display name.
