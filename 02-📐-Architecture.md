@@ -575,7 +575,11 @@ public abstract class TestData : NamedTestCase, ITestData
 
 ## Template Methods  
 
-Template methods are small, deterministic extension points: the non-generic protected `TestData.ToArgs(ArgsCode)` materializes the argument shape; `ITestData.ToParams(ArgsCode, PropsCode)` is the public entry that validates strategy and applies property-selection; `ITestData.GetResult()` yields a stable textual result; and adapters supply a `Func<TTestData, ArgsCode, string?, TRow>` to map instances into framework rows.  
+Template methods are small, deterministic extension points:
+- the non-generic protected `TestData.ToArgs(ArgsCode)` materializes the argument shape;
+- `ITestData.ToParams(ArgsCode, PropsCode)` is the public entry that validates strategy and applies property-selection;
+- `ITestData.GetResult()` yields a stable textual result;
+-  and adapters supply a `Func<TTestData, TRow>` to map instances into framework rows.  
 
 ---
 
