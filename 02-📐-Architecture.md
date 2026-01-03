@@ -31,7 +31,7 @@
   - [`object?[] TestData.ToArgs(ArgsCode)`](#object-testdatatoargsargscode)
   - [`object?[] ITestData.ToParams(ArgsCode, PropsCode)`](#object-itestdatatoparamsargscode-propscode)
   - [`string ITestData.GetResult()`](#string-itestdatagetresult)
-  - [`IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)`](#ienumerabletrow-collectionconverterconvertdistinctttestdata-trowthis-ienumerablettestdata-functtestdata-trow)
+  - [`Func<TTestData, TRow>)`](#functtestdata-trow)
 - [**Summary**](#summary)  
 
 ---
@@ -576,10 +576,10 @@ public abstract class TestData : NamedTestCase, ITestData
 ## Template Methods  
 
 Template methods are small, deterministic extension points:
-- the non-generic protected `TestData.ToArgs(ArgsCode)` materializes the argument shape;
-- `ITestData.ToParams(ArgsCode, PropsCode)` is the public entry that validates strategy and applies property-selection;
-- `ITestData.GetResult()` yields a stable textual result;
--  and adapters supply a `Func<TTestData, TRow>` to map instances into framework rows.  
+- the non-generic protected **`TestData.ToArgs(ArgsCode)`** materializes the argument shape;
+- **`ITestData.ToParams(ArgsCode, PropsCode)`** is the public entry that validates strategy and applies property-selection;
+- **`ITestData.GetResult()`** yields a stable textual result;
+-  and adapters supply a **`Func<TTestData, TRow>`** to map instances into framework rows.  
 
 ---
 
@@ -890,16 +890,32 @@ where TException : Exception
 
 ---
 
-### `IEnumerable<TRow> CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)`
+## `Func<TTestData, TRow>`
 
-**Role:** - Convert a distinct sequence of `ITestData` into rows, supporting both the core, framework-agnostic object-array path and adapter-supplied framework-specific row conversion.
+**Role:**  
+`CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)` transforms a distinct sequence of `ITestData` into framework-ready rows.  
+It supports both:
+
+- the **core**, framework-agnostic `object[]` conversion path, and  
+- **adapter-supplied**, framework-specific row types (e.g., `TestCaseData`, `TheoryDataRow`).  
+
+The conversion itself is delegated to a `Func<TTestData, TRow>` - an abstract template method supplied by the adapter.  
 
 ---
 
-#### **Entry semantics:**  
-- **Signature context:** extension on `IEnumerable<TTestData>` used by `CollectionConverter.Convert`/`ConvertDistinct`.  
-- **Validation:** `ArgsCode` is validated once at entry (fail fast).  
-- **Deduplication:** `ConvertDistinct` filters duplicates by identity comparer before conversion so converters receive unique, stable inputs.  
+### **Entry semantics**
+
+- **Signature context:**  
+  Extension on `IEnumerable<TTestData>` used internally by `CollectionConverter.Convert` and `ConvertDistinct`.  
+
+- **Validation:**  
+  `ArgsCode` is validated once at the public entry point (fail fast).  
+  `ConvertDistinct` only validates the collection and converter delegate.  
+
+- **Deduplication:**  
+  `ConvertDistinct` removes duplicates using `INamedTestCase` identity/equality semantics, ensuring converters receive **unique, stable** `TTestData` instances.  
+
+---
 
 ```csharp
 public static class CollectionConverter
