@@ -890,28 +890,23 @@ where TException : Exception
 
 ---
 
-## `Func<TTestData, TRow>`
+### `Func<TTestData, TRow>`
 
-**Role:**  
-`CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)` transforms a distinct sequence of `ITestData` into framework-ready rows.  
-It supports both:
-
-- the **core**, framework-agnostic `object[]` conversion path, and  
-- **adapter-supplied**, framework-specific row types (e.g., `TestCaseData`, `TheoryDataRow`).  
+- **Role:**  
+`CollectionConverter.ConvertDistinct<TTestData, TRow>(this IEnumerable<TTestData>, Func<TTestData, TRow>)` transforms a distinct sequence of `ITestData` into framework-ready rows. It supports both:
+  - the **core**, framework-agnostic `object[]` conversion path, and  
+  - **adapter-supplied**, framework-specific row types (e.g., `TestCaseData`, `TheoryDataRow`).  
 
 The conversion itself is delegated to a `Func<TTestData, TRow>` - an abstract template method supplied by the adapter.  
 
 ---
 
-### **Entry semantics**
-
+#### **Entry semantics**
 - **Signature context:**  
   Extension on `IEnumerable<TTestData>` used internally by `CollectionConverter.Convert` and `ConvertDistinct`.  
-
 - **Validation:**  
   `ArgsCode` is validated once at the public entry point (fail fast).  
   `ConvertDistinct` only validates the collection and converter delegate.  
-
 - **Deduplication:**  
   `ConvertDistinct` removes duplicates using `INamedTestCase` identity/equality semantics, ensuring converters receive **unique, stable** `TTestData` instances.  
 
