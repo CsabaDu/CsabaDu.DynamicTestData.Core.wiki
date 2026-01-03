@@ -995,7 +995,35 @@ public static class CollectionConverter
 }
 ```
 
-- **Sample: convert `ITestData` to `NUnit.Framework.TestCaseData`**
+---
+
+- **Sample 1: convert `ITestData` to `Xunit.TheoryDataRow`**
+
+```csharp
+public static TheoryDataRow TestDataToTheoryDataRow<TTestData>(
+    TTestData testData,
+    ArgsCode argsCode,
+    string? testMethodName)
+where TTestData : notnull, ITestData
+{
+    // Use flattened params in Properties mode, 
+    // otherwise pass the typed TestData.
+    object row = argsCode == ArgsCode.Properties ?
+        testData.ToParams(argsCode, PropsCode.Expected)
+        : testData;
+    
+    // Create the xUnit theory row with a unified display name.
+    return new TheoryDataRow(row)
+    {
+        TestDisplayName =
+            testData.GetDisplayName(testMethodName)
+    };
+}
+```
+
+---
+
+- **Sample 2: convert `ITestData` to `NUnit.Framework.TestCaseData`**
 
 ```csharp
 // Converts a single 'ITestData' instance into an NUnit 'TestCaseData'.
@@ -1005,14 +1033,29 @@ public static TestCaseData TestDataToTestCaseData<TTestData>(
     string? testMethodName)
 where TTestData : notnull, ITestData
 {
-    // The produced 'TestCaseData' contains the argument row,
     var row = testData.ToParams(argsCode, PropsCode.Returns);
+    var returns = testData as IReturns;
+    var isReturns = returns is not null;
 
-    // a description (from 'TestCaseName'),
+    // The produced 'TestCaseData' contains the argument row
+    // and a description (from 'TestCaseName').
     var testCaseData = new TestCaseData(row)
-        .SetDescription(testData.TestCaseName);
+        .SetDescription(testData.TestCaseName)
 
-    // and an optional display name derived from 'testMethodName'.
+    // For ArgsCode.Properties', assign 'TypeArgs' 
+    // to the input type parameters.
+    if (argsCode == ArgsCode.Properties)
+    {
+        var testDataType = typeof(TTestData);
+        var typeArgs = testDataType.GetGenericArguments();
+
+        // Remove 'TStruct' if 'IReturns' is implemented.
+        testCaseData.TypeArgs = isReturns ?
+            typeArgs[1..]
+            : typeArgs;
+    }
+
+    // Creates an optional display name derived from 'testMethodName'.
     if (!string.IsNullOrEmpty(testMethodName))
     {
         var displayName = testData.GetDisplayName(testMethodName);
@@ -1021,7 +1064,7 @@ where TTestData : notnull, ITestData
 
     // If `testData` implements `IReturns`, attach its expected return value
     // so NUnit can consume it via the Returns mechanism of test functions.
-    return testData is IReturns returns ?
+    return isReturns ?
         testCaseData.Returns(returns.GetExpected())
         : testCaseData;
 }
