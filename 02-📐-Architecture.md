@@ -532,19 +532,59 @@ public abstract class NamedTestCase : INamedTestCase
    // Other members here
 }
 
-public abstract class TestData : NamedTestCase, ITestData
+public abstract class TestDataBase : NamedTestCase, ITestData
 {
-    private readonly string _definition;
+    private const string DefinitionString = "definition";
+    private const string Separator = " => ";
+    private readonly string _definition = definition;
+    private string? _cachedTestCaseName;
 
     public override sealed string TestCaseName
-    => $"{GetDefinition()} => {GetResult()}";
+    => LazyInitializer.EnsureInitialized(
+        ref _cachedTestCaseName,
+        CreateTestCaseName);
 
     public string GetDefinition()
-    => GetOrSubstitute(_definition, "definition");
+    => GetOrSubstitute(_definition, DefinitionString);
 
     public abstract string GetResult();
 
-   // Other members here
+    private string CreateTestCaseName()
+    {
+        var definition = GetDefinition();
+        var result = GetResult();
+        var totalLength =
+            definition.Length +
+            Separator.Length +
+            result.Length;
+
+        return string.Create(
+            totalLength,
+            (definition, Separator, result),
+            static (span, state) =>
+            {
+                var (d, s, r) = state;
+
+                var index = 0;
+                copy(d, span, index);
+
+                index = d.Length;
+                copy(s, span, index);
+
+                index += s.Length;
+                copy(r, span, index);
+            });
+
+        static void copy(string part, Span<char> span, int index)
+        => part.AsSpan().CopyTo(span[index..]);
+    }
+   
+    protected static string GetOrSubstitute(string? value, string substitute)
+    => string.IsNullOrEmpty(value) ?
+        substitute
+        : value;
+
+    // Other members here
 }
 ```
 ---
@@ -713,7 +753,7 @@ where TExtension : Extension
   - Delegates to `ToArgs(argsCode)` and then applies **property trimming rules** via `Trim(...)` helpers.  
 
 ```csharp
-public abstract class TestData : NamedTestCase, ITestData
+public abstract class TestDataBase : NamedTestCase, ITestData
 {
     public virtual object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
     {
@@ -755,7 +795,7 @@ public abstract class TestData : NamedTestCase, ITestData
 ```csharp
 // General 'TestData' extension
 
-public class TestData<T1> : TestData
+public class TestData : TestDataBase
 {
     public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
     => Trim(base.ToParams, argsCode, propsCode,
@@ -767,7 +807,7 @@ public class TestData<T1> : TestData
 
 // Abstract 'TestDataExpected<TResult>' base class
 
-public abstract class TestDataExpected<TResult> : TestData, IExpected<TResult>
+public abstract class TestDataExpected<TResult> : TestDataBase, IExpected<TResult>
 where TResult : notnull
 {
     public override object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
@@ -779,7 +819,7 @@ where TResult : notnull
 
 // 'IReturns<TStruct>' specialized extension
 
-public class TestDataReturns<TStruct, T1> : TestDataExpected<TStruct>, IReturns<TStruct>
+public abstract class TestDataReturns<TStruct> : TestDataExpected<TStruct>, IReturns<TStruct>
 where TStruct : struct
 {
     public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
@@ -791,7 +831,7 @@ where TStruct : struct
 
 // 'IThrows<TException>' specialized extension
 
-public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TException>
+public abstract class TestDataThrows<TException> : TestDataExpected<TException>, IThrows<TException>
 where TException : Exception
 {
     public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
@@ -819,8 +859,10 @@ where TException : Exception
   - `TestDataExpected<TResult>` provides helpers (`GetExpectedResult`) that combine **`ResultPrefix`** and a substituted expected string.  
 
 ```csharp
-public abstract class TestData : NamedTestCase, ITestData
+public abstract class TestDataBase : NamedTestCase, ITestData
 {
+    private readonly string _definition;
+    
     public abstract string GetResult();
 
     protected static string GetOrSubstitute(string? value, string substitute)
@@ -830,44 +872,67 @@ public abstract class TestData : NamedTestCase, ITestData
 
     // Other members here
 }
+```
 
-public class TestData<T1> : TestData
+---
+
+- **Extension behavior:**
+
+`TestData` provides the simplest result logic by returning either the raw `_result` or a substituted fallback label.
+
+```csharp
+public abstract class TestData : TestDataBase
 {
     private readonly string _result;
+    private const string ResultString = "result";
 
     public override sealed string GetResult()
-    => GetOrSubstitute(_result, "result");
+    => GetOrSubstitute(_result, ResultString);
+
+    // Other members here
+}
+```
+---
+
+`TestDataExpected<TResult>` builds on the shared substitution mechanism in `TestDataBase` by introducing a result‑prefix pipeline and a helper that formats an expected value into a structured result string.
+
+```csharp
+public abstract class TestDataExpected<TResult> : TestDataBase, IExpected<TResult>
+where TResult : notnull
+{
+    private const string ExpectedString = "expected";
+    private const string ResultsString = "results";
+
+    public TResult Expected { get; init; } = expected;
+    public abstract string GetResultPrefix();
+
+    protected string GetExpectedResult(string? expectedString)
+    {
+        var resultPrefix = GetResultPrefix();
+        var expected = GetOrSubstitute(expectedString, ExpectedString);
+
+        return $"{resultPrefix} {expected}";
+    }
+
+    protected string GetResultPrefix(string resultPrefix)
+    => GetOrSubstitute(resultPrefix, ResultsString);
 
     // Other members here
 }
 ```
 
-- **Extension behavior:**
-  - `TestDataExpected<TResult>` provides helpers (`GetExpectedResult`) that combine **`ResultPrefix`** and a substituted expected string.  
-  - Specializations (`Returns`/`Throws`) supply typed formatting via `ResultPrefix` and the `Expected` value; base provides fallback for descriptive labels.
+---
+
+The specialized types (`Returns` and `Throws`) finalize this by supplying their own semantic prefixes and converting the typed `Expected` value into the final formatted result.
 
 ```csharp
-public abstract class TestDataExpected<TResult> : TestData, IExpected<TResult>
-where TResult : notnull
-{
-    public TResult Expected { get; init; }
-    public abstract string ResultPrefix { get; }
-
-    protected string GetExpectedResult(string? expectedString)
-    {
-        var expected = GetOrSubstitute(expectedString, "expected");
-
-        return $"{ResultPrefix} {expected}";
-    }
-
-    // Other members here
-}
-
-public class TestDataReturns<TStruct, T1> : TestDataExpected<TStruct>, IReturns<TStruct>
+public abstract class TestDataReturns<TStruct> : TestDataExpected<TStruct>, IReturns<TStruct>
 where TStruct : struct
 {
-    public override sealed string ResultPrefix
-    => "returns";
+    private const string ReturnsString = "returns";
+
+    public override sealed string GetResultPrefix()
+    => GetResultPrefix(ReturnsString);
 
     public override sealed string GetResult()
     => GetExpectedResult(Expected.ToString());
@@ -875,11 +940,13 @@ where TStruct : struct
     // Other members here
 }
 
-public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TException>
+public abstract class TestDataThrows<TException> : TestDataExpected<TException>, IThrows<TException>
 where TException : Exception
 {
-    public override sealed string ResultPrefix
-    => "throws";
+    private const string ThrowsString = "throws";
+
+    public override sealed string GetResultPrefix()
+    => GetResultPrefix(ThrowsString);
 
     public override sealed string GetResult()
     => GetExpectedResult(Expected.GetType().Name);
