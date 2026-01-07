@@ -901,7 +901,7 @@ Together, they produce structured output such as:
 
 ```
 returns 42
-throws RuntypeTypeException
+throws RuntimeTypeException
 ```
 
 ```csharp
