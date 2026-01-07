@@ -22,6 +22,7 @@
   - [6. Strategy Layer](#6-strategy-layer)
   - [7. Conversion Pipeline](#7-conversion-pipeline)
 - [**Multi-Functional Test Case Naming**](#multi-functional-test-case-naming)
+  - [Test Case Name Construction](#test-case-name-construction)
   - [Test Case Deduplication Mechanism](#test-case-deduplication-mechanism)
   - [Dynamic Display Name Creation Support](#dynamic-display-name-creation-support)
 - [**Template Methods**](#template-methods)
