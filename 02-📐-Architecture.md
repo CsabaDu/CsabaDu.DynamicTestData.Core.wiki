@@ -166,7 +166,7 @@ This four-layered DTO architecture enables type-safe test data composition while
   - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
   - The actual concrete generic type for **type-safe** operations.  
 
-![CsabaDu_DynamicTestData_4layeredTestData](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_4layeredTestData.svg)  
+![CsabaDu_DynamicTestData_4LayeredTestData](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_4LayeredTestData.svg)  
 
 ---
 
