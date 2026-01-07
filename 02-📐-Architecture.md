@@ -661,8 +661,6 @@ public class TestData<T1> : TestData
 
     protected override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs, argsCode, Arg1);
-
-    // Other members here
 }
 
 public class TestData<T1, T2> : TestData<T1>
@@ -697,8 +695,6 @@ where TStruct : struct
 
     protected override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs, argsCode, Arg1);
-
-    // Other members here
 }
 
 public class TestDataReturns<TStruct, T1, T2> : TestDataReturns<TStruct, T1>
@@ -721,8 +717,6 @@ where TExtension : Extension
 
     protected override object?[] ToArgs(ArgsCode argsCode)
     => Extend(base.ToArgs, argsCode, Arg1);
-
-    // Other members here
 }
 
 public class TestDataThrows<TException, T1, T2> : TestDataThrows<TException, T1>
@@ -848,13 +842,13 @@ where TException : Exception
 ### `string ITestData.GetResult()`
 
 #### **Role**  
-  Provides a single, human‑readable textual representation of the expected outcome. This value is used for test discovery, display in test runners, and for constructing the final `TestCaseName`.
+  Provides a single, human-readable textual representation of the expected outcome. This value is used for test discovery, display in test runners, and for constructing the final `TestCaseName`.
 
 #### **Implementation Overview**  
 - Declared `abstract` on `TestDataBase`; each concrete branch supplies its own formatting strategy.  
 - `TestData` implements the simplest form by returning the raw `_result` or a substituted fallback label.  
-- `TestDataExpected<TResult>` introduces a **result‑prefix template method** (`GetResultPrefix`) and a helper (`GetExpectedResult`) that combine a semantic prefix with a substituted expected value.  
-- Specialized types (`Returns` and `Throws`) override the prefix template method to supply domain‑specific prefixes and convert the typed `Expected` value into the final formatted result.
+- `TestDataExpected<TResult>` introduces a **result-prefix template method** (`GetResultPrefix`) and a helper (`GetExpectedResult`) that combine a semantic prefix with a substituted expected value.  
+- Specialized types (`Returns` and `Throws`) override the prefix template method to supply domain-specific prefixes and convert the typed `Expected` value into the final formatted result.
 
 ---
 
@@ -872,7 +866,7 @@ public abstract class TestDataBase : NamedTestCase, ITestData
     public abstract string GetResult();
 
     protected static string GetOrSubstitute(string? value, string substitute)
-        => string.IsNullOrEmpty(value) ? substitute : value;
+    => string.IsNullOrEmpty(value) ? substitute : value;
 
     // Other members here
 }
@@ -882,7 +876,7 @@ public abstract class TestDataBase : NamedTestCase, ITestData
 
 #### **Extension Behavior**
 
-- **1. `TestData` — minimal result logic**  
+1. **`TestData` - minimal result logic**  
   Returns either the raw `_result` or a fallback label (`"result"`).  
 
 ```csharp
@@ -892,7 +886,7 @@ public abstract class TestData : TestDataBase
     private const string ResultString = "result";
 
     public override sealed string GetResult()
-        => GetOrSubstitute(_result, ResultString);
+    => GetOrSubstitute(_result, ResultString);
 
     // Other members here
 }
@@ -900,7 +894,7 @@ public abstract class TestData : TestDataBase
 
 ---
 
-- **2. `TestDataExpected<TResult>` — prefix pipeline + expected formatting**  
+2. **`TestDataExpected<TResult>` - prefix pipeline + expected formatting**  
   This layer introduces the **template method** `GetResultPrefix()` and the helper `GetExpectedResult()`.  
 
 Together, they produce structured output such as:  
@@ -912,7 +906,7 @@ throws RuntypeTypeException
 
 ```csharp
 public abstract class TestDataExpected<TResult> : TestDataBase, IExpected<TResult>
-    where TResult : notnull
+where TResult : notnull
 {
     private const string ExpectedString = "expected";
     private const string ResultsString = "results";
@@ -931,7 +925,7 @@ public abstract class TestDataExpected<TResult> : TestDataBase, IExpected<TResul
     }
 
     protected string GetResultPrefix(string resultPrefix)
-        => GetOrSubstitute(resultPrefix, ResultsString);
+    => GetOrSubstitute(resultPrefix, ResultsString);
 
     // Other members here
 }
@@ -939,34 +933,36 @@ public abstract class TestDataExpected<TResult> : TestDataBase, IExpected<TResul
 
 ---
 
-- **3. Specialized Types — finalize prefix + typed formatting**
+3. **Specialized Types - finalize prefix + typed formatting**
   `TestDataReturns<TStruct>` and `TestDataThrows<TException>` override the prefix template method and convert the typed `Expected` value into the final result string.
 
 ```csharp
+// 'TestDataReturns<TStruct>' specialization
 public abstract class TestDataReturns<TStruct> : TestDataExpected<TStruct>, IReturns<TStruct>
-    where TStruct : struct
+where TStruct : struct
 {
     private const string ReturnsString = "returns";
 
     public override sealed string GetResultPrefix()
-        => GetResultPrefix(ReturnsString);
+    => GetResultPrefix(ReturnsString);
 
     public override sealed string GetResult()
-        => GetExpectedResult(Expected.ToString());
+    => GetExpectedResult(Expected.ToString());
 
     // Other members here
 }
 
+// 'TestDataThrows<TException>' specialization
 public abstract class TestDataThrows<TException> : TestDataExpected<TException>, IThrows<TException>
-    where TException : Exception
+where TException : Exception
 {
     private const string ThrowsString = "throws";
 
     public override sealed string GetResultPrefix()
-        => GetResultPrefix(ThrowsString);
+    => GetResultPrefix(ThrowsString);
 
     public override sealed string GetResult()
-        => GetExpectedResult(Expected.GetType().Name);
+    => GetExpectedResult(Expected.GetType().Name);
 
     // Other members here
 }
