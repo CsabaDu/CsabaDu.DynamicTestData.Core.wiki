@@ -400,6 +400,83 @@ The Conversion Pipeline is a critical component of the architecture, acting as a
 
 ## Multi-Functional Test Case Naming
 
+### Test Case Name Construction
+
+`TestDataBase` provides a unified, allocation-efficient mechanism for constructing the final `TestCaseName` string that appears in test runners and diagnostic output. The name is built from two independently computed components-`GetDefinition()` and `GetResult()`-joined by a fixed separator (`" => "`). To avoid repeated string concatenation and unnecessary allocations, the class uses a cached, lazily initialized value backed by `LazyInitializer.EnsureInitialized`. This ensures that the name is computed exactly once per instance, even under concurrent access.
+
+---
+
+```csharp
+public abstract class TestDataBase : NamedTestCase, ITestData
+{
+    private const string DefinitionString = "definition";
+    private const string Separator = " => ";
+    private readonly string _definition = definition;
+    private string? _cachedTestCaseName;
+
+    public override sealed string TestCaseName
+    => LazyInitializer.EnsureInitialized(
+        ref _cachedTestCaseName,
+        CreateTestCaseName);
+
+    public string GetDefinition()
+    => GetOrSubstitute(_definition, DefinitionString);
+
+    public abstract string GetResult();
+
+    private string CreateTestCaseName()
+    {
+        var definition = GetDefinition();
+        var result = GetResult();
+        var totalLength =
+            definition.Length +
+            Separator.Length +
+            result.Length;
+
+        return string.Create(
+            totalLength,
+            (definition, Separator, result),
+            static (span, state) =>
+            {
+                var (d, s, r) = state;
+
+                var index = 0;
+                copy(d, span, index);
+
+                index = d.Length;
+                copy(s, span, index);
+
+                index += s.Length;
+                copy(r, span, index);
+            });
+
+        static void copy(string part, Span<char> span, int index)
+        => part.AsSpan().CopyTo(span[index..]);
+    }
+   
+    protected static string GetOrSubstitute(string? value, string substitute)
+    => string.IsNullOrEmpty(value) ?
+        substitute
+        : value;
+
+    // Other members here
+}
+```
+
+---
+
+The actual construction is performed by `CreateTestCaseName()`, which precomputes the exact character count and uses `string.Create` to fill the target buffer in a single pass. Each segment (definition, separator, result) is copied directly into the final span without intermediate strings, producing a compact and predictable output such as:
+
+```
+definition => result
+```
+
+Both the definition and result strings participate in the framework's substitution pipeline: if either is missing or empty, `GetOrSubstitute` replaces it with a descriptive fallback label (e.g., `"definition"` or `"result"`). This guarantees that every test case has a meaningful, human-readable name, even when the underlying data is incomplete or intentionally omitted.
+
+The result is a naming system that is fast, deterministic, and expressive-one that scales cleanly across all `TestData` specializations while preserving the clarity and intent of each test case.
+
+---
+
 ### Test Case Deduplication Mechanism
   The pipeline's deduplication is identity-oriented name-based equality via `NamedTestCase.Comparer`, which compares `TestCaseName` strings; `NamedTestCase` seals equality, hashing, and `ToString()` to ensure stable, deterministic keys for pre-conversion deduplication.  
 
@@ -500,62 +577,8 @@ public abstract class NamedTestCase : INamedTestCase
 
    // Other members here
 }
-
-public abstract class TestDataBase : NamedTestCase, ITestData
-{
-    private const string DefinitionString = "definition";
-    private const string Separator = " => ";
-    private readonly string _definition = definition;
-    private string? _cachedTestCaseName;
-
-    public override sealed string TestCaseName
-    => LazyInitializer.EnsureInitialized(
-        ref _cachedTestCaseName,
-        CreateTestCaseName);
-
-    public string GetDefinition()
-    => GetOrSubstitute(_definition, DefinitionString);
-
-    public abstract string GetResult();
-
-    private string CreateTestCaseName()
-    {
-        var definition = GetDefinition();
-        var result = GetResult();
-        var totalLength =
-            definition.Length +
-            Separator.Length +
-            result.Length;
-
-        return string.Create(
-            totalLength,
-            (definition, Separator, result),
-            static (span, state) =>
-            {
-                var (d, s, r) = state;
-
-                var index = 0;
-                copy(d, span, index);
-
-                index = d.Length;
-                copy(s, span, index);
-
-                index += s.Length;
-                copy(r, span, index);
-            });
-
-        static void copy(string part, Span<char> span, int index)
-        => part.AsSpan().CopyTo(span[index..]);
-    }
-   
-    protected static string GetOrSubstitute(string? value, string substitute)
-    => string.IsNullOrEmpty(value) ?
-        substitute
-        : value;
-
-    // Other members here
-}
 ```
+
 ---
 
 **Default behavior**  
@@ -822,22 +845,33 @@ where TException : Exception
 ---
 
 ### `string ITestData.GetResult()`
-- **Role:** Single textual representation of the expected outcome for display and discovery.  
-- **Implementation:**  
-  - Declared `abstract` on `TestData`; concrete general-depth types return a descriptive `string` (e.g., `GetOrSubstitute(_result, "result")`).  
-  - `TestDataExpected<TResult>` provides helpers (`GetExpectedResult`) that combine **`ResultPrefix`** and a substituted expected string.  
+
+#### **Role**  
+  Provides a single, human‑readable textual representation of the expected outcome. This value is used for test discovery, display in test runners, and for constructing the final `TestCaseName`.
+
+#### **Implementation Overview**  
+- Declared `abstract` on `TestDataBase`; each concrete branch supplies its own formatting strategy.  
+- `TestData` implements the simplest form by returning the raw `_result` or a substituted fallback label.  
+- `TestDataExpected<TResult>` introduces a **result‑prefix template method** (`GetResultPrefix`) and a helper (`GetExpectedResult`) that combine a semantic prefix with a substituted expected value.  
+- Specialized types (`Returns` and `Throws`) override the prefix template method to supply domain‑specific prefixes and convert the typed `Expected` value into the final formatted result.
+
+---
+
+#### **Base Definition**
 
 ```csharp
 public abstract class TestDataBase : NamedTestCase, ITestData
 {
-    private readonly string _definition;
-    
+    private const string DefinitionString = "definition";
+    private readonly string _definition = definition;
+
+    public string GetDefinition()
+    => GetOrSubstitute(_definition, DefinitionString);
+
     public abstract string GetResult();
 
     protected static string GetOrSubstitute(string? value, string substitute)
-    => string.IsNullOrEmpty(value) ?
-        substitute
-        : value;
+        => string.IsNullOrEmpty(value) ? substitute : value;
 
     // Other members here
 }
@@ -845,9 +879,10 @@ public abstract class TestDataBase : NamedTestCase, ITestData
 
 ---
 
-- **Extension behavior:**
+#### **Extension Behavior**
 
-`TestData` provides the simplest result logic by returning either the raw `_result` or a substituted fallback label.
+- **1. `TestData` — minimal result logic**  
+  Returns either the raw `_result` or a fallback label (`"result"`).  
 
 ```csharp
 public abstract class TestData : TestDataBase
@@ -856,23 +891,34 @@ public abstract class TestData : TestDataBase
     private const string ResultString = "result";
 
     public override sealed string GetResult()
-    => GetOrSubstitute(_result, ResultString);
+        => GetOrSubstitute(_result, ResultString);
 
     // Other members here
 }
 ```
+
 ---
 
-`TestDataExpected<TResult>` builds on the shared substitution mechanism in `TestDataBase` by introducing a result‑prefix pipeline and a helper that formats an expected value into a structured result string.
+- **2. `TestDataExpected<TResult>` — prefix pipeline + expected formatting**  
+  This layer introduces the **template method** `GetResultPrefix()` and the helper `GetExpectedResult()`.  
+
+Together, they produce structured output such as:  
+
+```
+returns 42
+throws RuntypeTypeException
+```
 
 ```csharp
 public abstract class TestDataExpected<TResult> : TestDataBase, IExpected<TResult>
-where TResult : notnull
+    where TResult : notnull
 {
     private const string ExpectedString = "expected";
     private const string ResultsString = "results";
 
     public TResult Expected { get; init; } = expected;
+
+    // Template method: implemented by derived types to supply semantic prefix
     public abstract string GetResultPrefix();
 
     protected string GetExpectedResult(string? expectedString)
@@ -884,7 +930,7 @@ where TResult : notnull
     }
 
     protected string GetResultPrefix(string resultPrefix)
-    => GetOrSubstitute(resultPrefix, ResultsString);
+        => GetOrSubstitute(resultPrefix, ResultsString);
 
     // Other members here
 }
@@ -892,33 +938,34 @@ where TResult : notnull
 
 ---
 
-The specialized types (`Returns` and `Throws`) finalize this by supplying their own semantic prefixes and converting the typed `Expected` value into the final formatted result.
+- **3. Specialized Types — finalize prefix + typed formatting**
+  `TestDataReturns<TStruct>` and `TestDataThrows<TException>` override the prefix template method and convert the typed `Expected` value into the final result string.
 
 ```csharp
 public abstract class TestDataReturns<TStruct> : TestDataExpected<TStruct>, IReturns<TStruct>
-where TStruct : struct
+    where TStruct : struct
 {
     private const string ReturnsString = "returns";
 
     public override sealed string GetResultPrefix()
-    => GetResultPrefix(ReturnsString);
+        => GetResultPrefix(ReturnsString);
 
     public override sealed string GetResult()
-    => GetExpectedResult(Expected.ToString());
+        => GetExpectedResult(Expected.ToString());
 
     // Other members here
 }
 
 public abstract class TestDataThrows<TException> : TestDataExpected<TException>, IThrows<TException>
-where TException : Exception
+    where TException : Exception
 {
     private const string ThrowsString = "throws";
 
     public override sealed string GetResultPrefix()
-    => GetResultPrefix(ThrowsString);
+        => GetResultPrefix(ThrowsString);
 
     public override sealed string GetResult()
-    => GetExpectedResult(Expected.GetType().Name);
+        => GetExpectedResult(Expected.GetType().Name);
 
     // Other members here
 }
