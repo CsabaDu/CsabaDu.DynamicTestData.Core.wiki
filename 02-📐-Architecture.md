@@ -166,7 +166,7 @@ This four-layered DTO architecture enables type-safe test data composition while
   - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
   - The actual concrete generic type for **type-safe** operations.  
 
-![CsabaDu_DynamicTestData_4layeredTestData](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_4layeredTestData.svg)  
+![CsabaDu_DynamicTestData_4LayeredTestData](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_4LayeredTestData.svg)  
 
 ---
 
@@ -621,7 +621,7 @@ Template methods are small, deterministic extension points:
 - **Implementation (base):**  
 
 ```csharp
-public abstract class TestData : NamedTestCase, ITestData
+public abstract class TestDataBase : NamedTestCase, ITestData
 {
     protected virtual object?[] ToArgs(ArgsCode argsCode)
     => argsCode switch
@@ -654,7 +654,6 @@ public abstract class TestData : NamedTestCase, ITestData
 
 ```csharp
 // General 'TestData' depth
-
 public class TestData<T1> : TestData
 {
     public T1? Arg1 { get; init; }
@@ -674,7 +673,6 @@ public class TestData<T1, T2> : TestData<T1>
 // Continue up to T9.
 
 // Abstract 'TestDataExpected<TResult>' base class
-
 public abstract class TestDataExpected<TResult> : TestData, IExpected<TResult>
 where TResult : notnull
 {
@@ -687,7 +685,6 @@ where TResult : notnull
 }
 
 // 'IReturns<TStruct>' specialization depth
-
 public class TestDataReturns<TStruct, T1> : TestDataExpected<TStruct>, IReturns<TStruct>
 where TStruct : struct
 {
@@ -709,7 +706,6 @@ where TStruct : struct
 // Continue up to T9.
 
 // 'IThrows<TException>' specialization depth
-
 public class TestDataThrows<TException, T1> : TestDataExpected<TException>, IThrows<TException>
 where TExtension : Extension
 {
@@ -781,48 +777,49 @@ public abstract class TestDataBase : NamedTestCase, ITestData
 
 ```csharp
 // General 'TestData' extension
-
 public class TestData : TestDataBase
 {
     public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
     => Trim(base.ToParams, argsCode, propsCode,
+        // Exclude 'TestCaseName' unless explicitly requested
         propsCode != PropsCode.TestCaseName);
-    }
 
     // Other members here
 }
 
 // Abstract 'TestDataExpected<TResult>' base class
-
 public abstract class TestDataExpected<TResult> : TestDataBase, IExpected<TResult>
 where TResult : notnull
 {
     public override object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
     => Trim(base.ToParams, argsCode, propsCode,
+        // Exclude 'TestCaseName' unless explicitly requested
         propsCode != PropsCode.TestCaseName);
 
     // Other members here
 }
 
 // 'IReturns<TStruct>' specialized extension
-
 public abstract class TestDataReturns<TStruct> : TestDataExpected<TStruct>, IReturns<TStruct>
 where TStruct : struct
 {
+    // 'TestCaseName' already excluded unless PropsCode.TestCaseName is selected
     public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
     => Trim(base.ToParams, argsCode, propsCode,
+        // Additionally exclude 'Expected' when generating return-value rows
         propsCode == PropsCode.Returns);
 
     // Other members here
 }
 
 // 'IThrows<TException>' specialized extension
-
 public abstract class TestDataThrows<TException> : TestDataExpected<TException>, IThrows<TException>
 where TException : Exception
 {
+    // 'TestCaseName' already excluded unless PropsCode.TestCaseName is selected
     public override sealed object?[] ToParams(ArgsCode argsCode, PropsCode propsCode)
     => Trim(base.ToParams, argsCode, propsCode,
+        // Additionally exclude 'Expected' when generating exception rows
         propsCode == PropsCode.Throws);
 
     // Other members here
@@ -855,10 +852,11 @@ where TException : Exception
 #### **Base Definition**
 
 ```csharp
-public abstract class TestDataBase : NamedTestCase, ITestData
+public abstract class TestDataBase(string definition)
+: NamedTestCase, ITestData
 {
-    private const string DefinitionString = "definition";
     private readonly string _definition = definition;
+    private const string DefinitionString = "definition";
 
     public string GetDefinition()
     => GetOrSubstitute(_definition, DefinitionString);
@@ -880,9 +878,10 @@ public abstract class TestDataBase : NamedTestCase, ITestData
   Returns either the raw `_result` or a fallback label (`"result"`).  
 
 ```csharp
-public abstract class TestData : TestDataBase
+public abstract class TestData(string definition, string result)
+: TestDataBase(definition)
 {
-    private readonly string _result;
+    private readonly string _result = result;
     private const string ResultString = "result";
 
     public override sealed string GetResult()
@@ -905,7 +904,8 @@ throws RuntimeTypeException
 ```
 
 ```csharp
-public abstract class TestDataExpected<TResult> : TestDataBase, IExpected<TResult>
+public abstract class TestDataExpected<TResult>(string definition, TResult expected)
+: TestDataBase(definition), IExpected<TResult>
 where TResult : notnull
 {
     private const string ExpectedString = "expected";
@@ -938,7 +938,8 @@ where TResult : notnull
 
 ```csharp
 // 'TestDataReturns<TStruct>' specialization
-public abstract class TestDataReturns<TStruct> : TestDataExpected<TStruct>, IReturns<TStruct>
+public abstract class TestDataReturns<TStruct>(string definition, TStruct expected)
+: TestDataExpected<TStruct>(definition, expected), IReturns<TStruct>
 where TStruct : struct
 {
     private const string ReturnsString = "returns";
@@ -953,7 +954,8 @@ where TStruct : struct
 }
 
 // 'TestDataThrows<TException>' specialization
-public abstract class TestDataThrows<TException> : TestDataExpected<TException>, IThrows<TException>
+public abstract class TestDataThrows<TException>(string definition, TException expected)
+: TestDataExpected<TException>(definition, expected), IThrows<TException>
 where TException : Exception
 {
     private const string ThrowsString = "throws";
