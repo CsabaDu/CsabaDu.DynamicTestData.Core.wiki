@@ -408,11 +408,11 @@ The Conversion Pipeline is a critical component of the architecture, acting as a
 ---
 
 ```csharp
-public abstract class TestDataBase : NamedTestCase, ITestData
+public abstract class TestDataBase(string definition) : NamedTestCase, ITestData
 {
+    private readonly string _definition = definition;
     private const string DefinitionString = "definition";
     private const string Separator = " => ";
-    private readonly string _definition = definition;
     private string? _cachedTestCaseName;
 
     public override sealed string TestCaseName
@@ -424,6 +424,11 @@ public abstract class TestDataBase : NamedTestCase, ITestData
     => GetOrSubstitute(_definition, DefinitionString);
 
     public abstract string GetResult();
+   
+    protected static string GetOrSubstitute(string? value, string substitute)
+    => string.IsNullOrEmpty(value) ?
+        substitute
+        : value;
 
     private string CreateTestCaseName()
     {
@@ -451,14 +456,10 @@ public abstract class TestDataBase : NamedTestCase, ITestData
                 copy(r, span, index);
             });
 
+        // Local method
         static void copy(string part, Span<char> span, int index)
         => part.AsSpan().CopyTo(span[index..]);
     }
-   
-    protected static string GetOrSubstitute(string? value, string substitute)
-    => string.IsNullOrEmpty(value) ?
-        substitute
-        : value;
 
     // Other members here
 }
