@@ -1074,33 +1074,103 @@ public static class CollectionConverter
 
 ---
 
-- **Sample 1: convert `ITestData` to `Xunit.TheoryDataRow`**
-
-```csharp
-public static TheoryDataRow TestDataToTheoryDataRow<TTestData>(
-    TTestData testData,
-    ArgsCode argsCode,
-    string? testMethodName)
-where TTestData : notnull, ITestData
-{
-    // Use flattened params in Properties mode, 
-    // otherwise pass the typed TestData.
-    object row = argsCode == ArgsCode.Properties ?
-        testData.ToParams(argsCode)
-        : testData;
-    
-    // Create the xUnit theory row with a unified display name.
-    return new TheoryDataRow(row)
-    {
-        TestDisplayName =
-            testData.GetDisplayName(testMethodName)
-    };
-}
-```
+#### Implementation notes
+- Keep converters side-effect free and deterministic.  
+- Preserve ordering and immutability so deduplication and hashing remain stable.
 
 ---
 
-- **Sample 2: convert `ITestData` to `NUnit.Framework.TestCaseData`**
+## Test Data Row Strategies
+
+DynamicTestData provides five strategies for emitting test data rows into test frameworks. These strategies span a spectrum from maximum type-safety and performance to maximum framework integration and metadata richness. All strategies operate on the same underlying `TTestData` model, allowing you to switch between them without rewriting your test data.
+
+The five strategies fall into three conceptual categories:
+
+1. **Typed row strategies**  
+   - Typed `TTestData`  
+   - `object[] { TTestData }`
+
+2. **Flattened row strategy**  
+   - Flattened `object?[]`
+
+3. **Framework-specific row strategies**  
+   - NUnit `TestCaseData`  
+   - xUnit `TheoryDataRow`
+
+---
+
+### Typed `TTestData` Passed Directly
+
+**Overview**  
+The test method receives the test case object itself.  
+No flattening, no wrapping, no array allocations.
+
+**Strengths**  
+- Fastest and most type-safe  
+- Clean test methods (one parameter, many values)  
+- Excellent debugging  
+- Automatic display names  
+- Zero overhead beyond object creation
+
+**Weaknesses**  
+- Only supported by frameworks that accept typed rows (xUnit v3, NUnit, MSTest MemberData)  
+- Test method must accept a single parameter
+
+---
+
+### Flattened `object?[]`
+
+**Overview**  
+Each property becomes an element in an `object[]`.  
+The test method receives multiple parameters.
+
+**Strengths**  
+- Universal compatibility  
+- Required for multi-parameter test methods  
+- Works in every major test framework
+
+**Weaknesses**  
+- Highest allocation and boxing overhead  
+- Loses type identity  
+- Display name must be injected  
+- Harder to debug
+
+---
+
+### `object[] { TTestData }`
+
+**Overview**  
+A hybrid strategy: the row is an array, but the array contains only the `TTestData` instance.
+
+**Strengths**  
+- Good compromise between type-safety and compatibility  
+- Only allocates a tiny 1-element array  
+- Debugging remains strong  
+- Often automatic display names
+
+**Weaknesses**  
+- Slight overhead compared to passing the object directly  
+- Some frameworks require explicit display name injection
+
+---
+
+### Framework-Specific Data Types
+
+DynamicTestData can emit rows using the native data-row types of specific test frameworks.  
+These strategies provide richer metadata and tighter integration at the cost of portability.
+
+Framework-specific types include:
+
+- **NUnit `TestCaseData`**  
+- **xUnit `TheoryDataRow`**
+
+Both strategies wrap the converted row and attach metadata such as display names, expected values, and framework-specific attributes.
+
+---
+
+#### **NUnit `TestCaseData`**
+
+A sample converter illustrating how to produce NUnit `TestCaseData` via 'CollectionConverter.Convert<TTestData, TestCaseData>':  
 
 ```csharp
 // Converts a single 'ITestData' instance into an NUnit 'TestCaseData'.
@@ -1110,6 +1180,8 @@ public static TestCaseData TestDataToTestCaseData<TTestData>(
     string? testMethodName)
 where TTestData : notnull, ITestData
 {
+    // Calls 'ToParams' to create an object array which contains
+    // either a typed 'ITestData'-instance or its propertties.
     var row = testData.ToParams(argsCode, PropsCode.Returns);
     var returns = testData as IReturns;
     var isReturns = returns is not null;
@@ -1149,9 +1221,96 @@ where TTestData : notnull, ITestData
 
 ---
 
-#### Implementation notes
-- Keep converters side-effect free and deterministic.  
-- Preserve ordering and immutability so deduplication and hashing remain stable.
+**Strengths**  
+- Richest metadata (description, categories, properties)  
+- Full support for NUnit's `Returns` mechanism  
+- Excellent debugging  
+- Highly expressive test case definitions
+
+**Weaknesses**  
+- NUnit-only  
+- More allocations and CPU work  
+- More complex adapter logic
+
+---
+
+#### **xUnit `TheoryDataRow`**
+
+A sample converter illustrating how to produce xUnit `TheoryDataRor` via 'CollectionConverter.Convert<TTestData, TheoryDataRor>':  
+
+```csharp
+public static TheoryDataRow TestDataToTheoryDataRow<TTestData>(
+    TTestData testData,
+    ArgsCode argsCode,
+    string? testMethodName)
+where TTestData : notnull, ITestData
+{
+    // Use flattened params in Properties mode, 
+    // otherwise pass the typed TestData.
+    object row = argsCode == ArgsCode.Properties ?
+        testData.ToParams(argsCode)
+        : testData;
+    
+    // Create the xUnit theory row with a unified display name.
+    return new TheoryDataRow(row)
+    {
+        TestDisplayName =
+            testData.GetDisplayName(testMethodName)
+    };
+}
+```
+
+---
+
+**Strengths**  
+- Clean integration with xUnit v3  
+- Supports both typed and flattened rows  
+- Deterministic display names  
+- Low overhead
+
+**Weaknesses**  
+- xUnit-only  
+- Less metadata than NUnit  
+- Still allocates arrays when using flattened rows
+
+---
+
+### Comparison Table  
+
+| Aspect | Typed `TTestData` | Flattened `object[]` | `object[] { TTestData }` | Framework-Specific Data Types (NUnit / xUnit) |
+|-------|-------------------|-----------------------|---------------------------|------------------------------------------------|
+| **Type safety** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
+| **Multi-parameter support** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+| **Framework compatibility** | ⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ (framework-specific) |
+| **Performance** | ⭐⭐⭐⭐⭐ | ⭐ | ⭐⭐⭐⭐ | ⭐⭐–⭐⭐⭐⭐ |
+| **Allocations** | Lowest | Highest | Low | Medium |
+| **Display name** | Automatic | Must inject | Usually automatic | Fully customizable |
+| **Metadata richness** | Minimal | Minimal | Minimal | ⭐⭐⭐⭐–⭐⭐⭐⭐⭐ |
+| **Debugging clarity** | Excellent | Weak | Good | Excellent |
+| **Supports Expected** | Via property | Via array | Via property | Full support (NUnit) / strong support (xUnit) |
+| **Adapter complexity** | Lowest | Medium | Low | Highest |
+
+---
+
+### Choosing the Right Strategy
+
+- **Typed `TTestData`**  
+  Best performance, best type-safety, cleanest tests.
+
+- **Flattened `object[]`**  
+  Use when the test method requires multiple parameters.
+
+- **`object[] { TTestData }`**  
+  Best compromise for frameworks that require arrays but still benefit from typed objects.
+
+- **Framework-Specific Data Types**  
+  Use when you want rich metadata and deep integration with a specific test framework.
+  - **NUnit** → richest metadata, categories, descriptions, `Returns`  
+  - **xUnit** → deterministic naming, clean v3 integration, low overhead
+
+---
+
+![CsabaDu_DynamicTestData_RowGeneration_DecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_RowGeneration_DecisionFlow.svg) 
 
 ---
 
