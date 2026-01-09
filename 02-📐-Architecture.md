@@ -1088,7 +1088,7 @@ public static class CollectionConverter
 
 ## Test Data Row Strategies
 
-DynamicTestData provides five strategies for emitting test data rows into test frameworks. These strategies span a spectrum from maximum type-safety and performance to maximum framework integration and metadata richness. All strategies operate on the same underlying `TTestData` model, allowing you to switch between them without rewriting your test data.
+DynamicTestData provides five concrete strategies for emitting test data rows into test frameworks. These strategies span a spectrum from maximum type-safety and performance to maximum framework integration and metadata richness. All strategies operate on the same underlying `TTestData` model, allowing you to switch between them without rewriting your test data.
 
 The five strategies fall into three conceptual categories:
 
@@ -1223,6 +1223,17 @@ where TTestData : notnull, ITestData
         testCaseData.Returns(returns.GetExpected())
         : testCaseData;
 }
+
+// CollectionConverter sample
+public static IEnumerable<TestCaseData> ConvertToTestCaseDataCollection<TTestData>(
+    IEnumerable<TTestData> testDataCollection,
+    ArgsCode argsCode,
+    string? testMethodName = null)
+where TTestData : notnull, ITestData
+=> testDataCollection.Convert(
+    TestDataToTestCaseData,
+    argsCode,
+    testMethodName);
 ```
 
 ---
@@ -1264,6 +1275,17 @@ where TTestData : notnull, ITestData
             testData.GetDisplayName(testMethodName)
     };
 }
+
+// CollectionConverter sample
+public static IEnumerable<TheoryDataRow> ConvertToTheoryDataRowCollection<TTestData>(
+    IEnumerable<TTestData> testDataCollection,
+    ArgsCode argsCode,
+    string? testMethodName = null)
+where TTestData : notnull, ITestData
+=> testDataCollection.Convert(
+    TestDataToTheoryDataRow,
+    argsCode,
+    testMethodName);
 ```
 
 ---
