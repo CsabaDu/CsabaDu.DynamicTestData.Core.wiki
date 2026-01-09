@@ -29,6 +29,12 @@
   - [`object?[] ITestData.ToParams(ArgsCode, PropsCode)`](#object-itestdatatoparamsargscode-propscode)
   - [`string ITestData.GetResult()`](#string-itestdatagetresult)
   - [`Func<TTestData, TRow>)`](#functtestdata-trow)
+- [**Test Data Row Strategies**](#test-data-row-strategies)
+  - [Typed `TTestData` Passed Directly](#typed-ttestdata-passed-directly)
+  - [Flattened `object?[]`](#flattened-object)
+  - [`object[] { TTestData }`](#object--ttestdata-)
+  - [Framework-Specific Data Types](#framework-specific-data-types)
+  - [Choosing the Right Strategy](#choosing-the-right-strategy)
 - [**Summary**](#summary)  
 
 ---
@@ -1275,23 +1281,6 @@ where TTestData : notnull, ITestData
 
 ---
 
-### Comparison Table**
-
-| Aspect | Typed `TTestData` | Flattened `object[]` | `object[] { TTestData }` | NUnit `TestCaseData` | xUnit `TheoryDataRow` |
-|-------|-------------------|-----------------------|---------------------------|------------------------|------------------------|
-| **Type safety** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-| **Multi‑parameter support** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
-| **Framework compatibility** | ⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ (NUnit only) | ⭐⭐ (xUnit only) |
-| **Performance** | ⭐⭐⭐⭐⭐ | ⭐ | ⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ |
-| **Allocations** | Lowest | Highest | Low | Medium‑High | Low‑Medium |
-| **Display name** | Automatic | Must inject | Usually automatic | Fully customizable | Fully customizable |
-| **Metadata support** | Minimal | Minimal | Minimal | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ |
-| **Debugging** | Excellent | Weak | Good | Excellent | Good |
-| **Supports Expected** | Via property | Via array | Via property | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-| **Adapter complexity** | Lowest | Medium | Low | Highest | Low |
-
----
-
 ### Choosing the Right Strategy
 
 - **Typed `TTestData`**  
@@ -1311,6 +1300,23 @@ where TTestData : notnull, ITestData
 ---
 
 ![CsabaDu_DynamicTestData_RowGeneration_DecisionFlow](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_RowGeneration_DecisionFlow.svg) 
+
+---
+
+**Comparison Table**
+
+| Aspect | Typed `TTestData` | Flattened `object[]` | `object[] { TTestData }` | NUnit `TestCaseData` | xUnit `TheoryDataRow` |
+|-------|-------------------|-----------------------|---------------------------|------------------------|------------------------|
+| **Type safety** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
+| **Multi‑parameter support** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+| **Framework compatibility** | ⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ (NUnit only) | ⭐⭐ (xUnit only) |
+| **Performance** | ⭐⭐⭐⭐⭐ | ⭐ | ⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ |
+| **Allocations** | Lowest | Highest | Low | Medium‑High | Low‑Medium |
+| **Display name** | Automatic | Must inject | Usually automatic | Fully customizable | Fully customizable |
+| **Metadata support** | Minimal | Minimal | Minimal | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ |
+| **Debugging** | Excellent | Weak | Good | Excellent | Good |
+| **Supports Expected** | Via property | Via array | Via property | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
+| **Adapter complexity** | Lowest | Medium | Low | Highest | Low |
 
 ---
 
