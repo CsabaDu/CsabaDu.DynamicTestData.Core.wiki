@@ -143,7 +143,9 @@ The architecture follows the **Interface Segregation Principle**: small, focused
 
 The architecture is organized into seven cohesive layers. Each layer has a single responsibility and minimal coupling.  
 
-![CsabaDu_DynamicTestData_CoreLayers](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_CoreLayers.svg) 
+![CsabaDu_DynamicTestData_CoreLayers](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_CoreLayers.svg)  
+
+---
 
 - **Four-layered TestData DTO**  
 1. **Identity Layer**  
