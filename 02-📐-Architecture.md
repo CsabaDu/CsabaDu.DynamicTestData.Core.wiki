@@ -1236,7 +1236,7 @@ where TTestData : notnull, ITestData
 
 #### **xUnit `TheoryDataRow`**
 
-A sample converter illustrating how to produce xUnit `TheoryDataRor` via 'CollectionConverter.Convert<TTestData, TheoryDataRor>':  
+A sample converter illustrating how to produce xUnit `TheoryDataRow` via 'CollectionConverter.Convert<TTestData, TheoryDataRow>':  
 
 ```csharp
 public static TheoryDataRow TestDataToTheoryDataRow<TTestData>(
@@ -1275,20 +1275,20 @@ where TTestData : notnull, ITestData
 
 ---
 
-### Comparison Table  
+### Comparison Table**
 
-| Aspect | Typed `TTestData` | Flattened `object[]` | `object[] { TTestData }` | Framework-Specific Data Types (NUnit / xUnit) |
-|-------|-------------------|-----------------------|---------------------------|------------------------------------------------|
-| **Type safety** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-| **Multi-parameter support** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
-| **Framework compatibility** | ⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ (framework-specific) |
-| **Performance** | ⭐⭐⭐⭐⭐ | ⭐ | ⭐⭐⭐⭐ | ⭐⭐–⭐⭐⭐⭐ |
-| **Allocations** | Lowest | Highest | Low | Medium |
-| **Display name** | Automatic | Must inject | Usually automatic | Fully customizable |
-| **Metadata richness** | Minimal | Minimal | Minimal | ⭐⭐⭐⭐–⭐⭐⭐⭐⭐ |
-| **Debugging clarity** | Excellent | Weak | Good | Excellent |
-| **Supports Expected** | Via property | Via array | Via property | Full support (NUnit) / strong support (xUnit) |
-| **Adapter complexity** | Lowest | Medium | Low | Highest |
+| Aspect | Typed `TTestData` | Flattened `object[]` | `object[] { TTestData }` | NUnit `TestCaseData` | xUnit `TheoryDataRow` |
+|-------|-------------------|-----------------------|---------------------------|------------------------|------------------------|
+| **Type safety** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
+| **Multi‑parameter support** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+| **Framework compatibility** | ⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ (NUnit only) | ⭐⭐ (xUnit only) |
+| **Performance** | ⭐⭐⭐⭐⭐ | ⭐ | ⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ |
+| **Allocations** | Lowest | Highest | Low | Medium‑High | Low‑Medium |
+| **Display name** | Automatic | Must inject | Usually automatic | Fully customizable | Fully customizable |
+| **Metadata support** | Minimal | Minimal | Minimal | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ |
+| **Debugging** | Excellent | Weak | Good | Excellent | Good |
+| **Supports Expected** | Via property | Via array | Via property | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
+| **Adapter complexity** | Lowest | Medium | Low | Highest | Low |
 
 ---
 
