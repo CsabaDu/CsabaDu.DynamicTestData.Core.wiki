@@ -160,11 +160,16 @@ The architecture is organized into seven cohesive layers. Each layer has a singl
 
 ## Four-layered TestData DTO
 
-This four-layered DTO architecture enables type-safe test data composition while maintaining intuitive hierarchy, where **each concrete test data object can be accessed either through**:  
-  - The `INamedTestCase` foundational interface for **semantic identification and deduplication**, or  
-  - The non-generic `ITestData` core interface for **reflection or dynamic handling**, or  
-  - The specialization marker interfaces `IExpected`, `IReturns` and `IThrows` for **specific test case result** expectations, or  
-  - The actual concrete generic type for **type-safe** operations.  
+The **TestData type system** forms a coherent four-layer architecture.  
+
+![CsabaDu_DynamicTestData_4TestDataLayers](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_4TestDataLayers.svg) 
+
+This layered DTO design enables type-safe test-data composition while preserving an intuitive, discoverable hierarchy. Each concrete test-data instance can be accessed through one of four progressively specialized entry points:
+
+- **`INamedTestCase`** - the foundational interface used for semantic identification, equality, and deduplication  
+- **`ITestData`** - the non-generic core interface for reflection-based or dynamically typed handling  
+- **`IExpected`, `IReturns`, and `IThrows`** - specialization markers that expose the semantic category of the expected outcome  
+- **The concrete generic type** - the fully typed representation used for compile-time safety and strongly typed operations
 
 ![CsabaDu_DynamicTestData_4LayeredTestData](https://raw.githubusercontent.com/CsabaDu/CsabaDu.DynamicTestData/refs/heads/master/_Images/CsabaDu_DynamicTestData_4LayeredTestData.svg)  
 
@@ -305,7 +310,7 @@ The **general scenario hierarchy** defines test data types for general-purpose c
 
 ---
 
-#### b. Intentional Specialization Depth
+#### b. Outcome-Specific Specialization Depth
 
 The **specialization hierarchy** runs parallel to the general scenario depth and explicitly separates **success** (`Returns`) from **failure** (`Throws`) semantics. Success variants are constrained to value types (`struct`) and expose `IReturns<out TStruct>`, while failure variants are constrained to exception types (`Exception`) and expose `IThrows<out TException>`; both contract families extend the non-generic `IExpected` marker. An abstract base (`TestDataExpected<TResult>`) provides the typed `Expected` surface and shared behavior, and concrete, immutable implementations (`TestDataReturns<TStruct, T1...T9>`, `TestDataThrows<TException, T1...T9>`) scale these abstractions to support up to nine input arguments. This design preserves compile-time guarantees for typed expectations while remaining interoperable with the non-generic adapter and conversion pipeline.  
 
