@@ -79,7 +79,7 @@ Together, these layers form a cohesive, expressive, and robust foundation for bu
 ### **Architectural Integrity**
 - **Zero-Dependency Core**: Pure .NET Standard, no external dependencies.  
 - **Framework-Agnostic**: Integrates cleanly with xUnit, NUnit, and MSTest via dedicated adapters.  
-- **Immutable & Thread-Safe**: Built on C# records for safe reuse and parallel execution.
+- **Immutable & Thread-Safe**: Built on immutable types for safe reuse and parallel execution.
 
 ### **Developer Experience & Productivity**
 - **Compile-Time Safety**: Generic constraints prevent mismatched expectations.  
