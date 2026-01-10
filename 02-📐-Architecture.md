@@ -1176,7 +1176,7 @@ Both strategies wrap the converted row and attach metadata such as display names
 
 #### **NUnit `TestCaseData`**
 
-A sample converter illustrating how to produce NUnit `TestCaseData` via 'CollectionConverter.Convert<TTestData, TestCaseData>':  
+A sample converter illustrating how to produce NUnit `TestCaseData` via `CollectionConverter.Convert<TTestData, TestCaseData>`:  
 
 ```csharp
 // Converts a single 'ITestData' instance into an NUnit 'TestCaseData'.
@@ -1253,7 +1253,7 @@ where TTestData : notnull, ITestData
 
 #### **xUnit `TheoryDataRow`**
 
-A sample converter illustrating how to produce xUnit `TheoryDataRow` via 'CollectionConverter.Convert<TTestData, TheoryDataRow>':  
+A sample converter illustrating how to produce xUnit `TheoryDataRow` via `CollectionConverter.Convert<TTestData, TheoryDataRow>`:  
 
 ```csharp
 public static TheoryDataRow TestDataToTheoryDataRow<TTestData>(
